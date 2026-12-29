@@ -22,6 +22,11 @@
     sessionStorage.setItem(KEY, JSON.stringify({ access_token: h.get('access_token') }));
     history.replaceState(null, '', location.pathname);
   }
+  // Show an error when a sign-in link has expired or is invalid.
+  if (/(?:^#|&)error=/.test(location.hash)) {
+    history.replaceState(null, '', location.pathname);
+    say('This sign-in link is invalid or has expired. Please request a new one.');
+  }
   function api(path, opts){
     opts = opts || {};
     var s = session();
@@ -32,8 +37,9 @@
     e.preventDefault();
     var email = document.getElementById('manage-email').value.trim();
     if (!email) return;
-    fetch(base + '/auth/v1/otp', { method: 'POST', headers: { 'apikey': cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, create_user: false, options: { email_redirect_to: location.href.split('#')[0] } }) })
+    var redirectTo = 'https://reselling.shippityshop.com/alerts/manage/';
+    fetch(base + '/auth/v1/otp?redirect_to=' + encodeURIComponent(redirectTo), { method: 'POST', headers: { 'apikey': cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, create_user: false }) })
       .then(function(){ say('If that email has alerts set up, a sign-in link is on its way.'); })
       .catch(function(){ say('Could not send the link. Please try again later.'); });
   });
