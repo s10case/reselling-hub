@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Debt Snowball vs. Avalanche Calculator | ShippityShop</title>
+<meta name="description" content="Free debt payoff calculator comparing snowball and avalanche methods. See your debt-free date, payoff order, and interest saved with extra payments.">
+<link rel="canonical" href="https://reselling.shippityshop.com/tools/more/debt-payoff-calculator/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShippityShop Reselling Hub">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Debt Snowball vs. Avalanche Calculator | ShippityShop">
+<meta property="og:description" content="Free debt payoff calculator comparing snowball and avalanche methods. See your debt-free date, payoff order, and interest saved with extra payments.">
+<meta property="og:url" content="https://reselling.shippityshop.com/tools/more/debt-payoff-calculator/index.html">
+<meta property="og:image" content="https://reselling.shippityshop.com/assets/debt-snowball-avalanche-calculator.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#002868">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "ShippityShop Debt Snowball vs. Avalanche Payoff Calculator", "url": "https://reselling.shippityshop.com/tools/more/debt-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based Debt Snowball and Debt Avalanche payoff calculator comparing debt-free dates, interest saved, and payoff order.", "isAccessibleForFree": true, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "ShippityShop", "url": "https://reselling.shippityshop.com/tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between Debt Snowball and Debt Avalanche?", "acceptedAnswer": {"@type": "Answer", "text": "Both methods pay the minimum on every debt and roll freed-up minimums plus any extra budget onto one focus debt at a time. Debt Avalanche puts extra money toward the highest-APR debt first, which mathematically saves the most interest. Debt Snowball targets the smallest balance first so you eliminate individual accounts sooner for faster psychological wins."}}, {"@type": "Question", "name": "Why does rolling over minimum payments matter so much?", "acceptedAnswer": {"@type": "Answer", "text": "When you pay off your first debt, keeping your total monthly payment the same—rather than reducing it—creates a snowball effect. Even a small $50 or $100 extra payment can shave years and thousands of dollars in interest off a multi-debt payoff timeline."}}, {"@type": "Question", "name": "What if a minimum payment doesn't cover monthly interest?", "acceptedAnswer": {"@type": "Answer", "text": "If a debt's monthly interest (Balance × APR ÷ 12) is greater than or equal to its minimum payment, the balance will grow instead of shrink until you apply extra money to it. This calculator flags that automatically so you can adjust your budget."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://reselling.shippityshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://reselling.shippityshop.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "More free tools", "item": "https://reselling.shippityshop.com/tools/more/"}, {"@type": "ListItem", "position": 4, "name": "Debt Payoff Calculator", "item": "https://reselling.shippityshop.com/tools/more/debt-payoff-calculator/"}]}
+</script>
+<style>
+main.calc-main.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+main.calc-main .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:none;cursor:pointer;font-size:.92rem;transition:background .15s}
+main.calc-main .btn:hover{background:#256b29}
+main.calc-main .btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--border)}
+main.calc-main .btn.sec:hover{background:#eef2f9}
+main.calc-main main{padding:32px 0 56px}
+main.calc-main .panel{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 1px 3px rgba(16,24,40,.08),0 6px 18px rgba(16,24,40,.05);margin-bottom:24px}
+main.calc-main .panel h2{margin:0 0 14px;font-size:1.2rem;color:var(--navy)}
+main.calc-main .top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+main.calc-main .top-bar h2{margin:0}
+main.calc-main .actions{display:flex;gap:8px;flex-wrap:wrap}
+main.calc-main .debt-table-wrap{overflow-x:auto}
+main.calc-main table.debts{width:100%;border-collapse:collapse;min-width:580px}
+main.calc-main table.debts th{text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--border)}
+main.calc-main table.debts td{padding:7px 6px;border-bottom:1px solid #edf1f7;vertical-align:middle}
+main.calc-main table.debts input{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;font-family:inherit;color:var(--ink);background:#fff}
+main.calc-main table.debts input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,40,104,.1)}
+main.calc-main .del-btn{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px 8px;border-radius:6px}
+main.calc-main .del-btn:hover{background:var(--red-l);color:var(--red)}
+main.calc-main .controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;padding-top:18px;border-top:1px solid #edf1f7}
+@media (max-width:680px){main.calc-main .controls-grid{grid-template-columns:1fr}}
+main.calc-main .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:.93rem;margin-bottom:6px;color:var(--ink)}
+main.calc-main .field .hint{font-weight:400;font-size:.82rem;color:var(--muted)}
+main.calc-main .input-row{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;background:#fff;overflow:hidden}
+main.calc-main .input-row:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,40,104,.12)}
+main.calc-main .input-row span{padding:0 11px;color:var(--muted);font-weight:700;background:#f7f9fc;align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--border)}
+main.calc-main .input-row input{flex:1;border:none;padding:10px 12px;font-size:1rem;font-family:inherit;outline:none;min-width:0}
+main.calc-main .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+main.calc-main .chip{background:#eef2f9;color:var(--navy);border:1px solid #d4ddec;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:600;cursor:pointer}
+main.calc-main .chip:hover{background:#dde6f5}
+main.calc-main .warn-banner{display:none;background:var(--red-l);color:var(--red);border:1px solid #f5b7c4;border-radius:10px;padding:12px 14px;font-size:.92rem;font-weight:600;margin-bottom:18px}
+main.calc-main .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+@media (max-width:700px){main.calc-main .compare-grid{grid-template-columns:1fr}}
+main.calc-main .method-card{border-radius:12px;padding:20px;border:2px solid var(--border);background:#fff}
+main.calc-main .method-card.avalanche{border-color:var(--green);background:linear-gradient(180deg,#f5fbf5 0%,#fff 45%)}
+main.calc-main .method-card.snowball{border-color:var(--blue);background:linear-gradient(180deg,#f4f8ff 0%,#fff 45%)}
+main.calc-main .badge{display:inline-block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+main.calc-main .avalanche .badge{background:var(--green-l);color:#1b5e20}
+main.calc-main .snowball .badge{background:#dbeafe;color:#1e40af}
+main.calc-main .method-card h3{margin:0 0 4px;font-size:1.15rem;color:var(--navy)}
+main.calc-main .method-card .desc{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+main.calc-main .big-date{font-size:1.85rem;font-weight:800;color:var(--navy);line-height:1.15}
+main.calc-main .big-sub{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+main.calc-main .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+main.calc-main .stat{background:#f7f9fc;border:1px solid #e5ebf5;border-radius:9px;padding:10px}
+main.calc-main .stat .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700}
+main.calc-main .stat .v{font-size:1.12rem;font-weight:800;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+main.calc-main .stat .v.good{color:var(--green)}
+main.calc-main .summary-strip{background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+main.calc-main .summary-strip strong{font-size:1.05rem}
+main.calc-main .summary-strip span{color:#d6e0f5;font-size:.93rem}
+main.calc-main .chart-box{margin-top:10px}
+main.calc-main .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+main.calc-main .chart-legend span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+main.calc-main .dot{width:12px;height:4px;border-radius:2px;display:inline-block}
+main.calc-main svg.chart{width:100%;height:auto;display:block;background:#fafcff;border:1px solid #e6ecf5;border-radius:10px}
+main.calc-main table.order{width:100%;border-collapse:collapse;font-size:.92rem}
+main.calc-main table.order th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:9px 8px;border-bottom:2px solid var(--border)}
+main.calc-main table.order td{padding:9px 8px;border-bottom:1px solid #edf1f7;font-variant-numeric:tabular-nums}
+main.calc-main table.order td.num,main.calc-main table.order th.num{text-align:right}
+main.calc-main .upsell{background:#eef5ee;border:1.5px solid #c5e0c6;border-radius:var(--r);padding:22px;margin-top:8px}
+main.calc-main .upsell h3{margin:0 0 6px;font-size:1.08rem;color:#1b5e20}
+main.calc-main .upsell p{margin:0 0 14px;font-size:.93rem;color:#2b3a2e}
+main.calc-main .upsell-links{display:flex;flex-wrap:wrap;gap:10px}
+main.calc-main .faq{margin-top:24px;background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+main.calc-main .faq h2{margin:0 0 14px;font-size:1.25rem;color:var(--navy)}
+main.calc-main .faq h3{margin:16px 0 4px;font-size:1rem;color:var(--navy)}
+main.calc-main .faq p{margin:0;font-size:.93rem;color:var(--muted)}
+main.calc-main #related-calculators{margin-top:24px}
+main.calc-main #related-calculators p{margin:0 0 12px}
+main.calc-main #related-calculators a{font-weight:600;color:var(--navy)}
+main.calc-main{padding-bottom:48px}
+</style>
+<style>
+
+:root{--navy:#002868;--navy2:#1f3864;--green:#2e7d32;--green-l:#e3f1e4;--red:#dc143c;--ink:#1b2433;--muted:#5a6578;--bg:#f5f7fb;--card:#fff;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--navy)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.3rem;letter-spacing:.2px}
+.brand img{width:46px;height:46px;border-radius:10px}
+.brand span b{color:#ff4d6d}
+.nav-links{display:flex;align-items:center;gap:14px}
+.nav-links a.link{color:#d6e0f5;text-decoration:none;font-weight:600;font-size:.95rem}
+.nav-links a.link:hover{color:#fff}
+.nav a.btn{padding:9px 16px;font-size:.95rem}
+.hero{padding:44px 0 64px;text-align:center}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.12;margin:.2em 0 .35em;font-weight:800}
+.hero p{font-size:clamp(1.05rem,2.2vw,1.25rem);color:#d6e0f5;max-width:680px;margin:0 auto 26px}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .1s,background .15s}
+.btn:hover{background:#256b29;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.75);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px;padding:0;list-style:none}
+.pills li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.92rem}
+section{padding:56px 0}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 6px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.08),0 6px 18px rgba(16,24,40,.06);display:flex;flex-direction:column}
+.card a.img{display:block;aspect-ratio:5/4;background:var(--navy2)}
+.card a.img img,.card .img img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 6px;font-size:1.15rem;line-height:1.3}
+.card h3 a{text-decoration:none;color:var(--ink)}
+.card p{margin:0 0 14px;color:var(--muted);font-size:.97rem;flex:1}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;font-weight:700}
+.price .now{color:var(--green);font-size:1.3rem}
+.card .btn{text-align:center;padding:12px 20px}
+.rel{position:relative}
+.soon{background:#eef2f9}
+.soon .card .img{aspect-ratio:5/4;background:var(--navy2);position:relative}
+.soon .card .img img{filter:saturate(.85);opacity:.92}
+.label.best{background:#fde4ea;color:#b0102f;margin-bottom:8px}
+.label.pro{background:#e3f1e4;color:#1b5e20;margin-bottom:8px}
+.label{display:inline-block;color:var(--navy);background:#dfe6f3;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;align-self:flex-start}
+.why{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.why div{background:#fff;border-radius:var(--r);padding:20px;border-top:4px solid var(--green);box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.why h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+.why p{margin:0;color:var(--muted);font-size:.95rem}
+.cta{background:var(--navy);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#d6e0f5;margin:0 0 22px}
+footer{background:#001a45;color:#aab7d1;font-size:.9rem;padding:26px 0;text-align:center}
+footer a{color:#fff}
+footer p{margin:.35em 0}
+@media (max-width:600px){.nav a.btn,.nav-links a.link{display:none}.hero{padding:30px 0 48px}section{padding:44px 0}.btn{width:100%;max-width:340px}}
+.sale{background:var(--green);color:#fff;text-align:center;font-weight:600;padding:9px 16px;font-size:.95rem}
+.sale a{color:#fff}
+.price .was{color:var(--muted);text-decoration:line-through;font-weight:500}
+.price .tag{background:var(--green-l);color:var(--green);font-size:.78rem;padding:3px 8px;border-radius:999px}
+[hidden]{display:none!important}
+.free-calculators{padding:32px 0}
+.free-calculators h2{color:var(--navy);margin:0 0 12px}
+.free-calculators ul{list-style:none;margin:0;padding:0}
+.free-calculators li{padding:6px 0;color:var(--muted)}
+.free-calculators a{color:var(--navy);font-weight:600;text-decoration:underline}
+
+
+header .nav{padding:14px 20px}
+@media(max-width:600px){header .nav-links{width:100%;justify-content:flex-start;gap:4px 18px}header .nav-links a.link{display:inline-block;padding:6px 0;font-size:.92rem}}
+.nav-links a.link.active{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.page-hero{padding:36px 0 40px}
+.page-hero h1{font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.15;margin:.2em 0 .35em;font-weight:800}
+.page-hero p{font-size:clamp(1rem,2vw,1.18rem);color:#d6e0f5;max-width:760px;margin:0}
+.crumbs{font-size:.88rem;color:#d6e0f5;margin:0 0 6px}
+.crumbs a{color:#d6e0f5}
+main.prose section{padding:36px 0}
+.prose h2{margin-top:1.2em}
+.prose h3{color:var(--navy2);margin:1.2em 0 .3em}
+.prose p,.prose li{max-width:80ch}
+.prose .wrap>p,.prose .wrap>ul,.prose .wrap>ol{font-size:1.02rem}
+.notice{background:#fff8e1;border-left:5px solid #f0b429;padding:14px 18px;border-radius:8px;margin:18px 0}
+.notice.draft{background:#fde4ea;border-left-color:var(--red)}
+.callout{background:#fff;border-radius:var(--r);padding:20px 22px;box-shadow:0 1px 3px rgba(16,24,40,.08);border-top:4px solid var(--navy);margin:20px 0}
+.sources{font-size:.92rem;color:var(--muted)}
+.sources li{margin:.25em 0}
+.filters{display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr 1fr;background:#fff;padding:16px;border-radius:var(--r);box-shadow:0 1px 3px rgba(16,24,40,.08);margin:0 0 14px}
+.filters label{display:block;font-weight:700;font-size:.85rem;color:var(--navy);margin-bottom:4px}
+.filters input,.filters select{width:100%;padding:10px 12px;border:1px solid #c9d2e3;border-radius:8px;font:inherit;background:#fff}
+.count{color:var(--muted);margin:0 0 10px}
+.tablewrap{overflow-x:auto;background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(16,24,40,.08)}
+table.dir{border-collapse:collapse;width:100%;font-size:.92rem;min-width:980px}
+table.dir th{background:var(--navy);color:#fff;text-align:left;padding:10px;vertical-align:bottom;font-size:.85rem}
+table.dir td{padding:10px;border-top:1px solid #e4e9f2;vertical-align:top}
+table.dir tr.unverified td{background:#fff8e1}
+table.dir td.name{font-weight:700;min-width:150px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#fde4ea;color:#b0102f;margin-top:4px}
+.badge.ok{background:var(--green-l);color:#1b5e20}
+.small{font-size:.82rem;color:var(--muted)}
+.cards{display:none}
+.hub-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.hub-card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 1px 3px rgba(16,24,40,.08),0 6px 18px rgba(16,24,40,.06);border-top:4px solid var(--green);display:flex;flex-direction:column}
+.hub-card h3{margin:0 0 6px;font-size:1.15rem}
+.hub-card h3 a{text-decoration:none}
+.hub-card p{color:var(--muted);margin:0 0 12px;flex:1}
+.glossary dt{font-weight:800;color:var(--navy);margin-top:18px;font-size:1.08rem}
+.glossary dd{margin:4px 0 0;max-width:80ch}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.az a{display:inline-block;padding:4px 10px;border-radius:999px;background:#dfe6f3;text-decoration:none;font-weight:700;font-size:.9rem}
+.tool-card .btn{align-self:flex-start;padding:10px 18px}
+@media (max-width:800px){.filters{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+ .nav-links{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end}
+ .nav-links a.link{display:inline;font-size:.85rem}
+ .nav{flex-wrap:wrap}
+ .filters{grid-template-columns:1fr}
+ .tablewrap{display:none}
+ .cards{display:grid;gap:14px}
+ .hcard{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+ .hcard.unverified{background:#fff8e1}
+ .hcard h3{margin:0 0 4px;font-size:1.08rem;color:var(--navy)}
+ .hcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:.92rem}
+ .hcard dt{font-weight:700;color:var(--muted)}
+ .hcard dd{margin:0}
+}
+
+.map-wrap{margin:18px 0 22px}
+#auction-map{height:480px;width:100%;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.15);z-index:0;isolation:isolate;background:#e6ebf2}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.pin-wrap{background:transparent;border:0}
+.pin{display:block;width:24px;height:24px;margin:4px 0 0 1px;border-radius:50%;background:#002868;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin-approx{background:#d97706}
+.map-legend .pin{display:inline-block;margin:0 4px;width:12px;height:12px}
+.map-pop{font-size:.9rem;line-height:1.45}
+.map-pop-links{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-weight:600}
+#auction-map img{max-width:none!important;display:inline}
+@media(max-width:600px){#auction-map{height:360px}.leaflet-popup-content{width:210px!important}}
+
+.alert-form{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 1px 3px rgba(16,24,40,.08);max-width:820px}
+.alert-form fieldset{border:1px solid #dbe2ee;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.alert-form legend{font-weight:800;color:var(--navy);padding:0 6px}
+.alert-form label{display:block;font-weight:600;margin:8px 0 4px}
+.alert-form input[type=email],.alert-form input[type=text],.alert-form select{width:100%;padding:10px 12px;border:1px solid #c9d2e3;border-radius:8px;font:inherit;background:#fff}
+.alert-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}
+.alert-form .check input{margin-top:5px;flex:none;width:18px;height:18px}
+.alert-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.alert-form select[multiple]{min-height:220px}
+.alert-note{max-width:820px}
+.alert-form .alert-type{margin:10px 0}
+.alert-form .alert-desc{margin-left:28px;margin-top:-4px}
+.alert-form .combine-note{margin-top:0;font-weight:600;color:var(--navy)}
+.alert-form .freq-help{margin:10px 0 0;padding-left:20px;font-size:.92rem}
+.alert-summary{background:#eef2f9;border:2px solid var(--navy);border-radius:12px;padding:16px 18px;margin:16px 0}
+.alert-summary h2{font-size:1.2rem;margin:0 0 8px;color:var(--navy)}
+.alert-summary p{margin:0 0 8px}
+.alert-form .alert-warning{font-size:.92rem}
+.follow-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.follow-btn,.follow-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;min-height:36px;padding:5px 14px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.follow-btn:hover,.follow-link:hover{background:#eef2f9}
+.follow-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+.follow-btn:focus-visible,.follow-link:focus-visible,.selected-houses button:focus-visible,.follow-toast a:focus-visible,.follow-toast button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.follow-btn[aria-disabled="true"]{opacity:.65;cursor:wait}
+.follow-star{color:#b77900;margin-right:5px;font-size:1.05rem}
+.follow-star[hidden],#follow-filter[hidden],#pending-follows[hidden],.follow-toast[hidden],.selected-houses[hidden]{display:none}
+#dir tbody tr.is-followed>td:first-child{box-shadow:inset 4px 0 0 #d99b00}
+#dir tbody tr.is-followed:not(.unverified) td{background:#fffbea}
+#cards .hcard.is-followed{box-shadow:0 0 0 2px #d99b00}
+.pin.pin-followed{background:#ffd34d;color:#002868;border:2px solid #002868;text-align:center;line-height:20px;font-size:16px;font-weight:800;box-sizing:border-box}
+.map-legend .pin.pin-followed{width:18px;height:18px;line-height:14px;font-size:11px;vertical-align:middle}
+.marker-cluster.cluster-followed>div{background:#ffd34d!important;color:#002868}
+.marker-cluster.cluster-followed>div:after{content:"★";display:block;line-height:0;font-size:11px;margin-top:0}
+.marker-cluster.cluster-followed{background:rgba(255,211,77,.55)!important}
+.map-pop{display:block}
+.follow-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 10px;font-size:.94rem}
+.follow-filter label{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);cursor:pointer;min-height:36px}
+.follow-filter input{width:18px;height:18px;accent-color:var(--navy)}
+.follow-filter p{margin:0;color:var(--muted)}
+.follow-toast{position:fixed;z-index:2000;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:12px 14px 12px 18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:.95rem}
+.follow-toast a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+.follow-toast-close{border:0;background:transparent;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;padding:2px 6px}
+.selected-houses{background:#fffbea;border:1.5px solid #e6c766;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.selected-houses h2{font-size:1.05rem;margin:0 0 10px;color:var(--navy)}
+.selected-houses ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 8px;padding:0}
+.selected-houses li{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:999px;padding:3px 4px 3px 12px;font-size:.9rem;font-weight:600;overflow-wrap:anywhere}
+.selected-houses li:before{content:"★";color:#b77900}
+.selected-houses button{flex:none;width:28px;height:28px;border-radius:50%;background:#eef2f9;color:var(--navy);padding:0;font-size:1.1rem!important;line-height:1}
+@media(max-width:600px){.follow-btn,.follow-link{min-height:44px;padding:7px 18px}.follow-toast{bottom:12px}.follow-toast-msg{display:block}}
+.alert-form .hint{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+.alert-form button{border:0;cursor:pointer;font:inherit}
+.alert-form button:disabled{opacity:.6;cursor:not-allowed}
+.privacy{background:#eef2f9;border-radius:10px;padding:14px 18px;margin:16px 0}
+.privacy ul{margin:6px 0 0;padding-left:20px}
+#alert-status{margin-top:12px}
+@media(max-width:600px){.alert-form .two{grid-template-columns:1fr}.alert-form{padding:16px}}
+
+</style>
+</head>
+<body>
+<div class="sale" data-sale>Launch sale: <strong>25% off the Reseller &amp; Auction Profit System v2.0</strong> on Etsy through Jan 16, 2027. <a href="https://shippityshopdigital.etsy.com/listing/4649054542/reseller-spreadsheet-auction-max-bid">Get it for $14.99 &rarr;</a></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../../" aria-label="ShippityShop Reselling Hub home">
+      <img src="../../../assets/logo-mark-128.png" width="46" height="46" alt="ShippityShop winged box logo">
+      <span>Shippity<b>Shop</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Main"><a class="link" href="../../../auction-houses/">Map &amp; Directory</a><a class="link" href="../../../alerts/">Alerts</a><a class="link" href="../../../tools/">Tools</a><a class="link" href="../../../guides/">Guides</a></nav>
+  </div>
+  <div class="wrap page-hero"><p class="crumbs"><a href="../../../">Home</a> &rsaquo; <a href="../../../tools/">Tools</a> &rsaquo; <a href="../../../tools/more/">More free tools</a> &rsaquo; Debt Payoff Calculator</p><h1>Free Debt Snowball vs. Avalanche Calculator</h1><p>Compare both payoff strategies side by side. Enter your balances, APRs, minimum payments, and extra monthly budget to see your exact debt-free date and total interest saved.</p></div>
+</header>
+<p class="wrap" style="margin:10px auto 0"><a href="../../../tools/more/">&larr; More free tools</a></p>
+<main class="wrap calc-main" style="padding-top:24px">
+  <section class="panel" aria-label="Debt inputs">
+    <div class="top-bar">
+      <h2>1. Your Debts</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="addDebtBtn">+ Add Debt</button>
+        <button type="button" class="btn sec" id="sampleBtn">Load Sample</button>
+        <button type="button" class="btn sec" id="clearBtn">Clear All</button>
+      </div>
+    </div>
+
+    <div class="debt-table-wrap">
+      <table class="debts">
+        <thead>
+          <tr>
+            <th style="width:30%">Debt Name</th>
+            <th style="width:22%">Balance ($)</th>
+            <th style="width:18%">APR (%)</th>
+            <th style="width:22%">Min. Payment ($/mo)</th>
+            <th style="width:8%"></th>
+          </tr>
+        </thead>
+        <tbody id="debtRows"></tbody>
+      </table>
+    </div>
+
+    <div class="controls-grid">
+      <div class="field">
+        <label for="extraMonthly">Extra Monthly Payment <span class="hint">added above minimums</span></label>
+        <div class="input-row"><span>$</span><input id="extraMonthly" type="number" min="0" step="10" value="250"></div>
+        <div class="presets">
+          <button type="button" class="chip" data-extra="0">$0</button>
+          <button type="button" class="chip" data-extra="100">+$100</button>
+          <button type="button" class="chip" data-extra="250">+$250</button>
+          <button type="button" class="chip" data-extra="500">+$500</button>
+          <button type="button" class="chip" data-extra="1000">+$1,000</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="lumpSum">One-Time Lump-Sum Boost <span class="hint">optional, applied month 1</span></label>
+        <div class="input-row"><span>$</span><input id="lumpSum" type="number" min="0" step="50" value="0"></div>
+        <div class="presets">
+          <button type="button" class="chip" data-lump="0">$0</button>
+          <button type="button" class="chip" data-lump="500">$500</button>
+          <button type="button" class="chip" data-lump="1000">$1,000</button>
+          <button type="button" class="chip" data-lump="2500">$2,500</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="warnBanner" class="warn-banner" role="alert"></div>
+
+  <section class="panel" aria-label="Payoff comparison results">
+    <h2>2. Side-by-Side Comparison</h2>
+
+    <div class="summary-strip" id="summaryStrip">
+      <strong id="headlineText">Enter your debts above to compare strategies.</strong>
+      <span id="totalsText"></span>
+    </div>
+
+    <div class="compare-grid">
+      <div class="method-card avalanche">
+        <span class="badge">Lowest Total Interest</span>
+        <h3>Debt Avalanche</h3>
+        <p class="desc">Targets the highest APR first to minimize interest paid.</p>
+        <div class="big-date" id="avDate">—</div>
+        <div class="big-sub" id="avMonths">—</div>
+        <div class="stats">
+          <div class="stat"><div class="k">Total Interest</div><div class="v" id="avInt">$0</div></div>
+          <div class="stat"><div class="k">Saved vs. Minimums</div><div class="v good" id="avSave">$0</div></div>
+        </div>
+      </div>
+
+      <div class="method-card snowball">
+        <span class="badge">Fastest Quick Wins</span>
+        <h3>Debt Snowball</h3>
+        <p class="desc">Targets the smallest balance first to build momentum.</p>
+        <div class="big-date" id="snDate">—</div>
+        <div class="big-sub" id="snMonths">—</div>
+        <div class="stats">
+          <div class="stat"><div class="k">Total Interest</div><div class="v" id="snInt">$0</div></div>
+          <div class="stat"><div class="k">Saved vs. Minimums</div><div class="v good" id="snSave">$0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-legend">
+        <span><i class="dot" style="background:#2e7d32"></i> Avalanche</span>
+        <span><i class="dot" style="background:#2563eb"></i> Snowball</span>
+        <span><i class="dot" style="background:#8b97ab"></i> Minimum Payments Only</span>
+      </div>
+      <svg id="balanceChart" class="chart" viewBox="0 0 800 260" role="img" aria-label="Remaining debt balance over time chart"></svg>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Payoff order by debt">
+    <h2>3. Payoff Order &amp; Timeline</h2>
+    <div class="debt-table-wrap">
+      <table class="order">
+        <thead>
+          <tr>
+            <th>Debt</th>
+            <th class="num">Balance</th>
+            <th class="num">APR</th>
+            <th class="num">Avalanche Payoff</th>
+            <th class="num">Snowball Payoff</th>
+          </tr>
+        </thead>
+        <tbody id="orderRows"></tbody>
+      </table>
+    </div>
+
+    <!-- Debt Snowball + Avalanche Calculator Etsy listing link: replace https://shippityshopdigital.etsy.com with https://www.etsy.com/listing/LISTING_ID when live -->
+    <div class="upsell">
+      <h3>Want to track your actual payments every month in Excel or Google Sheets?</h3>
+      <p>Our <strong>Debt Snowball + Avalanche Calculator</strong> spreadsheet gives you a saved payoff dashboard, month-by-month payment log, extra-payment planner, and automatic progress charts—with a one-time price and zero subscriptions.</p>
+      <div class="upsell-links">
+        <a class="btn" href="https://shippityshopdigital.etsy.com">Follow ShippityShop on Etsy</a>
+        <a class="btn sec" href="../../../tools/">Explore All Templates</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Debt Snowball vs. Avalanche FAQ</h2>
+    <h3>What is the difference between Debt Snowball and Debt Avalanche?</h3>
+    <p>Both methods pay the minimum on every debt and roll freed-up minimums plus any extra budget onto one focus debt at a time. <strong>Debt Avalanche</strong> puts extra money toward the highest-APR debt first, which mathematically saves the most interest. <strong>Debt Snowball</strong> targets the smallest balance first so you eliminate individual accounts sooner for faster psychological wins.</p>
+    <h3>Why does rolling over minimum payments matter so much?</h3>
+    <p>When you pay off your first debt, keeping your total monthly payment the same—rather than reducing it—creates a snowball effect. Even a small $50 or $100 extra payment can shave years and thousands of dollars in interest off a multi-debt payoff timeline.</p>
+    <h3>What if a minimum payment doesn't cover monthly interest?</h3>
+    <p>If a debt's monthly interest (Balance &times; APR &divide; 12) is greater than or equal to its minimum payment, the balance will grow instead of shrink until you apply extra money to it. This calculator flags that automatically so you can adjust your budget.</p>
+  </section>
+  <nav class="faq" id="related-calculators" aria-labelledby="related-calculators-title">
+    <h2 id="related-calculators-title">More free calculators</h2>
+    <p><a href="../../../tools/auction-calculator/">Free Auction Max-Bid Calculator</a>: work out the highest auction bid that still meets your resale profit goal.</p>
+    <p><a href="../../../tools/ebay-fee-calculator/">Free eBay Fee &amp; Profit Calculator</a>: estimate your net profit and ROI on an eBay sale.</p>
+    <p><a href="../../../tools/more/pto-calculator/">Free 2027 PTO Calculator</a>: estimate vacation hours earned per paycheck and plan time off.</p>
+  </nav>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../../../">Home</a> &middot; <a href="../../../auction-houses/">Map &amp; Directory</a> &middot; <a href="../../../alerts/">Alerts</a> &middot; <a href="../../../tools/">Tools</a> &middot; <a href="../../../guides/">Guides</a> &middot; <a href="../../../alerts/manage/">Manage alerts</a></p>
+    <p>Guides: <a href="../../../glossary/">Glossary</a> &middot; <a href="../../../sales-tax-guide/">Sales Tax Guide</a> &middot; <a href="../../../shipping-guide/">Shipping Guide</a> &middot; <a href="../../../pricing-research/">Pricing Research</a></p>
+    <p><a href="../../../tools/more/">More free tools</a> &middot; <a href="https://shippityshopdigital.etsy.com">Etsy Shop</a></p>
+    <p>Information on this site is for general guidance only and is not tax, legal or financial advice. Auction houses and platforms named here are not affiliated with Shippity Shop LLC.</p>
+    <p>&copy; 2026 Shippity Shop LLC. Etsy is a trademark of Etsy, Inc.</p>
+  </div>
+</footer>
+<script>
+(function(){ if (Date.now() > Date.parse('2027-01-17T08:00:00Z')) {
+  document.querySelectorAll('[data-sale]').forEach(function(e){e.hidden=true;});
+  document.querySelectorAll('[data-nosale]').forEach(function(e){e.hidden=false;}); } })();
+</script>
+<script>
+(function(){
+  const MAX_MONTHS = 600;
+  const SAMPLE = [
+    { name: 'Medical / Small Loan', balance: 1500, apr: 6.50, min: 60 },
+    { name: 'Store Card', balance: 2600, apr: 27.99, min: 80 },
+    { name: 'Visa Credit Card', balance: 5200, apr: 24.99, min: 145 },
+    { name: 'Auto Loan', balance: 9500, apr: 6.90, min: 285 }
+  ];
+
+  const rowsEl = document.getElementById('debtRows');
+  const extraEl = document.getElementById('extraMonthly');
+  const lumpEl = document.getElementById('lumpSum');
+  const warnEl = document.getElementById('warnBanner');
+
+  const fmt$ = n => '$' + Math.round(n).toLocaleString('en-US');
+  const fmtExact$ = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function addMonthsLabel(months) {
+    if (!isFinite(months)) return '50+ yrs';
+    if (months === 0) return 'Paid off';
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + months);
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+
+  function fmtDuration(months) {
+    if (!isFinite(months)) return 'Never (increase payment)';
+    if (months === 0) return '0 months';
+    const y = Math.floor(months / 12);
+    const m = months % 12;
+    if (y === 0) return m + (m === 1 ? ' month' : ' months');
+    if (m === 0) return y + (y === 1 ? ' yr' : ' yrs');
+    return y + ' yr ' + m + ' mo';
+  }
+
+  function createRow(d = { name: '', balance: '', apr: '', min: '' }) {
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="text" class="d-name" placeholder="e.g. Chase Visa" value="' + String(d.name || '').replace(/"/g, '&quot;') + '"></td>' +
+      '<td><input type="number" class="d-bal" min="0" step="10" placeholder="0" value="' + (d.balance !== '' ? d.balance : '') + '"></td>' +
+      '<td><input type="number" class="d-apr" min="0" max="100" step="0.01" placeholder="19.99" value="' + (d.apr !== '' ? d.apr : '') + '"></td>' +
+      '<td><input type="number" class="d-min" min="0" step="5" placeholder="50" value="' + (d.min !== '' ? d.min : '') + '"></td>' +
+      '<td style="text-align:center"><button type="button" class="del-btn" title="Remove debt" aria-label="Remove debt">&times;</button></td>';
+    tr.querySelector('.del-btn').addEventListener('click', () => {
+      tr.remove();
+      if (!rowsEl.children.length) createRow();
+      update();
+    });
+    tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', update));
+    rowsEl.appendChild(tr);
+  }
+
+  function readDebts() {
+    const list = [];
+    rowsEl.querySelectorAll('tr').forEach((tr, idx) => {
+      const name = tr.querySelector('.d-name').value.trim() || ('Debt ' + (idx + 1));
+      const balance = Math.max(0, parseFloat(tr.querySelector('.d-bal').value) || 0);
+      const apr = Math.max(0, parseFloat(tr.querySelector('.d-apr').value) || 0);
+      const min = Math.max(0, parseFloat(tr.querySelector('.d-min').value) || 0);
+      if (balance > 0) list.push({ id: idx, name, balance, apr, min });
+    });
+    return list;
+  }
+
+  function simulate(debts, strategy, extraMonthly, lumpSum) {
+    const items = debts.map(d => ({ ...d, bal: d.balance, payoffMonth: null }));
+    const totalMinBudget = items.reduce((s, d) => s + d.min, 0);
+    const totalBudget = strategy === 'minimum' ? totalMinBudget : totalMinBudget + extraMonthly;
+    let totalInterest = 0;
+    const curve = [items.reduce((s, d) => s + d.bal, 0)];
+    let month = 0;
+
+    while (month < MAX_MONTHS && items.some(d => d.bal > 0.005)) {
+      month++;
+      // 1. Accrue monthly interest
+      for (const d of items) {
+        if (d.bal <= 0.005) continue;
+        const interest = d.bal * (d.apr / 100 / 12);
+        d.bal += interest;
+        totalInterest += interest;
+      }
+
+      // 2. Pay minimums
+      let spent = 0;
+      for (const d of items) {
+        if (d.bal <= 0.005) continue;
+        const pay = Math.min(d.bal, d.min);
+        d.bal -= pay;
+        spent += pay;
+        if (d.bal <= 0.005) { d.bal = 0; if (d.payoffMonth === null) d.payoffMonth = month; }
+      }
+
+      // 3. Apply rollover + extra (+ lumpSum in month 1) for snowball / avalanche
+      if (strategy !== 'minimum') {
+        let pool = Math.max(0, totalBudget - spent) + (month === 1 ? lumpSum : 0);
+        const active = items.filter(d => d.bal > 0.005);
+        active.sort((a, b) => {
+          if (strategy === 'avalanche') return (b.apr - a.apr) || (a.bal - b.bal);
+          return (a.bal - b.bal) || (b.apr - a.apr);
+        });
+        for (const d of active) {
+          if (pool <= 0.005) break;
+          const pay = Math.min(d.bal, pool);
+          d.bal -= pay;
+          pool -= pay;
+          if (d.bal <= 0.005) { d.bal = 0; if (d.payoffMonth === null) d.payoffMonth = month; }
+        }
+      }
+
+      const rem = items.reduce((s, d) => s + d.bal, 0);
+      curve.push(rem);
+    }
+
+    const done = !items.some(d => d.bal > 0.005);
+    return {
+      months: done ? month : Infinity,
+      totalInterest,
+      curve,
+      payoffById: Object.fromEntries(items.map(d => [d.id, d.payoffMonth]))
+    };
+  }
+
+  function renderChart(avCurve, snCurve, minCurve) {
+    const svg = document.getElementById('balanceChart');
+    const maxLen = Math.max(avCurve.length, snCurve.length, Math.min(minCurve.length, Math.max(avCurve.length, snCurve.length) + 24), 2);
+    const maxBal = Math.max(avCurve[0] || 1, 1);
+    const W = 800, H = 260, pL = 62, pR = 18, pT = 16, pB = 34;
+    const plotW = W - pL - pR, plotH = H - pT - pB;
+
+    const x = i => pL + (i / (maxLen - 1)) * plotW;
+    const y = v => pT + plotH - (Math.max(0, v) / maxBal) * plotH;
+
+    const pathFor = arr => arr.slice(0, maxLen).map((v, i) => (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+
+    let grid = '';
+    for (let t = 0; t <= 4; t++) {
+      const val = (maxBal * t) / 4;
+      const yy = y(val).toFixed(1);
+      grid += '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="#e6ecf5" stroke-width="1"/>';
+      grid += '<text x="' + (pL - 8) + '" y="' + (Number(yy) + 4) + '" text-anchor="end" font-size="11" fill="#5a6578">' + fmt$(val) + '</text>';
+    }
+
+    const ticks = 5;
+    for (let k = 0; k <= ticks; k++) {
+      const mIdx = Math.round(((maxLen - 1) * k) / ticks);
+      const xx = x(mIdx).toFixed(1);
+      const lbl = mIdx === 0 ? 'Now' : (mIdx < 12 ? mIdx + 'm' : (mIdx / 12).toFixed(1).replace(/.0$/, '') + 'y');
+      grid += '<text x="' + xx + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#5a6578">' + lbl + '</text>';
+    }
+
+    svg.innerHTML =
+      grid +
+      '<path d="' + pathFor(minCurve) + '" fill="none" stroke="#8b97ab" stroke-width="2" stroke-dasharray="5 5"/>' +
+      '<path d="' + pathFor(snCurve) + '" fill="none" stroke="#2563eb" stroke-width="3"/>' +
+      '<path d="' + pathFor(avCurve) + '" fill="none" stroke="#2e7d32" stroke-width="3"/>';
+  }
+
+  function update() {
+    const debts = readDebts();
+    const extra = Math.max(0, parseFloat(extraEl.value) || 0);
+    const lump = Math.max(0, parseFloat(lumpEl.value) || 0);
+
+    if (!debts.length) {
+      warnEl.style.display = 'none';
+      document.getElementById('headlineText').textContent = 'Add at least one debt with a balance above $0.';
+      document.getElementById('totalsText').textContent = '';
+      document.getElementById('orderRows').innerHTML = '';
+      document.getElementById('balanceChart').innerHTML = '';
+      return;
+    }
+
+    const totalBal = debts.reduce((s, d) => s + d.balance, 0);
+    const totalMin = debts.reduce((s, d) => s + d.min, 0);
+    const monthlyIntSum = debts.reduce((s, d) => s + d.balance * (d.apr / 100 / 12), 0);
+
+    const negAm = debts.filter(d => d.min <= d.balance * (d.apr / 100 / 12) && d.apr > 0);
+    if (totalMin + extra <= monthlyIntSum) {
+      warnEl.style.display = 'block';
+      warnEl.textContent = 'Warning: Your total monthly payment (' + fmtExact$(totalMin + extra) + ') does not cover first-month interest (' + fmtExact$(monthlyIntSum) + '). Increase your monthly payment to pay off these debts.';
+    } else if (negAm.length) {
+      warnEl.style.display = 'block';
+      warnEl.textContent = 'Note: On minimums alone, ' + negAm.map(d => d.name).join(', ') + ' accrues more interest than its minimum payment. Extra payments or rollover will still pay it off.';
+    } else {
+      warnEl.style.display = 'none';
+    }
+
+    const minRes = simulate(debts, 'minimum', 0, 0);
+    const avRes = simulate(debts, 'avalanche', extra, lump);
+    const snRes = simulate(debts, 'snowball', extra, lump);
+
+    document.getElementById('avDate').textContent = addMonthsLabel(avRes.months);
+    document.getElementById('avMonths').textContent = fmtDuration(avRes.months);
+    document.getElementById('avInt').textContent = fmt$(avRes.totalInterest);
+    document.getElementById('avSave').textContent = isFinite(minRes.months) ? fmt$(Math.max(0, minRes.totalInterest - avRes.totalInterest)) : 'Avoids growing debt';
+
+    document.getElementById('snDate').textContent = addMonthsLabel(snRes.months);
+    document.getElementById('snMonths').textContent = fmtDuration(snRes.months);
+    document.getElementById('snInt').textContent = fmt$(snRes.totalInterest);
+    document.getElementById('snSave').textContent = isFinite(minRes.months) ? fmt$(Math.max(0, minRes.totalInterest - snRes.totalInterest)) : 'Avoids growing debt';
+
+    const diff = snRes.totalInterest - avRes.totalInterest;
+    const mDiff = (isFinite(snRes.months) && isFinite(avRes.months)) ? (snRes.months - avRes.months) : 0;
+    if (diff > 5) {
+      document.getElementById('headlineText').textContent = 'Avalanche saves ' + fmt$(diff) + ' more in interest than Snowball' + (mDiff > 0 ? ' (' + mDiff + ' mo faster)' : '') + '.';
+    } else {
+      document.getElementById('headlineText').textContent = 'Both methods cost nearly the same — Snowball gives you faster early wins!';
+    }
+    document.getElementById('totalsText').textContent = 'Total Debt: ' + fmt$(totalBal) + ' · Monthly Budget: ' + fmt$(totalMin + extra);
+
+    renderChart(avRes.curve, snRes.curve, minRes.curve);
+
+    const tbody = document.getElementById('orderRows');
+    tbody.innerHTML = debts.map(d => {
+      const avM = avRes.payoffById[d.id];
+      const snM = snRes.payoffById[d.id];
+      return '<tr>' +
+        '<td><strong>' + d.name.replace(/</g, '&lt;') + '</strong></td>' +
+        '<td class="num">' + fmt$(d.balance) + '</td>' +
+        '<td class="num">' + d.apr.toFixed(2) + '%</td>' +
+        '<td class="num">' + (avM ? 'Month ' + avM + ' (' + addMonthsLabel(avM) + ')' : '—') + '</td>' +
+        '<td class="num">' + (snM ? 'Month ' + snM + ' (' + addMonthsLabel(snM) + ')' : '—') + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.getElementById('addDebtBtn').addEventListener('click', () => {
+    if (rowsEl.children.length < 15) createRow();
+  });
+  document.getElementById('sampleBtn').addEventListener('click', () => {
+    rowsEl.innerHTML = '';
+    SAMPLE.forEach(createRow);
+    extraEl.value = 250;
+    lumpEl.value = 0;
+    update();
+  });
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    rowsEl.innerHTML = '';
+    createRow();
+    extraEl.value = 0;
+    lumpEl.value = 0;
+    update();
+  });
+  document.querySelectorAll('.chip[data-extra]').forEach(btn => {
+    btn.addEventListener('click', () => { extraEl.value = btn.dataset.extra; update(); });
+  });
+  document.querySelectorAll('.chip[data-lump]').forEach(btn => {
+    btn.addEventListener('click', () => { lumpEl.value = btn.dataset.lump; update(); });
+  });
+  extraEl.addEventListener('input', update);
+  lumpEl.addEventListener('input', update);
+
+  SAMPLE.forEach(createRow);
+  update();
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

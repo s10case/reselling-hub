@@ -1,0 +1,320 @@
+[
+  {
+    "house_id": "just-average-goods",
+    "platform": "proxibid",
+    "url": "https://www.proxibid.com/Just-Average-Goods/auction-house/10371",
+    "status": "ok",
+    "found": 1,
+    "in_window": 0
+  },
+  {
+    "house_id": "ehli-auctions-ehli-industrial-llc",
+    "platform": "cyberauctions",
+    "url": "https://cyberauctions.com/Auctions.php",
+    "status": "ok",
+    "found": 9,
+    "in_window": 2
+  },
+  {
+    "house_id": "mercury-auctions",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/60268/mercury-auctions",
+    "status": "ok",
+    "found": 4,
+    "in_window": 4
+  },
+  {
+    "house_id": "home-bass-auctions",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/128127/home-bass-auctions",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "washington-surplus-inc",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/88490/washington-surplus-inc",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "affordable-thrifts-pnw",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/134890/affordable-thrifts-pnw",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "auction-bosses",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/115943/auction-bosses",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "randomstuf",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/139960/randomstuf",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "washington-estate-liquidation",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/87073/washington-estate-liquidation",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "island-auction",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/118150/island-auction",
+    "status": "ok",
+    "found": 1,
+    "in_window": 0
+  },
+  {
+    "house_id": "seattle-auction-company",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/150179/seattle-auction-company",
+    "status": "ok",
+    "found": 1,
+    "in_window": 0
+  },
+  {
+    "house_id": "meridian-equipment-inc",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/87443/meridian-equipment-inc",
+    "status": "ok",
+    "found": 3,
+    "in_window": 0
+  },
+  {
+    "house_id": "the-expediter-llc",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/137869/the-expediter-llc",
+    "status": "ok",
+    "found": 4,
+    "in_window": 0
+  },
+  {
+    "house_id": "big-al-s-auction",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/80147/big-als-auction",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "nw-auction-block",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/123684/nw-auction-block",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "auctioning-usa-llc",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/141945/auctioning-usa-llc",
+    "status": "ok",
+    "found": 1,
+    "in_window": 0
+  },
+  {
+    "house_id": "ctm-unlimited-auctions",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/46744/ctm-unlimited-auctions",
+    "status": "ok",
+    "found": 2,
+    "in_window": 2
+  },
+  {
+    "house_id": "washington-state-des-surplus-operations",
+    "platform": "govdeals",
+    "url": "https://www.govdeals.com/en/wasurplus",
+    "status": "blocked",
+    "note": "robots.txt refused (HTTP 401/403); skipped to be safe"
+  },
+  {
+    "house_id": "king-county-surplus",
+    "platform": "govdeals",
+    "url": "https://www.govdeals.com/kingcountywa",
+    "status": "blocked",
+    "note": "robots.txt refused (HTTP 401/403); skipped to be safe"
+  },
+  {
+    "house_id": "atx-auctions-portland",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/148249/atx-auctions-portland",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "commercial-industrial-auctioneers",
+    "platform": "proxibid",
+    "url": "https://www.proxibid.com/Commercial-Industrial-Auctioneers/auction-house/2327",
+    "status": "ok",
+    "found": 1,
+    "in_window": 0
+  },
+  {
+    "house_id": "pdx-furnish",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/150772/pdx-furnish",
+    "status": "ok",
+    "found": 2,
+    "in_window": 1
+  },
+  {
+    "house_id": "wilbur-auction",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/83373/wilbur-auction",
+    "status": "ok",
+    "found": 7,
+    "in_window": 6
+  },
+  {
+    "house_id": "bid-win-auction",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/92197/bid-win-auction",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "buyer-s-market-inc-dba-gcas",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/89654/buyers-market-inc--dba-gcas",
+    "status": "ok",
+    "found": 2,
+    "in_window": 2
+  },
+  {
+    "house_id": "maniac-mark-s",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/86692/maniac-marks",
+    "status": "ok",
+    "found": 1,
+    "in_window": 0
+  },
+  {
+    "house_id": "moore-auctioneering-llc",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/148337/moore-auctioneering-llc-",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "prairiewind-liquidators",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/101138/prairiewind-liquidators",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "state-of-oregon-surplus-property-program",
+    "platform": "publicsurplus",
+    "url": "https://www.publicsurplus.com/sms/state,or/browse/home",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "antique-finder-services-inc",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/86407/antique-finder-services-inc",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "consign-online-llc",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/103197/consign-online-llc",
+    "status": "ok",
+    "found": 3,
+    "in_window": 3
+  },
+  {
+    "house_id": "auction-depot",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/79757/auction-depot",
+    "status": "ok",
+    "found": 2,
+    "in_window": 2
+  },
+  {
+    "house_id": "atx-auctions-idaho-falls",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/128109/atx-auctions-idaho-falls",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "bighorn-auction-co",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/65848/bighorn-auction-co-",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "idaho-auction-barn",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/59421/idaho-auction-barn",
+    "status": "ok",
+    "found": 3,
+    "in_window": 1
+  },
+  {
+    "house_id": "rock-creek-auction-co",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/87408/rock-creek-auction-co-",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "treasure-valley-auction",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/63504/treasure-valley-auction",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  },
+  {
+    "house_id": "rod-fivecoat-auctions",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/79492/rod-fivecoat-auctions",
+    "status": "ok",
+    "found": 3,
+    "in_window": 2
+  },
+  {
+    "house_id": "one-more-time-live-auctions",
+    "platform": "hibid",
+    "url": "https://hibid.com/company/148257/one-more-time-live-auctions",
+    "status": "ok",
+    "found": 1,
+    "in_window": 0
+  },
+  {
+    "house_id": "state-of-idaho-surplus-property",
+    "platform": "publicsurplus",
+    "url": "https://www.publicsurplus.com/sms/state,id/browse/home",
+    "status": "ok",
+    "found": 1,
+    "in_window": 1
+  }
+]

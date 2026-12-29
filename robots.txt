@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reselling.shippityshop.com/sitemap.xml

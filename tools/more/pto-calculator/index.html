@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 2027 PTO &amp; Vacation Accrual Calculator | ShippityShop</title>
+<meta name="description" content="Free 2027 PTO calculator for vacation hours earned per paycheck. Plan time off, spot negative balances, check carryover limits, and estimate payout value.">
+<link rel="canonical" href="https://reselling.shippityshop.com/tools/more/pto-calculator/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShippityShop Reselling Hub">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free 2027 PTO &amp; Vacation Accrual Calculator | ShippityShop">
+<meta property="og:description" content="Free 2027 PTO calculator for vacation hours earned per paycheck. Plan time off, spot negative balances, check carryover limits, and estimate payout value.">
+<meta property="og:url" content="https://reselling.shippityshop.com/tools/more/pto-calculator/index.html">
+<meta property="og:image" content="https://reselling.shippityshop.com/assets/pto-time-off-tracker-2027.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#002868">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "ShippityShop 2027 PTO & Vacation Accrual Calculator", "url": "https://reselling.shippityshop.com/tools/more/pto-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based 2027 PTO and vacation accrual calculator with paycheck accrual rates, month-by-month balance projection, accrual caps, carryover limits, and payout value.", "isAccessibleForFree": true, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "ShippityShop", "url": "https://reselling.shippityshop.com/tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is biweekly PTO accrual calculated for 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your annual PTO hours by 26 pay periods. For example, 120 hours per year (15 eight-hour days) equals 4.62 hours per biweekly paycheck. In 2027, a standard Friday biweekly schedule starting January 8 has two 3-paycheck months (April and October), which this calculator models automatically."}}, {"@type": "Question", "name": "What is the difference between an accrual cap and a year-end carryover limit?", "acceptedAnswer": {"@type": "Answer", "text": "An accrual cap stops you from earning new PTO whenever your balance hits the ceiling during the year until you take time off. A year-end carryover limit (use-it-or-lose-it) lets you accrue all year, then forfeits any unused hours above the limit on December 31."}}, {"@type": "Question", "name": "How do I estimate PTO payout value?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your hourly wage (or divide annual salary by 2,080 hours) to see the gross dollar value of your projected year-end balance and any hours at risk of forfeiture. Payout rules vary by state and employer policy."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://reselling.shippityshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://reselling.shippityshop.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "More free tools", "item": "https://reselling.shippityshop.com/tools/more/"}, {"@type": "ListItem", "position": 4, "name": "2027 PTO Calculator", "item": "https://reselling.shippityshop.com/tools/more/pto-calculator/"}]}
+</script>
+<style>
+main.calc-main.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+main.calc-main .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:none;cursor:pointer;font-size:.92rem;transition:background .15s}
+main.calc-main .btn:hover{background:#256b29}
+main.calc-main .btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--border)}
+main.calc-main .btn.sec:hover{background:#eef2f9}
+main.calc-main main{padding:32px 0 56px}
+main.calc-main .panel{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 1px 3px rgba(16,24,40,.08),0 6px 18px rgba(16,24,40,.05);margin-bottom:24px}
+main.calc-main .panel h2{margin:0 0 14px;font-size:1.2rem;color:var(--navy)}
+main.calc-main .top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+main.calc-main .top-bar h2{margin:0}
+main.calc-main .actions{display:flex;gap:8px;flex-wrap:wrap}
+main.calc-main .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){main.calc-main .form-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){main.calc-main .form-grid{grid-template-columns:1fr}}
+main.calc-main .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--ink)}
+main.calc-main .field .hint{font-weight:400;font-size:.78rem;color:var(--muted)}
+main.calc-main .input-row{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;background:#fff;overflow:hidden}
+main.calc-main .input-row:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,40,104,.12)}
+main.calc-main .input-row span{padding:0 10px;color:var(--muted);font-weight:700;font-size:.86rem;background:#f7f9fc;align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--border)}
+main.calc-main .input-row input,main.calc-main .input-row select{flex:1;border:none;padding:9px 11px;font-size:.98rem;font-family:inherit;outline:none;min-width:0;background:#fff;color:var(--ink)}
+main.calc-main .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+main.calc-main .chip{background:#eef2f9;color:var(--navy);border:1px solid #d4ddec;border-radius:999px;padding:3px 9px;font-size:.78rem;font-weight:600;cursor:pointer}
+main.calc-main .chip:hover{background:#dde6f5}
+main.calc-main .table-wrap{overflow-x:auto}
+main.calc-main table.trips{width:100%;border-collapse:collapse;min-width:520px}
+main.calc-main table.trips th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--border)}
+main.calc-main table.trips td{padding:7px 6px;border-bottom:1px solid #edf1f7;vertical-align:middle}
+main.calc-main table.trips input,main.calc-main table.trips select{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.94rem;font-family:inherit;color:var(--ink);background:#fff}
+main.calc-main table.trips input:focus,main.calc-main table.trips select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,40,104,.1)}
+main.calc-main .del-btn{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px 8px;border-radius:6px}
+main.calc-main .del-btn:hover{background:var(--red-l);color:var(--red)}
+main.calc-main .banner{display:none;border-radius:10px;padding:12px 14px;font-size:.92rem;font-weight:600;margin-bottom:14px}
+main.calc-main .banner.red{background:var(--red-l);color:var(--red);border:1px solid #f5b7c4}
+main.calc-main .banner.amber{background:var(--amber-l);color:var(--amber);border:1px solid #f6d58b}
+main.calc-main .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+@media (max-width:860px){main.calc-main .kpi-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){main.calc-main .kpi-grid{grid-template-columns:1fr}}
+main.calc-main .kpi{background:#f7f9fc;border:1.5px solid #e1e8f4;border-radius:12px;padding:16px}
+main.calc-main .kpi .k{font-size:.75rem;text-transform:uppercase;letter-spacing:.45px;color:var(--muted);font-weight:700}
+main.calc-main .kpi .v{font-size:1.55rem;font-weight:800;color:var(--navy);margin-top:4px;line-height:1.15;font-variant-numeric:tabular-nums}
+main.calc-main .kpi .v.good{color:var(--green)}
+main.calc-main .kpi .v.bad{color:var(--red)}
+main.calc-main .kpi .s{font-size:.82rem;color:var(--muted);margin-top:4px}
+main.calc-main .chart-box{margin:8px 0 20px}
+main.calc-main .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);margin-bottom:8px}
+main.calc-main .chart-legend span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+main.calc-main .dot{width:12px;height:4px;border-radius:2px;display:inline-block}
+main.calc-main svg.chart{width:100%;height:auto;display:block;background:#fafcff;border:1px solid #e6ecf5;border-radius:10px}
+main.calc-main table.sched{width:100%;border-collapse:collapse;font-size:.91rem;min-width:620px}
+main.calc-main table.sched th{text-align:left;font-size:.76rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:9px 8px;border-bottom:2px solid var(--border)}
+main.calc-main table.sched td{padding:9px 8px;border-bottom:1px solid #edf1f7;font-variant-numeric:tabular-nums}
+main.calc-main table.sched td.num,main.calc-main table.sched th.num{text-align:right}
+main.calc-main .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700}
+main.calc-main .pill.ok{background:var(--green-l);color:#1b5e20}
+main.calc-main .pill.neg{background:var(--red-l);color:var(--red)}
+main.calc-main .pill.cap{background:var(--amber-l);color:var(--amber)}
+main.calc-main .upsell{background:#eef5ee;border:1.5px solid #c5e0c6;border-radius:var(--r);padding:22px;margin-top:20px}
+main.calc-main .upsell h3{margin:0 0 6px;font-size:1.08rem;color:#1b5e20}
+main.calc-main .upsell p{margin:0 0 14px;font-size:.93rem;color:#2b3a2e}
+main.calc-main .upsell-links{display:flex;gap:10px;flex-wrap:wrap}
+main.calc-main .faq{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+main.calc-main .faq h2{margin:0 0 14px;font-size:1.2rem;color:var(--navy)}
+main.calc-main .faq h3{margin:16px 0 6px;font-size:1rem;color:var(--ink)}
+main.calc-main .faq p{margin:0;font-size:.93rem;color:var(--muted)}
+@media (max-width:600px){}
+main.calc-main #related-calculators{margin-top:24px}
+main.calc-main #related-calculators p{margin:0 0 12px}
+main.calc-main #related-calculators a{font-weight:600;color:var(--navy)}
+main.calc-main{padding-bottom:48px}
+</style>
+<style>
+
+:root{--navy:#002868;--navy2:#1f3864;--green:#2e7d32;--green-l:#e3f1e4;--red:#dc143c;--ink:#1b2433;--muted:#5a6578;--bg:#f5f7fb;--card:#fff;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--navy)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.3rem;letter-spacing:.2px}
+.brand img{width:46px;height:46px;border-radius:10px}
+.brand span b{color:#ff4d6d}
+.nav-links{display:flex;align-items:center;gap:14px}
+.nav-links a.link{color:#d6e0f5;text-decoration:none;font-weight:600;font-size:.95rem}
+.nav-links a.link:hover{color:#fff}
+.nav a.btn{padding:9px 16px;font-size:.95rem}
+.hero{padding:44px 0 64px;text-align:center}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.12;margin:.2em 0 .35em;font-weight:800}
+.hero p{font-size:clamp(1.05rem,2.2vw,1.25rem);color:#d6e0f5;max-width:680px;margin:0 auto 26px}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .1s,background .15s}
+.btn:hover{background:#256b29;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.75);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px;padding:0;list-style:none}
+.pills li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.92rem}
+section{padding:56px 0}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 6px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.08),0 6px 18px rgba(16,24,40,.06);display:flex;flex-direction:column}
+.card a.img{display:block;aspect-ratio:5/4;background:var(--navy2)}
+.card a.img img,.card .img img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 6px;font-size:1.15rem;line-height:1.3}
+.card h3 a{text-decoration:none;color:var(--ink)}
+.card p{margin:0 0 14px;color:var(--muted);font-size:.97rem;flex:1}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;font-weight:700}
+.price .now{color:var(--green);font-size:1.3rem}
+.card .btn{text-align:center;padding:12px 20px}
+.rel{position:relative}
+.soon{background:#eef2f9}
+.soon .card .img{aspect-ratio:5/4;background:var(--navy2);position:relative}
+.soon .card .img img{filter:saturate(.85);opacity:.92}
+.label.best{background:#fde4ea;color:#b0102f;margin-bottom:8px}
+.label.pro{background:#e3f1e4;color:#1b5e20;margin-bottom:8px}
+.label{display:inline-block;color:var(--navy);background:#dfe6f3;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;align-self:flex-start}
+.why{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.why div{background:#fff;border-radius:var(--r);padding:20px;border-top:4px solid var(--green);box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.why h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+.why p{margin:0;color:var(--muted);font-size:.95rem}
+.cta{background:var(--navy);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#d6e0f5;margin:0 0 22px}
+footer{background:#001a45;color:#aab7d1;font-size:.9rem;padding:26px 0;text-align:center}
+footer a{color:#fff}
+footer p{margin:.35em 0}
+@media (max-width:600px){.nav a.btn,.nav-links a.link{display:none}.hero{padding:30px 0 48px}section{padding:44px 0}.btn{width:100%;max-width:340px}}
+.sale{background:var(--green);color:#fff;text-align:center;font-weight:600;padding:9px 16px;font-size:.95rem}
+.sale a{color:#fff}
+.price .was{color:var(--muted);text-decoration:line-through;font-weight:500}
+.price .tag{background:var(--green-l);color:var(--green);font-size:.78rem;padding:3px 8px;border-radius:999px}
+[hidden]{display:none!important}
+.free-calculators{padding:32px 0}
+.free-calculators h2{color:var(--navy);margin:0 0 12px}
+.free-calculators ul{list-style:none;margin:0;padding:0}
+.free-calculators li{padding:6px 0;color:var(--muted)}
+.free-calculators a{color:var(--navy);font-weight:600;text-decoration:underline}
+
+
+header .nav{padding:14px 20px}
+@media(max-width:600px){header .nav-links{width:100%;justify-content:flex-start;gap:4px 18px}header .nav-links a.link{display:inline-block;padding:6px 0;font-size:.92rem}}
+.nav-links a.link.active{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.page-hero{padding:36px 0 40px}
+.page-hero h1{font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.15;margin:.2em 0 .35em;font-weight:800}
+.page-hero p{font-size:clamp(1rem,2vw,1.18rem);color:#d6e0f5;max-width:760px;margin:0}
+.crumbs{font-size:.88rem;color:#d6e0f5;margin:0 0 6px}
+.crumbs a{color:#d6e0f5}
+main.prose section{padding:36px 0}
+.prose h2{margin-top:1.2em}
+.prose h3{color:var(--navy2);margin:1.2em 0 .3em}
+.prose p,.prose li{max-width:80ch}
+.prose .wrap>p,.prose .wrap>ul,.prose .wrap>ol{font-size:1.02rem}
+.notice{background:#fff8e1;border-left:5px solid #f0b429;padding:14px 18px;border-radius:8px;margin:18px 0}
+.notice.draft{background:#fde4ea;border-left-color:var(--red)}
+.callout{background:#fff;border-radius:var(--r);padding:20px 22px;box-shadow:0 1px 3px rgba(16,24,40,.08);border-top:4px solid var(--navy);margin:20px 0}
+.sources{font-size:.92rem;color:var(--muted)}
+.sources li{margin:.25em 0}
+.filters{display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr 1fr;background:#fff;padding:16px;border-radius:var(--r);box-shadow:0 1px 3px rgba(16,24,40,.08);margin:0 0 14px}
+.filters label{display:block;font-weight:700;font-size:.85rem;color:var(--navy);margin-bottom:4px}
+.filters input,.filters select{width:100%;padding:10px 12px;border:1px solid #c9d2e3;border-radius:8px;font:inherit;background:#fff}
+.count{color:var(--muted);margin:0 0 10px}
+.tablewrap{overflow-x:auto;background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(16,24,40,.08)}
+table.dir{border-collapse:collapse;width:100%;font-size:.92rem;min-width:980px}
+table.dir th{background:var(--navy);color:#fff;text-align:left;padding:10px;vertical-align:bottom;font-size:.85rem}
+table.dir td{padding:10px;border-top:1px solid #e4e9f2;vertical-align:top}
+table.dir tr.unverified td{background:#fff8e1}
+table.dir td.name{font-weight:700;min-width:150px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#fde4ea;color:#b0102f;margin-top:4px}
+.badge.ok{background:var(--green-l);color:#1b5e20}
+.small{font-size:.82rem;color:var(--muted)}
+.cards{display:none}
+.hub-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.hub-card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 1px 3px rgba(16,24,40,.08),0 6px 18px rgba(16,24,40,.06);border-top:4px solid var(--green);display:flex;flex-direction:column}
+.hub-card h3{margin:0 0 6px;font-size:1.15rem}
+.hub-card h3 a{text-decoration:none}
+.hub-card p{color:var(--muted);margin:0 0 12px;flex:1}
+.glossary dt{font-weight:800;color:var(--navy);margin-top:18px;font-size:1.08rem}
+.glossary dd{margin:4px 0 0;max-width:80ch}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.az a{display:inline-block;padding:4px 10px;border-radius:999px;background:#dfe6f3;text-decoration:none;font-weight:700;font-size:.9rem}
+.tool-card .btn{align-self:flex-start;padding:10px 18px}
+@media (max-width:800px){.filters{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+ .nav-links{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end}
+ .nav-links a.link{display:inline;font-size:.85rem}
+ .nav{flex-wrap:wrap}
+ .filters{grid-template-columns:1fr}
+ .tablewrap{display:none}
+ .cards{display:grid;gap:14px}
+ .hcard{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+ .hcard.unverified{background:#fff8e1}
+ .hcard h3{margin:0 0 4px;font-size:1.08rem;color:var(--navy)}
+ .hcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:.92rem}
+ .hcard dt{font-weight:700;color:var(--muted)}
+ .hcard dd{margin:0}
+}
+
+.map-wrap{margin:18px 0 22px}
+#auction-map{height:480px;width:100%;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.15);z-index:0;isolation:isolate;background:#e6ebf2}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.pin-wrap{background:transparent;border:0}
+.pin{display:block;width:24px;height:24px;margin:4px 0 0 1px;border-radius:50%;background:#002868;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin-approx{background:#d97706}
+.map-legend .pin{display:inline-block;margin:0 4px;width:12px;height:12px}
+.map-pop{font-size:.9rem;line-height:1.45}
+.map-pop-links{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-weight:600}
+#auction-map img{max-width:none!important;display:inline}
+@media(max-width:600px){#auction-map{height:360px}.leaflet-popup-content{width:210px!important}}
+
+.alert-form{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 1px 3px rgba(16,24,40,.08);max-width:820px}
+.alert-form fieldset{border:1px solid #dbe2ee;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.alert-form legend{font-weight:800;color:var(--navy);padding:0 6px}
+.alert-form label{display:block;font-weight:600;margin:8px 0 4px}
+.alert-form input[type=email],.alert-form input[type=text],.alert-form select{width:100%;padding:10px 12px;border:1px solid #c9d2e3;border-radius:8px;font:inherit;background:#fff}
+.alert-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}
+.alert-form .check input{margin-top:5px;flex:none;width:18px;height:18px}
+.alert-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.alert-form select[multiple]{min-height:220px}
+.alert-note{max-width:820px}
+.alert-form .alert-type{margin:10px 0}
+.alert-form .alert-desc{margin-left:28px;margin-top:-4px}
+.alert-form .combine-note{margin-top:0;font-weight:600;color:var(--navy)}
+.alert-form .freq-help{margin:10px 0 0;padding-left:20px;font-size:.92rem}
+.alert-summary{background:#eef2f9;border:2px solid var(--navy);border-radius:12px;padding:16px 18px;margin:16px 0}
+.alert-summary h2{font-size:1.2rem;margin:0 0 8px;color:var(--navy)}
+.alert-summary p{margin:0 0 8px}
+.alert-form .alert-warning{font-size:.92rem}
+.follow-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.follow-btn,.follow-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;min-height:36px;padding:5px 14px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.follow-btn:hover,.follow-link:hover{background:#eef2f9}
+.follow-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+.follow-btn:focus-visible,.follow-link:focus-visible,.selected-houses button:focus-visible,.follow-toast a:focus-visible,.follow-toast button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.follow-btn[aria-disabled="true"]{opacity:.65;cursor:wait}
+.follow-star{color:#b77900;margin-right:5px;font-size:1.05rem}
+.follow-star[hidden],#follow-filter[hidden],#pending-follows[hidden],.follow-toast[hidden],.selected-houses[hidden]{display:none}
+#dir tbody tr.is-followed>td:first-child{box-shadow:inset 4px 0 0 #d99b00}
+#dir tbody tr.is-followed:not(.unverified) td{background:#fffbea}
+#cards .hcard.is-followed{box-shadow:0 0 0 2px #d99b00}
+.pin.pin-followed{background:#ffd34d;color:#002868;border:2px solid #002868;text-align:center;line-height:20px;font-size:16px;font-weight:800;box-sizing:border-box}
+.map-legend .pin.pin-followed{width:18px;height:18px;line-height:14px;font-size:11px;vertical-align:middle}
+.marker-cluster.cluster-followed>div{background:#ffd34d!important;color:#002868}
+.marker-cluster.cluster-followed>div:after{content:"★";display:block;line-height:0;font-size:11px;margin-top:0}
+.marker-cluster.cluster-followed{background:rgba(255,211,77,.55)!important}
+.map-pop{display:block}
+.follow-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 10px;font-size:.94rem}
+.follow-filter label{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);cursor:pointer;min-height:36px}
+.follow-filter input{width:18px;height:18px;accent-color:var(--navy)}
+.follow-filter p{margin:0;color:var(--muted)}
+.follow-toast{position:fixed;z-index:2000;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:12px 14px 12px 18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:.95rem}
+.follow-toast a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+.follow-toast-close{border:0;background:transparent;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;padding:2px 6px}
+.selected-houses{background:#fffbea;border:1.5px solid #e6c766;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.selected-houses h2{font-size:1.05rem;margin:0 0 10px;color:var(--navy)}
+.selected-houses ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 8px;padding:0}
+.selected-houses li{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:999px;padding:3px 4px 3px 12px;font-size:.9rem;font-weight:600;overflow-wrap:anywhere}
+.selected-houses li:before{content:"★";color:#b77900}
+.selected-houses button{flex:none;width:28px;height:28px;border-radius:50%;background:#eef2f9;color:var(--navy);padding:0;font-size:1.1rem!important;line-height:1}
+@media(max-width:600px){.follow-btn,.follow-link{min-height:44px;padding:7px 18px}.follow-toast{bottom:12px}.follow-toast-msg{display:block}}
+.alert-form .hint{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+.alert-form button{border:0;cursor:pointer;font:inherit}
+.alert-form button:disabled{opacity:.6;cursor:not-allowed}
+.privacy{background:#eef2f9;border-radius:10px;padding:14px 18px;margin:16px 0}
+.privacy ul{margin:6px 0 0;padding-left:20px}
+#alert-status{margin-top:12px}
+@media(max-width:600px){.alert-form .two{grid-template-columns:1fr}.alert-form{padding:16px}}
+
+</style>
+</head>
+<body>
+<div class="sale" data-sale>Launch sale: <strong>25% off the Reseller &amp; Auction Profit System v2.0</strong> on Etsy through Jan 16, 2027. <a href="https://shippityshopdigital.etsy.com/listing/4649054542/reseller-spreadsheet-auction-max-bid">Get it for $14.99 &rarr;</a></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../../" aria-label="ShippityShop Reselling Hub home">
+      <img src="../../../assets/logo-mark-128.png" width="46" height="46" alt="ShippityShop winged box logo">
+      <span>Shippity<b>Shop</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Main"><a class="link" href="../../../auction-houses/">Map &amp; Directory</a><a class="link" href="../../../alerts/">Alerts</a><a class="link" href="../../../tools/">Tools</a><a class="link" href="../../../guides/">Guides</a></nav>
+  </div>
+  <div class="wrap page-hero"><p class="crumbs"><a href="../../../">Home</a> &rsaquo; <a href="../../../tools/">Tools</a> &rsaquo; <a href="../../../tools/more/">More free tools</a> &rsaquo; PTO Calculator</p><h1>Free 2027 PTO &amp; Vacation Accrual Calculator</h1><p>See how much PTO you earn every paycheck, map out your 2027 vacations month by month, catch negative balances before you book, and check use-it-or-lose-it carryover limits.</p></div>
+</header>
+<p class="wrap" style="margin:10px auto 0"><a href="../../../tools/more/">&larr; More free tools</a></p>
+<main class="wrap calc-main" style="padding-top:24px">
+  <section class="panel" aria-label="PTO policy settings">
+    <h2>1. Your 2027 PTO Policy</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label for="schedule">Accrual Schedule</label>
+        <div class="input-row">
+          <select id="schedule">
+            <option value="biweekly" selected>Biweekly (26 pay periods)</option>
+            <option value="semimonthly">Semi-Monthly (24 pay periods)</option>
+            <option value="weekly">Weekly (52 pay periods)</option>
+            <option value="monthly">Monthly (12 pay periods)</option>
+            <option value="lumpsum">Lump Sum (100% on Jan 1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="annualHours">Annual PTO Grant <span class="hint" id="annualDaysHint">15.0 days</span></label>
+        <div class="input-row">
+          <input id="annualHours" type="number" min="0" max="1000" step="1" value="120">
+          <span>hrs/yr</span>
+        </div>
+        <div class="presets">
+          <button type="button" class="chip" data-annual="80">80h (10d)</button>
+          <button type="button" class="chip" data-annual="120">120h (15d)</button>
+          <button type="button" class="chip" data-annual="160">160h (20d)</button>
+          <button type="button" class="chip" data-annual="200">200h (25d)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hoursPerDay">Hours per Workday</label>
+        <div class="input-row">
+          <input id="hoursPerDay" type="number" min="1" max="24" step="0.5" value="8">
+          <span>hrs/day</span>
+        </div>
+        <div class="presets">
+          <button type="button" class="chip" data-hpd="7.5">7.5h</button>
+          <button type="button" class="chip" data-hpd="8">8h</button>
+          <button type="button" class="chip" data-hpd="10">10h</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="startHours">Jan 1 Starting Balance <span class="hint">Carryover from 2026</span></label>
+        <div class="input-row">
+          <input id="startHours" type="number" min="0" max="1000" step="0.5" value="24">
+          <span>hrs</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="maxCap">Max Accrual Cap <span class="hint">0 = no cap</span></label>
+        <div class="input-row">
+          <input id="maxCap" type="number" min="0" max="1000" step="1" value="0">
+          <span>hrs</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="carryoverCap">Year-End Carryover Limit <span class="hint">0 = unlimited</span></label>
+        <div class="input-row">
+          <input id="carryoverCap" type="number" min="0" max="1000" step="1" value="40">
+          <span>hrs</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hourlyRate">Hourly Wage (Optional) <span class="hint">For payout estimate</span></label>
+        <div class="input-row">
+          <span>$</span>
+          <input id="hourlyRate" type="number" min="0" max="1000" step="0.5" value="0" placeholder="0.00">
+          <span>/hr</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Planned 2027 time off">
+    <div class="top-bar">
+      <h2>2. Planned 2027 Time Off</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="addTripBtn">+ Add Time Off</button>
+        <button type="button" class="btn sec" id="sampleBtn">Load Sample</button>
+        <button type="button" class="btn sec" id="clearBtn">Clear</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="trips">
+        <thead>
+          <tr>
+            <th style="width:44%">Trip / Reason</th>
+            <th style="width:26%">2027 Month</th>
+            <th style="width:22%">Hours Off</th>
+            <th style="width:8%"></th>
+          </tr>
+        </thead>
+        <tbody id="tripRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="2027 PTO projection">
+    <h2>3. Your 2027 PTO Balance &amp; Accrual Schedule</h2>
+    <div id="negBanner" class="banner red"></div>
+    <div id="capBanner" class="banner amber"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k">Accrual per Paycheck</div>
+        <div class="v" id="kpiPerCheck">—</div>
+        <div class="s" id="kpiPerCheckSub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="k">2027 Planned Time Off</div>
+        <div class="v" id="kpiUsed">—</div>
+        <div class="s" id="kpiUsedSub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Year-End Balance (Dec 31)</div>
+        <div class="v" id="kpiEnd">—</div>
+        <div class="s" id="kpiEndSub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Use-It-or-Lose-It Risk</div>
+        <div class="v" id="kpiRisk">—</div>
+        <div class="s" id="kpiRiskSub">—</div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-legend">
+        <span><i class="dot" style="background:#002868"></i> Month-End PTO Balance (hrs)</span>
+        <span id="carryLegend" style="display:none"><i class="dot" style="background:#b45309"></i> Year-End Carryover Limit</span>
+      </div>
+      <svg id="ptoChart" class="chart" viewBox="0 0 800 240" role="img" aria-label="2027 month-by-month PTO balance chart"></svg>
+    </div>
+
+    <div class="table-wrap">
+      <table class="sched">
+        <thead>
+          <tr>
+            <th>2027 Month</th>
+            <th class="num">Pay Periods</th>
+            <th class="num">Accrued</th>
+            <th class="num">Time Off</th>
+            <th class="num">Ending Balance</th>
+            <th class="num">Days</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="schedRows"></tbody>
+      </table>
+    </div>
+
+    <!-- PTO / Time-Off Tracker 2027 Etsy listing link: replace https://shippityshopdigital.etsy.com with https://www.etsy.com/listing/LISTING_ID when live -->
+    <div class="upsell">
+      <h3>Managing PTO for a team or want a saved 2027 calendar in Excel or Google Sheets?</h3>
+      <p>Our <strong>PTO / Time-Off Tracker 2027</strong> spreadsheet tracks up to 50 employees, automatic accruals, carryover rules, US holidays, conflict alerts, and a visual 12-month calendar&mdash;one-time price, zero subscriptions.</p>
+      <div class="upsell-links">
+        <a class="btn" href="https://shippityshopdigital.etsy.com">Follow ShippityShop on Etsy</a>
+        <a class="btn sec" href="../../../tools/">Explore All Templates</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>2027 PTO Accrual FAQ</h2>
+    <h3>How is biweekly PTO accrual calculated for 2027?</h3>
+    <p>Divide your annual PTO hours by <strong>26 pay periods</strong>. For example, 120 hours per year (15 eight-hour days) equals <strong>4.62 hours per biweekly paycheck</strong>. In 2027, a standard Friday biweekly schedule starting January 8 has two 3-paycheck months (April and October), which this calculator models automatically.</p>
+    <h3>What is the difference between an accrual cap and a year-end carryover limit?</h3>
+    <p>An <strong>accrual cap</strong> stops you from earning new PTO whenever your balance hits the ceiling during the year until you take time off. A <strong>year-end carryover limit</strong> (use-it-or-lose-it) lets you accrue all year, then forfeits any unused hours above the limit on December 31.</p>
+    <h3>How do I estimate PTO payout value?</h3>
+    <p>Enter your hourly wage (or divide annual salary by 2,080 hours) to see the gross dollar value of your projected year-end balance and any hours at risk of forfeiture. Payout rules vary by state and employer policy.</p>
+  </section>
+  <nav class="faq" id="related-calculators" aria-labelledby="related-calculators-title">
+    <h2 id="related-calculators-title">More free calculators</h2>
+    <p><a href="../../../tools/auction-calculator/">Free Auction Max-Bid Calculator</a>: work out the highest auction bid that still meets your resale profit goal.</p>
+    <p><a href="../../../tools/ebay-fee-calculator/">Free eBay Fee &amp; Profit Calculator</a>: estimate your net profit and ROI on an eBay sale.</p>
+    <p><a href="../../../tools/more/debt-payoff-calculator/">Free Debt Payoff Calculator</a>: compare snowball and avalanche payoff plans.</p>
+  </nav>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../../../">Home</a> &middot; <a href="../../../auction-houses/">Map &amp; Directory</a> &middot; <a href="../../../alerts/">Alerts</a> &middot; <a href="../../../tools/">Tools</a> &middot; <a href="../../../guides/">Guides</a> &middot; <a href="../../../alerts/manage/">Manage alerts</a></p>
+    <p>Guides: <a href="../../../glossary/">Glossary</a> &middot; <a href="../../../sales-tax-guide/">Sales Tax Guide</a> &middot; <a href="../../../shipping-guide/">Shipping Guide</a> &middot; <a href="../../../pricing-research/">Pricing Research</a></p>
+    <p><a href="../../../tools/more/">More free tools</a> &middot; <a href="https://shippityshopdigital.etsy.com">Etsy Shop</a></p>
+    <p>Information on this site is for general guidance only and is not tax, legal or financial advice. Auction houses and platforms named here are not affiliated with Shippity Shop LLC.</p>
+    <p>&copy; 2026 Shippity Shop LLC. Etsy is a trademark of Etsy, Inc.</p>
+  </div>
+</footer>
+<script>
+(function(){ if (Date.now() > Date.parse('2027-01-17T08:00:00Z')) {
+  document.querySelectorAll('[data-sale]').forEach(function(e){e.hidden=true;});
+  document.querySelectorAll('[data-nosale]').forEach(function(e){e.hidden=false;}); } })();
+</script>
+<script>
+(function(){
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // Exact 2027 pay-period counts per month
+  const PAY_COUNTS_2027 = {
+    biweekly:    [2,2,2,3,2,2,2,2,2,3,2,2], // 26 Fridays starting Jan 8, 2027
+    semimonthly: [2,2,2,2,2,2,2,2,2,2,2,2], // 24
+    weekly:      [5,4,4,5,4,4,5,4,4,5,4,4], // 52 Fridays in 2027 (Jan 1..Dec 31 has 53 Fridays; standard 52-wk model: 52)
+    monthly:     [1,1,1,1,1,1,1,1,1,1,1,1], // 12
+    lumpsum:     [1,0,0,0,0,0,0,0,0,0,0,0]  // 1 grant on Jan 1
+  };
+  const PERIODS_TOTAL = { biweekly: 26, semimonthly: 24, weekly: 52, monthly: 12, lumpsum: 1 };
+  const SAMPLE_TRIPS = [
+    { name: 'Spring Break', month: 3, hours: 24 },
+    { name: 'Summer Vacation', month: 6, hours: 40 },
+    { name: 'Thanksgiving Week', month: 10, hours: 24 },
+    { name: 'Holiday Break', month: 11, hours: 32 }
+  ];
+
+  const scheduleEl = document.getElementById('schedule');
+  const annualEl = document.getElementById('annualHours');
+  const hpdEl = document.getElementById('hoursPerDay');
+  const startEl = document.getElementById('startHours');
+  const maxCapEl = document.getElementById('maxCap');
+  const carryEl = document.getElementById('carryoverCap');
+  const wageEl = document.getElementById('hourlyRate');
+  const tripRowsEl = document.getElementById('tripRows');
+
+  const fmtH = n => (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' hrs';
+  const fmtD = (h, hpd) => (h / hpd).toFixed(1) + ' days';
+  const fmt$ = n => '$' + Math.round(n).toLocaleString('en-US');
+
+  function createTripRow(t = { name: '', month: 5, hours: 8 }) {
+    const tr = document.createElement('tr');
+    const opts = MONTHS.map((m, idx) => '<option value="' + idx + '"' + (idx === t.month ? ' selected' : '') + '>' + m + ' 2027</option>').join('');
+    tr.innerHTML =
+      '<td><input type="text" class="t-name" placeholder="e.g. Family Trip" value="' + (t.name || '').replace(/"/g, '&quot;') + '"></td>' +
+      '<td><select class="t-month">' + opts + '</select></td>' +
+      '<td><input type="number" class="t-hours" min="0" max="500" step="0.5" value="' + (t.hours ?? 0) + '"></td>' +
+      '<td><button type="button" class="del-btn" title="Remove">&times;</button></td>';
+    tr.querySelectorAll('input,select').forEach(el => el.addEventListener('input', update));
+    tr.querySelector('.del-btn').addEventListener('click', () => { tr.remove(); update(); });
+    tripRowsEl.appendChild(tr);
+  }
+
+  function readTripsByMonth() {
+    const byM = Array(12).fill(0);
+    let total = 0;
+    tripRowsEl.querySelectorAll('tr').forEach(tr => {
+      const m = parseInt(tr.querySelector('.t-month').value, 10);
+      const h = Math.max(0, parseFloat(tr.querySelector('.t-hours').value) || 0);
+      if (m >= 0 && m < 12) { byM[m] += h; total += h; }
+    });
+    return { byM, total };
+  }
+
+  function drawChart(balances, carryCap) {
+    const svg = document.getElementById('ptoChart');
+    const W = 800, H = 240, padL = 52, padR = 20, padT = 18, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const minVal = Math.min(0, ...balances);
+    const maxVal = Math.max(10, carryCap || 0, ...balances) * 1.1;
+    const span = (maxVal - minVal) || 1;
+    const xAt = i => padL + (i / 11) * plotW;
+    const yAt = v => padT + ((maxVal - v) / span) * plotH;
+
+    let html = '';
+    const steps = 4;
+    for (let s = 0; s <= steps; s++) {
+      const val = minVal + (span * s) / steps;
+      const y = yAt(val);
+      html += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e6ecf5" stroke-width="1"/>';
+      html += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5a6578">' + Math.round(val) + 'h</text>';
+    }
+    if (minVal < 0) {
+      const y0 = yAt(0);
+      html += '<line x1="' + padL + '" y1="' + y0.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y0.toFixed(1) + '" stroke="#b0102f" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    }
+    if (carryCap > 0) {
+      const yc = yAt(carryCap);
+      html += '<line x1="' + padL + '" y1="' + yc.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yc.toFixed(1) + '" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4"/>';
+    }
+    const pts = balances.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+    html += '<polyline fill="none" stroke="#002868" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' + pts + '"/>';
+    balances.forEach((v, i) => {
+      const cx = xAt(i).toFixed(1), cy = yAt(v).toFixed(1);
+      const fill = v < 0 ? '#b0102f' : '#2e7d32';
+      html += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="' + fill + '" stroke="#fff" stroke-width="1.5"/>';
+      html += '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#5a6578">' + MONTHS[i] + '</text>';
+    });
+    svg.innerHTML = html;
+  }
+
+  function update() {
+    const sched = scheduleEl.value;
+    const annual = Math.max(0, parseFloat(annualEl.value) || 0);
+    const hpd = Math.max(1, parseFloat(hpdEl.value) || 8);
+    const start = Math.max(0, parseFloat(startEl.value) || 0);
+    const maxCap = Math.max(0, parseFloat(maxCapEl.value) || 0);
+    const carryCap = Math.max(0, parseFloat(carryEl.value) || 0);
+    const wage = Math.max(0, parseFloat(wageEl.value) || 0);
+
+    document.getElementById('annualDaysHint').textContent = fmtD(annual, hpd);
+    document.getElementById('carryLegend').style.display = carryCap > 0 ? 'inline-flex' : 'none';
+
+    const periods = PERIODS_TOTAL[sched];
+    const perPeriod = periods > 0 ? annual / periods : 0;
+    const counts = PAY_COUNTS_2027[sched];
+    const { byM, total: totalOff } = readTripsByMonth();
+
+    let bal = start;
+    let totalCapLost = 0;
+    const negMonths = [];
+    const balances = [];
+    const rowsHtml = [];
+
+    for (let m = 0; m < 12; m++) {
+      const rawAccrued = counts[m] * perPeriod;
+      let accrued = rawAccrued;
+      let capHit = false;
+      bal += rawAccrued;
+      if (maxCap > 0 && bal > maxCap) {
+        const lost = bal - maxCap;
+        totalCapLost += lost;
+        accrued = Math.max(0, rawAccrued - lost);
+        bal = maxCap;
+        capHit = true;
+      }
+      const off = byM[m];
+      bal -= off;
+      balances.push(bal);
+      if (bal < -0.001) negMonths.push(MONTHS[m] + ' (' + bal.toFixed(1) + 'h)');
+
+      let badge = '<span class="pill ok">OK</span>';
+      if (bal < -0.001) badge = '<span class="pill neg">Short ' + Math.abs(bal).toFixed(1) + 'h</span>';
+      else if (capHit) badge = '<span class="pill cap">Hit Cap</span>';
+
+      rowsHtml.push(
+        '<tr>' +
+          '<td><strong>' + MONTHS[m] + ' 2027</strong></td>' +
+          '<td class="num">' + counts[m] + '</td>' +
+          '<td class="num">+' + accrued.toFixed(2) + 'h</td>' +
+          '<td class="num">' + (off > 0 ? '-' + off.toFixed(1) + 'h' : '—') + '</td>' +
+          '<td class="num"><strong>' + bal.toFixed(1) + 'h</strong></td>' +
+          '<td class="num">' + (bal / hpd).toFixed(1) + 'd</td>' +
+          '<td>' + badge + '</td>' +
+        '</tr>'
+      );
+    }
+
+    const yearEnd = balances[11];
+    const forfeit = (carryCap > 0 && yearEnd > carryCap) ? (yearEnd - carryCap) : 0;
+
+    document.getElementById('kpiPerCheck').textContent = sched === 'lumpsum' ? fmtH(annual) : fmtH(perPeriod);
+    document.getElementById('kpiPerCheckSub').textContent = sched === 'lumpsum' ? 'Granted Jan 1 (' + fmtD(annual, hpd) + ')' : fmtD(perPeriod, hpd) + ' per pay period';
+
+    document.getElementById('kpiUsed').textContent = fmtH(totalOff);
+    document.getElementById('kpiUsedSub').textContent = fmtD(totalOff, hpd) + ' planned across 2027';
+
+    const endEl = document.getElementById('kpiEnd');
+    endEl.textContent = fmtH(yearEnd);
+    endEl.className = 'v ' + (yearEnd < 0 ? 'bad' : 'good');
+    document.getElementById('kpiEndSub').textContent = fmtD(yearEnd, hpd) + (wage > 0 && yearEnd > 0 ? ' (' + fmt$(yearEnd * wage) + ' value)' : '');
+
+    const riskEl = document.getElementById('kpiRisk');
+    riskEl.textContent = forfeit > 0 ? fmtH(forfeit) : '0 hrs';
+    riskEl.className = 'v ' + (forfeit > 0 ? 'bad' : 'good');
+    document.getElementById('kpiRiskSub').textContent = carryCap === 0
+      ? 'No carryover cap set'
+      : (forfeit > 0
+          ? 'Book ' + fmtD(forfeit, hpd) + ' before Dec 31' + (wage > 0 ? ' (' + fmt$(forfeit * wage) + ' at risk)' : '')
+          : 'Within ' + carryCap + 'h carryover limit');
+
+    const negBanner = document.getElementById('negBanner');
+    if (negMonths.length) {
+      negBanner.style.display = 'block';
+      negBanner.textContent = 'Projected negative PTO balance in: ' + negMonths.join(', ') + '. Adjust trip dates or confirm your employer allows borrowing against future accrual.';
+    } else {
+      negBanner.style.display = 'none';
+    }
+
+    const capBanner = document.getElementById('capBanner');
+    if (totalCapLost > 0.01) {
+      capBanner.style.display = 'block';
+      capBanner.textContent = 'Accrual cap reached: you would forfeit about ' + fmtH(totalCapLost) + ' (' + fmtD(totalCapLost, hpd) + ') during 2027 unless you take time off earlier.';
+    } else {
+      capBanner.style.display = 'none';
+    }
+
+    document.getElementById('schedRows').innerHTML = rowsHtml.join('');
+    drawChart(balances, carryCap);
+  }
+
+  [scheduleEl, annualEl, hpdEl, startEl, maxCapEl, carryEl, wageEl].forEach(el => el.addEventListener('input', update));
+  document.querySelectorAll('.chip[data-annual]').forEach(b => b.addEventListener('click', () => { annualEl.value = b.dataset.annual; update(); }));
+  document.querySelectorAll('.chip[data-hpd]').forEach(b => b.addEventListener('click', () => { hpdEl.value = b.dataset.hpd; update(); }));
+  document.getElementById('addTripBtn').addEventListener('click', () => { if (tripRowsEl.children.length < 20) { createTripRow(); update(); } });
+  document.getElementById('sampleBtn').addEventListener('click', () => { tripRowsEl.innerHTML = ''; SAMPLE_TRIPS.forEach(createTripRow); update(); });
+  document.getElementById('clearBtn').addEventListener('click', () => { tripRowsEl.innerHTML = ''; createTripRow({ name: '', month: 5, hours: 0 }); update(); });
+
+  SAMPLE_TRIPS.forEach(createTripRow);
+  update();
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

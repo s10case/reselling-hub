@@ -1,0 +1,1555 @@
+{
+  "updated": "2026-12-29",
+  "note": "Draft for Mike's review. Premiums and schedules change per auction; always confirm on the current listing.",
+  "houses": [
+    {
+      "name": "Just Average Goods",
+      "city": "Tacoma",
+      "state": "WA",
+      "platforms": [
+        "Proxibid"
+      ],
+      "type": "Private auction house",
+      "premium": "18% internet premium (plus any special-terms fees)",
+      "schedule": "Online auctions closing on Saturdays (e.g., Dec 5, 2026 and Jan 2, 2027)",
+      "pickup": "Local buyers can pay during pickup on Mondays, 9:30 AM–5:30 PM (Dec 2026 catalog terms)",
+      "website": "https://www.proxibid.com/Just-Average-Goods/auction-house/10371",
+      "source": "https://www.proxibid.com/Just-Average-Goods/Saturday-Dec-5th-2026/event-catalog/304153",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "5212 South Washington Street",
+      "lat": 47.208812,
+      "lng": -122.485662,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "just-average-goods"
+    },
+    {
+      "name": "Ehli Auctions (Ehli Industrial, LLC)",
+      "city": "Tacoma",
+      "state": "WA",
+      "platforms": [
+        "CyberAuctions (own platform)"
+      ],
+      "type": "Private auction house",
+      "premium": "15%",
+      "schedule": "Consignment auctions about every two weeks (Jan 6 and Jan 20, 2027 listed), plus business-closure sales",
+      "pickup": "Preview on auction day; removal over 3 listed days (e.g., Jan 7, 8 & 11, 2027)",
+      "website": "https://cyberauctions.com/Auctions.php",
+      "source": "https://cyberauctions.com/Auctions.php",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "9415 Pacific Ave",
+      "lat": 47.170882,
+      "lng": -122.433329,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "ehli-auctions-ehli-industrial-llc"
+    },
+    {
+      "name": "Mercury Auctions",
+      "city": "Centralia (also Aberdeen)",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "13% per auction info; the same sale's terms mention 14% for cards and 10% for cash. Confirm on the current auction",
+      "schedule": "Weekly online auctions plus live/absentee auctions (late Dec 2026 listings)",
+      "pickup": "Shipping available on many lots; items marked no-shipping can be moved between galleries for a $10 fee",
+      "website": "https://www.mercuryauctions.org/",
+      "source": "https://hibid.com/auction/797127/11-27-2026-online-auction",
+      "verified": true,
+      "note": "Premium differs between the auction info box and the terms.",
+      "last_verified": "Dec 2026",
+      "street_address": "411 E Union St",
+      "lat": 46.702087,
+      "lng": -122.955001,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "mercury-auctions"
+    },
+    {
+      "name": "Home Bass Auctions",
+      "city": "Burien",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "10%",
+      "schedule": "Online only; current listing ran Dec 27, 2026 – Jan 2, 2027",
+      "pickup": "No international shipping",
+      "website": "https://hibid.com/company/128127/home-bass-auctions",
+      "source": "https://hibid.com/washington/auctions",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "1032 S 136th St",
+      "lat": 47.481893,
+      "lng": -122.319147,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "home-bass-auctions"
+    },
+    {
+      "name": "Washington Surplus Inc",
+      "city": "Richland",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Surplus / unclaimed property reseller",
+      "premium": "20%",
+      "schedule": "Online timed auctions; recent sales closed weekly (e.g., Jan 3, 2027)",
+      "pickup": "Ships; see each listing",
+      "website": "https://wasurplus.com/",
+      "source": "https://wasurplus.com/",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "3237 Kingsgate Way",
+      "lat": 46.28043,
+      "lng": -119.275205,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "washington-surplus-inc"
+    },
+    {
+      "name": "Affordable Thrifts PNW",
+      "city": "Arlington",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "18%",
+      "schedule": "Online only; current listing closes Jan 5, 2027",
+      "pickup": "Pickup on a set Saturday (e.g., Jan 9, 2027, 10 AM–2 PM); address given on invoice; items not held without arrangement",
+      "website": "https://hibid.com/company/134890/affordable-thrifts-pnw",
+      "source": "https://hibid.com/washington/auction/665618/affordable-thrifts-august-auction",
+      "verified": true,
+      "note": "Premium read from an Aug 2025 auction page.",
+      "last_verified": "Dec 2026",
+      "lat": 48.189683,
+      "lng": -122.128889,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "affordable-thrifts-pnw"
+    },
+    {
+      "name": "Auction Bosses",
+      "city": "Arlington",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "18%",
+      "schedule": "Online only; current listing closes Jan 7, 2027",
+      "pickup": "Pickup on set days (e.g., Jan 8, 10 AM–5 PM and Jan 9, 10 AM–4 PM, 2027)",
+      "website": "https://hibid.com/company/115943/auction-bosses",
+      "source": "https://hibid.com/company/115943/auction-bosses",
+      "verified": true,
+      "note": "Premium from the auction listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "21110 67th Ave NE",
+      "lat": 48.187565,
+      "lng": -122.134574,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "auction-bosses"
+    },
+    {
+      "name": "RANDOMSTUF",
+      "city": "Lake Stevens",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "15%",
+      "schedule": "Online only; current listing closes Jan 6, 2027",
+      "pickup": "Saturday pickup (e.g., Jan 9, 2027, 10 AM–3 PM); Friday by appointment. Only lots marked shipping available are shipped",
+      "website": "https://hibid.com/company/139960/randomstuf",
+      "source": "https://hibid.com/company/139960/randomstuf",
+      "verified": true,
+      "note": "Premium from the listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "1230 96th Ave SE",
+      "lat": 47.984745,
+      "lng": -122.10245,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "randomstuf"
+    },
+    {
+      "name": "Washington Estate Liquidation",
+      "city": "Lynnwood (company base Burlington)",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Estate liquidation",
+      "premium": "18%",
+      "schedule": "Online soft-close auctions; current listing closes Jan 8, 2027",
+      "pickup": "Local pickup only on that sale (Jan 9, 2027, 10 AM–2 PM); no shipping",
+      "website": "https://www.waestateliquidation.com/",
+      "source": "https://hibid.com/company/87073/washington-estate-liquidation",
+      "verified": true,
+      "note": "Premium from estate-sale listings as indexed by search.",
+      "last_verified": "Dec 2026",
+      "lat": 47.827866,
+      "lng": -122.305393,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "washington-estate-liquidation"
+    },
+    {
+      "name": "Island Auction",
+      "city": "Clinton (Whidbey Island)",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "18% on top of hammer price, or as stated",
+      "schedule": "Online only; current listing opened Dec 26, 2026",
+      "pickup": "Shipping available on current listing",
+      "website": "https://hibid.com/company/118150/island-auction",
+      "source": "https://hibid.com/auction/797196/snow-much-to-bid-on-",
+      "verified": true,
+      "note": "Premium from the listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "9178 SR 525",
+      "lat": 47.977951,
+      "lng": -122.35601,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "island-auction"
+    },
+    {
+      "name": "Seattle Auction Company",
+      "city": "Everett",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "Unverified – check site (FAQ says the percentage varies by auction)",
+      "schedule": "Online only; Winter 2027 electronics sale runs Jan 11–19, 2027",
+      "pickup": "Does not ship; provides a list of recommended shippers",
+      "website": "https://www.seattleauctionco.com/",
+      "source": "https://www.seattleauctionco.com/faqs",
+      "verified": false,
+      "last_verified": "Dec 2026",
+      "street_address": "12414 Highway 99",
+      "lat": 47.88589,
+      "lng": -122.264117,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "seattle-auction-company"
+    },
+    {
+      "name": "Meridian Equipment Inc",
+      "city": "Bellingham",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (shop, tools, equipment)",
+      "premium": "10%, capped at $750 per item (premium on amounts over $7,500)",
+      "schedule": "Online auctions; January listings close Jan 13–15, 2027",
+      "pickup": "Local pickup only on current listings",
+      "website": "https://meridianeq.hibid.com/auctions",
+      "source": "https://meridianeq.com/faq/",
+      "verified": true,
+      "note": "Terms also mention a $75 documentation fee on some sales.",
+      "last_verified": "Dec 2026",
+      "street_address": "5946 Guide Meridian",
+      "lat": 48.754401,
+      "lng": -122.478836,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "meridian-equipment-inc"
+    },
+    {
+      "name": "The Expediter LLC",
+      "city": "Bellingham",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (sport cards, estates)",
+      "premium": "20%",
+      "schedule": "Online auctions; January 2027 sport-card sales listed",
+      "pickup": "Sport-card auctions are ship-only (no local pickup); buyer pays courier cost",
+      "website": "https://hibid.com/company/137869/the-expediter-llc",
+      "source": "https://hibid.com/company/137869/the-expediter-llc",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "lat": 48.754401,
+      "lng": -122.478836,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "the-expediter-llc"
+    },
+    {
+      "name": "Big Al's Auction",
+      "city": "Vancouver",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "15%; 10% if paying cash",
+      "schedule": "Online only; New Year's sale listed Dec 31, 2026 onward",
+      "pickup": "Pickup Fri, Sat, Mon, Tue after the auction, 9 AM–3 PM, by appointment link; can mail some items",
+      "website": "https://hibid.com/company/80147/big-als-auction",
+      "source": "https://hibid.com/oregon/auction/735672/first-auction-at-new-warehouse",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "5951 E 18th St",
+      "lat": 45.635197,
+      "lng": -122.610495,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "big-al-s-auction"
+    },
+    {
+      "name": "NW Auction Block",
+      "city": "Vancouver",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "12% on the current listing (an older directory profile said 10%)",
+      "schedule": "Internet-only auctions",
+      "pickup": "Local pickup; shipping for select items",
+      "website": "https://nwauctionblock.hibid.com/",
+      "source": "https://nwauctionblock.hibid.com/",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "12200 NE 60th Way",
+      "lat": 45.66673,
+      "lng": -122.54763,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "nw-auction-block"
+    },
+    {
+      "name": "Auctioning USA LLC",
+      "city": "Vancouver",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "11%",
+      "schedule": "Internet only; next listing runs Jan 10–17, 2027, closing from 4 PM PT",
+      "pickup": "See each listing",
+      "website": "https://hibid.com/company/141945/auctioning-usa-llc",
+      "source": "https://hibid.com/company/141945/auctioning-usa-llc",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "4317 NE Thurston Way",
+      "lat": 45.652657,
+      "lng": -122.585854,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "auctioning-usa-llc"
+    },
+    {
+      "name": "CTM Unlimited Auctions",
+      "city": "Oakville",
+      "state": "WA",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (vehicles, merchandise)",
+      "premium": "10% plus 4% virtual bid fee for online winning bids",
+      "schedule": "Live webcast auctions, including vehicle auctions (O455 on Jan 10, 2027)",
+      "pickup": "In-person preview Tue–Sat, 9 AM–5 PM, two weeks before auctions",
+      "website": "https://www.ctmunlimitedauction.com/",
+      "source": "https://www.ctmunlimitedauction.com/terms-conditions",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "411 E Main Street",
+      "lat": 46.839855,
+      "lng": -123.230186,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "ctm-unlimited-auctions"
+    },
+    {
+      "name": "Washington State DES Surplus Operations",
+      "city": "Tumwater",
+      "state": "WA",
+      "platforms": [
+        "GovDeals"
+      ],
+      "type": "State surplus",
+      "premium": "Unverified – check site (set per listing on GovDeals)",
+      "schedule": "Ongoing online auctions and Buy Now items; register as a GovDeals buyer",
+      "pickup": "Viewing and pickup by appointment only, Mon–Fri 8 AM–4 PM (call 360-407-2270)",
+      "website": "https://des.wa.gov/purchase/buy-surplus",
+      "source": "https://des.wa.gov/services/dispose-surplus/about-surplus-storage/contact-surplus-operations",
+      "verified": false,
+      "last_verified": "Dec 2026",
+      "lat": 47.008066,
+      "lng": -122.910368,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "washington-state-des-surplus-operations"
+    },
+    {
+      "name": "King County Surplus",
+      "city": "Seattle",
+      "state": "WA",
+      "platforms": [
+        "GovDeals"
+      ],
+      "type": "County surplus",
+      "premium": "Unverified – check site (set per listing on GovDeals)",
+      "schedule": "Ongoing online storefront auctions",
+      "pickup": "Warehouse at 5810 7th Ave S; call ahead at the gate",
+      "website": "https://kingcounty.gov/en/dept/executive-services/transit-transportation-roads/fleet-services/surplus",
+      "source": "https://www.govdeals.com/kingcountywa",
+      "verified": false,
+      "last_verified": "Dec 2026",
+      "lat": 47.603832,
+      "lng": -122.330062,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "king-county-surplus"
+    },
+    {
+      "name": "ATX Auctions Portland",
+      "city": "Portland",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (overstock, returns)",
+      "premium": "15%",
+      "schedule": "Auctions every Wednesday, closing from 6 PM",
+      "pickup": "Local pickup only",
+      "website": "https://hibid.com/company/148249/atx-auctions-portland",
+      "source": "https://hibid.com/auction/805164/end-of-the-year-overstock-blowout-p8",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "9124 SE 67th Ave",
+      "lat": 45.520247,
+      "lng": -122.674194,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "atx-auctions-portland"
+    },
+    {
+      "name": "Commercial & Industrial Auctioneers",
+      "city": "Portland",
+      "state": "OR",
+      "platforms": [
+        "Proxibid"
+      ],
+      "type": "Private auction house (equipment, vehicles, tools)",
+      "premium": "3%–15% internet premium (varies); 3% discount for cash, cashier's check or wire",
+      "schedule": "Public consignment auctions (e.g., Oct 31, 2026)",
+      "pickup": "Buyer arranges shipping; forklifts and loading dock onsite; on-site preview before sales",
+      "website": "https://www.proxibid.com/Commercial-Industrial-Auctioneers/auction-house/2327",
+      "source": "https://www.proxibid.com/Commercial-Industrial-Auctioneers/October-31st-Public-Consignment-Auction-Day-1/event-catalog/301633",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "13231 SE Division St",
+      "lat": 45.504353,
+      "lng": -122.526428,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "commercial-industrial-auctioneers"
+    },
+    {
+      "name": "PDX Furnish",
+      "city": "Milwaukie",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (furniture)",
+      "premium": "15%",
+      "schedule": "Online only; sales listed Jan 1–7 and Feb 25–Mar 4, 2027",
+      "pickup": "Some items ship, some need pickup or local delivery (at cost); preview by appointment",
+      "website": "https://www.pdxfurnish.com",
+      "source": "https://hibid.com/auction/785213/pdx-furnish-holiday-and-furniture--winter-sales-",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "4288 SE International Way",
+      "lat": 45.437334,
+      "lng": -122.619754,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "pdx-furnish"
+    },
+    {
+      "name": "Wilbur Auction",
+      "city": "Wilbur (Roseburg area)",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "10%",
+      "schedule": "Online only; frequent estate and box auctions",
+      "pickup": "No shipping on large or heavy items or chemicals",
+      "website": "https://www.wilburauction.com",
+      "source": "https://hibid.com/oregon/auction/712410/auction-estate-items-feb--2026--1",
+      "verified": true,
+      "note": "Premium from a Feb 2026 auction page.",
+      "last_verified": "Dec 2026",
+      "street_address": "8005 Old Highway 99 N",
+      "lat": 43.321149,
+      "lng": -123.341199,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "wilbur-auction"
+    },
+    {
+      "name": "Bid-Win Auction",
+      "city": "Reedsport",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (collectibles, boxes)",
+      "premium": "10%",
+      "schedule": "Long-running online auctions (current one closes Jan 2, 2027)",
+      "pickup": "Ships USPS Priority Mail; 10% per lot packaging & handling plus freight; combines shipping",
+      "website": "https://hibid.com/company/92197/bid-win-auction",
+      "source": "https://hibid.com/company/92197/bid-win-auction",
+      "verified": true,
+      "note": "Premium from the listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "lat": 43.702093,
+      "lng": -124.097083,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "bid-win-auction"
+    },
+    {
+      "name": "Buyer's Market Inc. dba GCAS",
+      "city": "Lebanon",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Estate liquidation",
+      "premium": "10%",
+      "schedule": "Online estate auctions (e.g., Jan 5, 2027)",
+      "pickup": "Pickup over three days after the sale; shipping available",
+      "website": "https://www.gcas.bz/",
+      "source": "https://hibid.com/company/89654/buyers-market-inc--dba-gcas",
+      "verified": true,
+      "note": "Premium from the listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "lat": 44.536336,
+      "lng": -122.907233,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "buyer-s-market-inc-dba-gcas"
+    },
+    {
+      "name": "Maniac Mark's",
+      "city": "Hillsboro",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (tools, materials)",
+      "premium": "10%",
+      "schedule": "Numbered online auctions",
+      "pickup": "Pickup over three days, 10 AM–4 PM (e.g., Jan 23–25, 2027)",
+      "website": "https://www.maniacmarks.com/",
+      "source": "https://hibid.com/auction/709628/maniac-marks-95th-auction",
+      "verified": true,
+      "note": "Premium from the listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "2810 SE 39th Loop",
+      "lat": 45.498895,
+      "lng": -122.944844,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "maniac-mark-s"
+    },
+    {
+      "name": "Moore Auctioneering LLC",
+      "city": "Central Point",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "18%",
+      "schedule": "Live webcast auctions (current sale closes Jan 9, 2027)",
+      "pickup": "See each listing",
+      "website": "https://hibid.com/company/148337/moore-auctioneering-llc-",
+      "source": "https://gotoauction.com/sales/view/1859781.html",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "5742 Crater Lake Ave",
+      "lat": 42.376782,
+      "lng": -122.912721,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "moore-auctioneering-llc"
+    },
+    {
+      "name": "Prairiewind Liquidators",
+      "city": "Klamath Falls",
+      "state": "OR",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (estates, storage units)",
+      "premium": "15% unless a specific auction says otherwise",
+      "schedule": "Online only (current estate auction closes Jan 9, 2027)",
+      "pickup": "Shipped buyers are charged purchase plus premium at auction end; shipping billed separately",
+      "website": "https://hibid.com/company/101138/prairiewind-liquidators",
+      "source": "https://hibid.com/company/101138/prairiewind-liquidators",
+      "verified": true,
+      "note": "Premium from the listing terms as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "3122 Crosby Ave",
+      "lat": 42.224867,
+      "lng": -121.78167,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "prairiewind-liquidators"
+    },
+    {
+      "name": "State of Oregon Surplus Property Program",
+      "city": "Salem",
+      "state": "OR",
+      "platforms": [
+        "Public Surplus",
+        "GovDeals"
+      ],
+      "type": "State surplus",
+      "premium": "Unverified – check site (set per listing)",
+      "schedule": "Ongoing online auctions; also a General Store at the Salem warehouse",
+      "pickup": "See each listing's removal instructions",
+      "website": "https://www.oregon.gov/das/surplus/pages/public-purchasing.aspx",
+      "source": "https://www.publicsurplus.com/sms/state,or/browse/home",
+      "verified": false,
+      "last_verified": "Dec 2026",
+      "lat": 44.939157,
+      "lng": -123.033121,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "state-of-oregon-surplus-property-program"
+    },
+    {
+      "name": "Antique Finder Services Inc",
+      "city": "Post Falls",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (coins, bullion)",
+      "premium": "20%",
+      "schedule": "Online only (current listing closes Jan 2, 2027)",
+      "pickup": "Ship-only, no pickup; ships 15–30 days after payment clears",
+      "website": "https://www.antiquefinderservices.com",
+      "source": "https://hibid.com/company/86407/antique-finder-services-inc",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "lat": 47.711011,
+      "lng": -116.948088,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "antique-finder-services-inc"
+    },
+    {
+      "name": "Consign Online LLC",
+      "city": "Post Falls",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (cards, general goods)",
+      "premium": "0% advertised on current listings",
+      "schedule": "Online only, several sales a week",
+      "pickup": "Pickup by appointment only",
+      "website": "https://hibid.com/company/103197/consign-online-llc",
+      "source": "https://hibid.com/company/103197/consign-online-llc",
+      "verified": true,
+      "note": "An older auto-auction listing mentioned a 10% premium; check the current sale.",
+      "last_verified": "Dec 2026",
+      "street_address": "3000 E Seltice Way",
+      "lat": 47.710846,
+      "lng": -116.906872,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "consign-online-llc"
+    },
+    {
+      "name": "Auction-Depot",
+      "city": "Hayden",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "16% (4% discount for cash)",
+      "schedule": "Weekly online auctions (e.g., Dec 27, 2026 – Jan 1, 2027 and Jan 3–7, 2027)",
+      "pickup": "See each listing",
+      "website": "https://auctiondepot.net",
+      "source": "https://hibid.com/auction/800881/weekly-auction--dec--13th---17th",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "10014 N Government Way",
+      "lat": 47.762903,
+      "lng": -116.786414,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "auction-depot"
+    },
+    {
+      "name": "ATX Auctions Idaho Falls",
+      "city": "Idaho Falls",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (overstock)",
+      "premium": "13%; 3% discount for cash or check",
+      "schedule": "Online only (current listing closes Jan 2, 2027)",
+      "pickup": "Pickup and payment Wed Jan 6 or Thu Jan 7, 2027, 10 AM–6 PM",
+      "website": "https://hibid.com/company/128109/atx-auctions-idaho-falls",
+      "source": "https://hibid.com/idaho/auctions",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "1988 North Yellowstone Hwy",
+      "lat": 43.513956,
+      "lng": -112.011389,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "atx-auctions-idaho-falls"
+    },
+    {
+      "name": "Bighorn Auction Co.",
+      "city": "Idaho Falls",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (estates, firearms)",
+      "premium": "13%; 3% discount if paid with cash or check",
+      "schedule": "Online only, soft close (current sales close Jan 5, 2027)",
+      "pickup": "Ships on request (quote by phone/email); pickup days after the sale",
+      "website": "https://www.bighornauctions.com/",
+      "source": "https://hibid.com/company/65848/bighorn-auction-co-",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "2895 N Holmes",
+      "lat": 43.522588,
+      "lng": -112.023667,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "bighorn-auction-co"
+    },
+    {
+      "name": "Idaho Auction Barn",
+      "city": "Twin Falls",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "13%",
+      "schedule": "Online only; sales listed closing Jan 6, 20 and 27, 2027",
+      "pickup": "See each listing",
+      "website": "https://www.auctionsidaho.com",
+      "source": "https://gotoauction.com/sales/view/1888411.html",
+      "verified": true,
+      "note": "Premium from listing terms as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "1838 Eldridge Ave",
+      "lat": 42.541218,
+      "lng": -114.450186,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "idaho-auction-barn"
+    },
+    {
+      "name": "Rock Creek Auction Co.",
+      "city": "Twin Falls",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (collectibles, firearms)",
+      "premium": "14% (10% for cash or check)",
+      "schedule": "Online only (current sale closes Jan 7, 2027)",
+      "pickup": "See each listing",
+      "website": "https://www.rockcreekauctionco.com/",
+      "source": "https://hibid.com/company/87408/rock-creek-auction-co-",
+      "verified": true,
+      "note": "Premium from the listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "340 2nd Ave E",
+      "lat": 42.554316,
+      "lng": -114.466226,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "rock-creek-auction-co"
+    },
+    {
+      "name": "Treasure Valley Auction",
+      "city": "Caldwell",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "10%",
+      "schedule": "Online only (current sale closes Jan 7, 2027)",
+      "pickup": "Pickup Friday–Monday after the auction only; late fees after that",
+      "website": "https://www.treasurevalleyauctionnetwork.com/",
+      "source": "https://hibid.com/company/63504/treasure-valley-auction",
+      "verified": true,
+      "note": "Premium from the listing's info box as indexed by search.",
+      "last_verified": "Dec 2026",
+      "street_address": "3506 Cleveland Blvd",
+      "lat": 43.643574,
+      "lng": -116.660117,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "treasure-valley-auction"
+    },
+    {
+      "name": "Rod Fivecoat Auctions",
+      "city": "Homedale",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house (farm, equipment, firearms)",
+      "premium": "10%, plus 3.5% surcharge for credit/debit cards",
+      "schedule": "Online auctions (January 2027 sales listed)",
+      "pickup": "Local pickup only on current listings",
+      "website": "https://www.rodfivecoatauctions.com/",
+      "source": "https://www.gotoauction.com/sales/view/1875418.html",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "3523 Hwy 95",
+      "lat": 43.606693,
+      "lng": -116.931693,
+      "location_precision": "address",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "rod-fivecoat-auctions"
+    },
+    {
+      "name": "One More Time Live Auctions",
+      "city": "Priest River",
+      "state": "ID",
+      "platforms": [
+        "HiBid"
+      ],
+      "type": "Private auction house",
+      "premium": "10%",
+      "schedule": "Biweekly online auctions, opening Friday and closing Wednesday",
+      "pickup": "Pickup Thu 1–5 PM, Fri 10 AM–5 PM, Sat 10 AM–2 PM; $5 handling fee per shipped item",
+      "website": "https://hibid.com/company/148257/one-more-time-live-auctions",
+      "source": "https://hibid.com/auction/793348/nov--13th-18th-auction",
+      "verified": true,
+      "last_verified": "Dec 2026",
+      "street_address": "5616 Hwy 2",
+      "lat": 48.180742,
+      "lng": -116.909365,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "one-more-time-live-auctions"
+    },
+    {
+      "name": "State of Idaho Surplus Property",
+      "city": "Boise",
+      "state": "ID",
+      "platforms": [
+        "Public Surplus"
+      ],
+      "type": "State surplus",
+      "premium": "Unverified – check site (Public Surplus terms say a premium may be added)",
+      "schedule": "Ongoing online listings",
+      "pickup": "See each listing",
+      "website": "https://www.publicsurplus.com/sms/state,id/browse/home",
+      "source": "https://www.publicsurplus.com/sms/state,id/browse/home",
+      "verified": false,
+      "last_verified": "Dec 2026",
+      "lat": 43.616616,
+      "lng": -116.200886,
+      "location_precision": "city",
+      "geocoded_by": "OpenStreetMap Nominatim",
+      "id": "state-of-idaho-surplus-property"
+    }
+  ],
+  "geocoding_cache": {
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=5212+South+Washington+Street&city=Tacoma&state=Washington": [
+      {
+        "lat": "47.2088118",
+        "lon": "-122.4856615",
+        "display_name": "5212, South Washington Street, South Tacoma, Tacoma, Pierce County, Washington, 98409, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "5212"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=9415+Pacific+Ave+S&city=Tacoma&state=Washington": [
+      {
+        "lat": "47.1668859",
+        "lon": "-122.4341396",
+        "display_name": "Pacific Avenue South, Tacoma, Pierce County, Washington, 98444, United States",
+        "category": "highway",
+        "type": "primary",
+        "addresstype": "primary",
+        "house_number": null
+      },
+      {
+        "lat": "47.1708822",
+        "lon": "-122.4333294",
+        "display_name": "9415, Pacific Avenue, Fern Hill, South End, Tacoma, Pierce County, Washington, 98444, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "9415"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=411+E+Union+St&city=Centralia&state=Washington": [
+      {
+        "lat": "46.7020869",
+        "lon": "-122.9550015",
+        "display_name": "411, East Union Street, Centralia, Lewis County, Washington, 98531, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "411"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=1032+S+136th+St&city=Burien&state=Washington": [
+      {
+        "lat": "47.4818935",
+        "lon": "-122.3191468",
+        "display_name": "1032, South 136th Street, Burien, King County, Washington, 98168, United States",
+        "category": "building",
+        "type": "detached",
+        "addresstype": "building",
+        "house_number": "1032"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=3237+Kingsgate+Way&city=Richland&state=Washington": [
+      {
+        "lat": "46.3400222",
+        "lon": "-119.3148610",
+        "display_name": "Kingsgate Way, Horn Rapids, Richland, Benton County, Washington, 99354, United States",
+        "category": "highway",
+        "type": "tertiary",
+        "addresstype": "tertiary",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=3237+Kingsgate+Way%2C+Richland%2C+Washington%2C+USA": [
+      {
+        "lat": "46.3400222",
+        "lon": "-119.3148610",
+        "display_name": "Kingsgate Way, Horn Rapids, Richland, Benton County, Washington, 99354, United States",
+        "category": "highway",
+        "type": "tertiary",
+        "addresstype": "tertiary",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Richland&state=Washington": [
+      {
+        "lat": "46.2804298",
+        "lon": "-119.2752050",
+        "display_name": "Richland, Benton County, Washington, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Arlington&state=Washington": [
+      {
+        "lat": "48.1896827",
+        "lon": "-122.1288887",
+        "display_name": "Arlington, Snohomish County, Washington, 09223, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "town",
+        "house_number": null
+      },
+      {
+        "lat": "41.4524974",
+        "lon": "-96.3511329",
+        "display_name": "Arlington, Township 7, Washington County, Nebraska, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "village",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=21110+67th+Ave+NE&city=Arlington&state=Washington": [
+      {
+        "lat": "48.1875653",
+        "lon": "-122.1345738",
+        "display_name": "21110, 67th Avenue Northeast, Arlington, Snohomish County, Washington, 98223, United States",
+        "category": "building",
+        "type": "commercial",
+        "addresstype": "building",
+        "house_number": "21110"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=1230+96th+Ave+SE&city=Lake+Stevens&state=Washington": [
+      {
+        "lat": "47.9847447",
+        "lon": "-122.1024503",
+        "display_name": "1230, 96th Avenue Southeast, Lake Stevens, Snohomish County, Washington, 98258, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "1230"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Lynnwood&state=Washington": [
+      {
+        "lat": "47.8278656",
+        "lon": "-122.3053932",
+        "display_name": "Lynnwood, Snohomish County, Washington, 98037, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "town",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=9178+SR+525&city=Clinton&state=Washington": [
+      {
+        "lat": "47.9786330",
+        "lon": "-122.3761658",
+        "display_name": "State Route 525, Clinton, Island County, Washington, 98239, United States",
+        "category": "highway",
+        "type": "primary",
+        "addresstype": "primary",
+        "house_number": null
+      },
+      {
+        "lat": "47.9764830",
+        "lon": "-122.3536208",
+        "display_name": "State Route 525, Columbia Beach, Clinton, Island County, Washington, 98239, United States",
+        "category": "highway",
+        "type": "primary",
+        "addresstype": "primary",
+        "house_number": null
+      },
+      {
+        "lat": "47.9747120",
+        "lon": "-122.3518367",
+        "display_name": "State Route 525, Columbia Beach, Clinton, Island County, Washington, 98236, United States",
+        "category": "highway",
+        "type": "primary",
+        "addresstype": "primary",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=9178+SR+525%2C+Clinton%2C+Washington%2C+USA": [
+      {
+        "lat": "47.9786330",
+        "lon": "-122.3761658",
+        "display_name": "State Route 525, Clinton, Island County, Washington, 98239, United States",
+        "category": "highway",
+        "type": "primary",
+        "addresstype": "primary",
+        "house_number": null
+      },
+      {
+        "lat": "47.9764830",
+        "lon": "-122.3536208",
+        "display_name": "State Route 525, Columbia Beach, Clinton, Island County, Washington, 98239, United States",
+        "category": "highway",
+        "type": "primary",
+        "addresstype": "primary",
+        "house_number": null
+      },
+      {
+        "lat": "47.9747120",
+        "lon": "-122.3518367",
+        "display_name": "State Route 525, Columbia Beach, Clinton, Island County, Washington, 98236, United States",
+        "category": "highway",
+        "type": "primary",
+        "addresstype": "primary",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Clinton&state=Washington": [
+      {
+        "lat": "47.9779507",
+        "lon": "-122.3560103",
+        "display_name": "Clinton, Island County, Washington, 98236, United States",
+        "category": "place",
+        "type": "village",
+        "addresstype": "village",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=12414+Highway+99&city=Everett&state=Washington": [
+      {
+        "lat": "47.8858902",
+        "lon": "-122.2641172",
+        "display_name": "GotRot, 12414, Highway 99, Everett, Snohomish County, Washington, 98204, United States",
+        "category": "office",
+        "type": "yes",
+        "addresstype": "office",
+        "house_number": "12414"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=5946+Guide+Meridian&city=Bellingham&state=Washington": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=5946+Guide+Meridian%2C+Bellingham%2C+Washington%2C+USA": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Bellingham&state=Washington": [
+      {
+        "lat": "48.7544012",
+        "lon": "-122.4788360",
+        "display_name": "Bellingham, Whatcom County, Washington, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=5951+E+18th+St&city=Vancouver&state=Washington": [
+      {
+        "lat": "45.6351974",
+        "lon": "-122.6104953",
+        "display_name": "5951, East 18th Street, Meadow Homes, Vancouver, Clark County, Washington, 98661, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "5951"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=12200+NE+60th+Way&city=Vancouver&state=Washington": [
+      {
+        "lat": "45.6667305",
+        "lon": "-122.5476303",
+        "display_name": "12200, Northeast 60th Way, North Image, Vancouver, Clark County, Washington, 98682, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "12200"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=4317+NE+Thurston+Way&city=Vancouver&state=Washington": [
+      {
+        "lat": "45.6526567",
+        "lon": "-122.5858536",
+        "display_name": "4317, Northeast Thurston Way, Ogden, Vancouver, Clark County, Washington, 98662, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "4317"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=411+E+Main+Street&city=Oakville&state=Washington": [
+      {
+        "lat": "46.8398545",
+        "lon": "-123.2301860",
+        "display_name": "411, East Main Street, Oakville, Grays Harbor County, Washington, 98568, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "411"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Tumwater&state=Washington": [
+      {
+        "lat": "47.0080655",
+        "lon": "-122.9103680",
+        "display_name": "Tumwater, Thurston County, Washington, 98512, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "town",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Seattle&state=Washington": [
+      {
+        "lat": "47.6038321",
+        "lon": "-122.3300620",
+        "display_name": "Seattle, King County, Washington, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=9124+SE+67th+Ave&city=Portland&state=Oregon": [
+      {
+        "lat": "45.4657791",
+        "lon": "-122.5945438",
+        "display_name": "Southeast 67th Avenue, Brentwood-Darlington, Portland, Multnomah County, Oregon, 97206, United States",
+        "category": "highway",
+        "type": "residential",
+        "addresstype": "residential",
+        "house_number": null
+      },
+      {
+        "lat": "45.4955644",
+        "lon": "-122.5942683",
+        "display_name": "Southeast 67th Avenue, Foster-Powell, Portland, Multnomah County, Oregon, 97206, United States",
+        "category": "highway",
+        "type": "residential",
+        "addresstype": "residential",
+        "house_number": null
+      },
+      {
+        "lat": "45.5197518",
+        "lon": "-122.5941952",
+        "display_name": "Southeast 67th Avenue, Mount Tabor, Portland, Multnomah County, Oregon, 97215, United States",
+        "category": "highway",
+        "type": "residential",
+        "addresstype": "residential",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=9124+SE+67th+Ave%2C+Portland%2C+Oregon%2C+USA": [
+      {
+        "lat": "45.4657791",
+        "lon": "-122.5945438",
+        "display_name": "Southeast 67th Avenue, Brentwood-Darlington, Portland, Multnomah County, Oregon, 97206, United States",
+        "category": "highway",
+        "type": "residential",
+        "addresstype": "residential",
+        "house_number": null
+      },
+      {
+        "lat": "45.4955644",
+        "lon": "-122.5942683",
+        "display_name": "Southeast 67th Avenue, Foster-Powell, Portland, Multnomah County, Oregon, 97206, United States",
+        "category": "highway",
+        "type": "residential",
+        "addresstype": "residential",
+        "house_number": null
+      },
+      {
+        "lat": "45.5197518",
+        "lon": "-122.5941952",
+        "display_name": "Southeast 67th Avenue, Mount Tabor, Portland, Multnomah County, Oregon, 97215, United States",
+        "category": "highway",
+        "type": "residential",
+        "addresstype": "residential",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Portland&state=Oregon": [
+      {
+        "lat": "45.5202471",
+        "lon": "-122.6741940",
+        "display_name": "Portland, Multnomah County, Oregon, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=13231+SE+Division+St&city=Portland&state=Oregon": [
+      {
+        "lat": "45.5043527",
+        "lon": "-122.5264284",
+        "display_name": "13231, Southeast Division Street, Hazelwood, Portland, Multnomah County, Oregon, 97236, United States",
+        "category": "building",
+        "type": "yes",
+        "addresstype": "building",
+        "house_number": "13231"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=4288+SE+International+Way&city=Milwaukie&state=Oregon": [
+      {
+        "lat": "45.4373343",
+        "lon": "-122.6197544",
+        "display_name": "4288, Southeast International Way, Milwaukie Business Industrial, Lake Road, Milwaukie, Clackamas County, Oregon, 97222, United States",
+        "category": "building",
+        "type": "yes",
+        "addresstype": "building",
+        "house_number": "4288"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=8005+Old+Highway+99+N&city=Roseburg&state=Oregon": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=8005+Old+Highway+99+N%2C+Roseburg%2C+Oregon%2C+USA": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Wilbur&state=Oregon": [
+      {
+        "lat": "43.3211490",
+        "lon": "-123.3411992",
+        "display_name": "Wilbur, Douglas County, Oregon, 97494, United States",
+        "category": "place",
+        "type": "hamlet",
+        "addresstype": "hamlet",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Reedsport&state=Oregon": [
+      {
+        "lat": "43.7020930",
+        "lon": "-124.0970830",
+        "display_name": "Reedsport, Douglas County, Oregon, 97467, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "town",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Lebanon&state=Oregon": [
+      {
+        "lat": "44.5363364",
+        "lon": "-122.9072329",
+        "display_name": "Lebanon, Linn County, Oregon, 97355, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "town",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=2810+SE+39th+Loop&city=Hillsboro&state=Oregon": [
+      {
+        "lat": "45.4988947",
+        "lon": "-122.9448443",
+        "display_name": "2810, Southeast 39th Loop, D & G Industrial Park, Witch Hazel, Hillsboro, Washington County, Oregon, 97123, United States",
+        "category": "building",
+        "type": "yes",
+        "addresstype": "building",
+        "house_number": "2810"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=5742+Crater+Lake+Ave&city=Central+Point&state=Oregon": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=5742+Crater+Lake+Ave%2C+Central+Point%2C+Oregon%2C+USA": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Central+Point&state=Oregon": [
+      {
+        "lat": "42.3767820",
+        "lon": "-122.9127210",
+        "display_name": "Central Point, Jackson County, Oregon, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "town",
+        "house_number": null
+      },
+      {
+        "lat": "45.2953990",
+        "lon": "-122.6303691",
+        "display_name": "Central Point, Clackamas County, Oregon, 97013, United States",
+        "category": "place",
+        "type": "hamlet",
+        "addresstype": "hamlet",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=3122+Crosby+Ave&city=Klamath+Falls&state=Oregon": [
+      {
+        "lat": "42.2054132",
+        "lon": "-121.7547740",
+        "display_name": "Crosby Avenue, Klamath Falls, Klamath County, Oregon, 97603, United States",
+        "category": "highway",
+        "type": "tertiary",
+        "addresstype": "tertiary",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=3122+Crosby+Ave%2C+Klamath+Falls%2C+Oregon%2C+USA": [
+      {
+        "lat": "42.2054132",
+        "lon": "-121.7547740",
+        "display_name": "Crosby Avenue, Klamath Falls, Klamath County, Oregon, 97603, United States",
+        "category": "highway",
+        "type": "tertiary",
+        "addresstype": "tertiary",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Klamath+Falls&state=Oregon": [
+      {
+        "lat": "42.2248670",
+        "lon": "-121.7816700",
+        "display_name": "Klamath Falls, Klamath County, Oregon, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Salem&state=Oregon": [
+      {
+        "lat": "44.9391565",
+        "lon": "-123.0331210",
+        "display_name": "Salem, Marion County, Oregon, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Post+Falls&state=Idaho": [
+      {
+        "lat": "47.7110106",
+        "lon": "-116.9480877",
+        "display_name": "Post Falls, Kootenai County, Idaho, 83877, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=3000+E+Seltice+Way&city=Post+Falls&state=Idaho": [
+      {
+        "lat": "47.7108460",
+        "lon": "-116.9068719",
+        "display_name": "3000, East Seltice Way, Post Falls, Kootenai County, Idaho, 83854, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "3000"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=10014+N+Government+Way&city=Hayden&state=Idaho": [
+      {
+        "lat": "47.7629032",
+        "lon": "-116.7864138",
+        "display_name": "10014, North Government Way, Hayden, Kootenai County, Idaho, 83835, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "10014"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=1988+North+Yellowstone+Hwy&city=Idaho+Falls&state=Idaho": [
+      {
+        "lat": "43.5139565",
+        "lon": "-112.0113888",
+        "display_name": "1988, North Yellowstone Highway, Idaho Falls, Bonneville County, Idaho, 83401, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "1988"
+      },
+      {
+        "lat": "43.5140518",
+        "lon": "-112.0106102",
+        "display_name": "1988, North Yellowstone Highway, Idaho Falls, Bonneville County, Idaho, 83401, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "1988"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=2895+N+Holmes&city=Idaho+Falls&state=Idaho": [
+      {
+        "lat": "43.5225885",
+        "lon": "-112.0236671",
+        "display_name": "2895, North Holmes Avenue, Idaho Falls, Bonneville County, Idaho, 83401, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "2895"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=1838+Eldridge+Ave&city=Twin+Falls&state=Idaho": [
+      {
+        "lat": "42.5412180",
+        "lon": "-114.4501860",
+        "display_name": "1838, Eldridge Avenue, Twin Falls, Twin Falls County, Idaho, 83301, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "1838"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=340+2nd+Ave+E&city=Twin+Falls&state=Idaho": [
+      {
+        "lat": "42.5543165",
+        "lon": "-114.4662256",
+        "display_name": "340, 2nd Avenue East, Twin Falls, Twin Falls County, Idaho, 83301, United States",
+        "category": "place",
+        "type": "house",
+        "addresstype": "place",
+        "house_number": "340"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=3506+Cleveland+Blvd&city=Caldwell&state=Idaho": [
+      {
+        "lat": "43.6435736",
+        "lon": "-116.6601166",
+        "display_name": "Earth Brite Rock Shop, 3506, Cleveland Boulevard, Caldwell, Canyon County, Idaho, 83605, United States",
+        "category": "shop",
+        "type": "jewelry",
+        "addresstype": "shop",
+        "house_number": "3506"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=3523+Hwy+95&city=Homedale&state=Idaho": [
+      {
+        "lat": "43.6066930",
+        "lon": "-116.9316928",
+        "display_name": "3523, US Highway 95, Homedale, Owyhee County, Idaho, 83628, United States",
+        "category": "building",
+        "type": "yes",
+        "addresstype": "building",
+        "house_number": "3523"
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&street=5616+Hwy+2&city=Priest+River&state=Idaho": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=5616+Hwy+2%2C+Priest+River%2C+Idaho%2C+USA": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Priest+River&state=Idaho": [
+      {
+        "lat": "48.1807415",
+        "lon": "-116.9093650",
+        "display_name": "Priest River, Bonner County, Idaho, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&city=Boise&state=Idaho": [
+      {
+        "lat": "43.6166163",
+        "lon": "-116.2008860",
+        "display_name": "Boise, Ada County, Idaho, United States",
+        "category": "boundary",
+        "type": "administrative",
+        "addresstype": "city",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=Washington+Surplus%2C+Richland%2C+Washington": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=Island+Auction+Clinton+Washington": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=Meridian+Equipment%2C+Bellingham%2C+Washington": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=ATX+Auctions%2C+Portland%2C+Oregon": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=8005+Old+Highway+99%2C+Wilbur%2C+Oregon": [
+      {
+        "lat": "43.3110111",
+        "lon": "-123.3458622",
+        "display_name": "Old Highway 99 North, Wilbur, Winchester, Douglas County, Oregon, 97494, United States",
+        "category": "highway",
+        "type": "secondary",
+        "addresstype": "secondary",
+        "house_number": null
+      },
+      {
+        "lat": "43.3348056",
+        "lon": "-123.3348785",
+        "display_name": "Old Highway 99 North, Wilbur, Douglas County, Oregon, 97494, United States",
+        "category": "highway",
+        "type": "secondary",
+        "addresstype": "secondary",
+        "house_number": null
+      }
+    ],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=Crater+Lake+Avenue+5742%2C+Central+Point%2C+Oregon": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=Prairiewind%2C+Klamath+Falls%2C+Oregon": [],
+    "format=jsonv2&countrycodes=us&limit=3&addressdetails=1&q=One+More+Time%2C+Priest+River%2C+Idaho": []
+  }
+}
