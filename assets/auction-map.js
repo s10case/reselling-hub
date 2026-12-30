@@ -14,6 +14,10 @@
   try{
     wrap.hidden=false;
     var map=L.map(el,HOME?{scrollWheelZoom:false,zoomSnap:.25}:{scrollWheelZoom:false}).setView([45.5,-119.5],6);
+    window.ssMapView=function(){var c=map.getCenter();return {lat:c.lat,lng:c.lng,zoom:map.getZoom()};};
+    function restoreView(v){if(v&&typeof v.lat==='number'&&typeof v.lng==='number'&&typeof v.zoom==='number'){setTimeout(function(){map.setView([v.lat,v.lng],v.zoom);},150);}}
+    if(window.__ssPendingMapView){restoreView(window.__ssPendingMapView);window.__ssPendingMapView=null;}
+    document.addEventListener('ss:restoremapview',function(e){if(e.detail)restoreView(e.detail);});
     var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:18,
       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

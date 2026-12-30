@@ -68,7 +68,7 @@ def build_home(data):
     body = f'''<section class="home-hero"><div class="wrap">
 <div class="home-intro">
 <h1>Every Pacific Northwest auction house, with buyer's premiums, on one map</h1>
-<p>Free directory of 40+ WA, OR and ID auction houses. Follow the ones you bid at and get alerts when fees change or auctions are coming up.</p>
+<p>Free directory of 40+ WA, OR and ID auction houses. Follow any house to get alerts when buyer\'s premiums change or upcoming auctions are posted.</p>
 </div>
 <form class="home-search" id="home-search" action="auction-houses/" method="get" role="search" aria-label="Find nearby auction houses">
 <div class="hs-where"><label for="home-where">ZIP code or city</label><input id="home-where" name="near" type="text" maxlength="80" autocomplete="postal-code" placeholder="e.g. 98402 or Tacoma"></div>
@@ -93,7 +93,7 @@ def build_home(data):
 </div></section>
 
 <section class="home-alerts"><div class="wrap">
-<p>Get alerts for the houses you follow: fee changes, new houses near you, weekly upcoming auctions. No change, no email.</p>
+<p>Following a house turns on alerts for that house: fee changes, weekly upcoming auctions, plus optional one-time auctions near you. No change, no email.</p>
 <a class="btn" id="home-alerts-cta" href="alerts/">Get alerts</a>
 </div></section>
 
@@ -139,7 +139,7 @@ def build_home(data):
 <script type="application/json" id="map-data">{j(map_data)}</script>
 <script type="application/json" id="home-data">{j({"houses":home_data,"assets":assets,"featured":[H.index(h) for h in featured]})}</script>'''
 
-    js = '<script defer src="data/alerts-config.js"></script><script defer src="assets/follow.js"></script><script defer src="assets/home.js"></script>'
+    js = '<script defer src="assets/follow.js"></script><script defer src="assets/home.js"></script>'
     page("index.html", title, desc, body,
          [webpage("", title, desc, "WebSite"), {"@context":"https://schema.org","@type":"Organization",**{k:v for k,v in ORG.items() if k!="@type"}}],
          hero=None, extra_js=js, extra_head=f"<style>\n{HOME_CSS}\n</style>")

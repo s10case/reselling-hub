@@ -46,7 +46,6 @@ filters = f'''<form class="filters" id="filters" role="search" aria-label="Filte
 </form>
 <div class="follow-filter" id="follow-filter" hidden>
 <label><input type="checkbox" id="only-followed"> Show only houses I follow</label>
-<p id="pending-follows" hidden><span></span><a href="../alerts/">Finish signing up</a></p>
 </div>
 <p class="count" id="count" aria-live="polite">Showing {len(H)} auction houses</p>'''
 table = '''<div class="tablewrap"><table class="dir" id="dir"><caption class="small" style="text-align:left;padding:10px">Pacific Northwest auction houses. Highlighted rows have details we could not confirm.</caption>

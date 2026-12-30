@@ -5,6 +5,11 @@
   var list=$('home-list'), where=$('home-where'), radius=$('home-radius'), msg=$('home-msg');
   var upcoming={}, locationState=null, placesPromise=null, mapPromise=null, searchSeq=0, pendingView=null;
   window.homeMap=pendingView={ids:null,center:null,radius:null,label:''};
+  window.ssCurrentSearch=function(){
+    if(!locationState||!locationState.zip)return null;
+    var r=radius.value==='anywhere'?null:parseInt(radius.value,10);
+    return {zip:locationState.zip,lat:locationState.lat,lng:locationState.lng,label:locationState.label||locationState.zip,radius:r};
+  };
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function miles(a,b,c,d){var R=Math.PI/180,x=Math.sin((c-a)*R/2),y=Math.sin((d-b)*R/2);var v=x*x+Math.cos(a*R)*Math.cos(c*R)*y*y;return 3958.8*2*Math.atan2(Math.sqrt(v),Math.sqrt(1-v));}
@@ -30,10 +35,11 @@
   }
 
   function alertsLink(){
-    var p=window.ssFollow?window.ssFollow.readPending():[];
     var c=$('home-alerts-cta');
-    c.href='alerts/'+(p.length?'?house='+p.map(encodeURIComponent).join(','):'');
-    c.textContent=p.length?'Get alerts for '+p.length+' saved house'+(p.length===1?'':'s'):'Get alerts';
+    if(!c)return;
+    var signedIn=!!(window.ssAuth&&window.ssAuth.getSession());
+    c.href='alerts/';
+    c.textContent=signedIn?'My alert settings':'Sign in for alerts';
   }
   document.addEventListener('followchange',function(){
     alertsLink();
@@ -44,6 +50,7 @@
       else if(!on&&s)s.remove();
     });
   });
+  document.addEventListener('ss:authchange',alertsLink);
   alertsLink();
 
   function loadScript(a){
@@ -100,7 +107,7 @@
     var zm=q.match(/^(\d{5})(?:-\d{4})?$/);
     if(zm){
       var z=d.zips[zm[1]];
-      return z?{lat:z[0],lng:z[1],label:zm[1]}:null;
+      return z?{lat:z[0],lng:z[1],zip:zm[1],label:zm[1]}:null;
     }
     var n=norm(q), state=null;
     var names={wa:'WA',washington:'WA',or:'OR',oregon:'OR',id:'ID',idaho:'ID'};
@@ -111,7 +118,14 @@
     var hit=candidates.filter(function(c){return norm(c[0])===n;});
     if(!hit.length)hit=candidates.filter(function(c){return norm(c[0])===n+' city';});
     if(!hit.length&&n.length>=3)hit=candidates.filter(function(c){return norm(c[0]).indexOf(n)===0;});
-    if(hit.length)return {lat:hit[0][2],lng:hit[0][3],label:hit[0][0].replace(/^Boise City$/,'Boise')+', '+hit[0][1]};
+    if(hit.length){
+      var clat=hit[0][2], clng=hit[0][3], bestZip=null, bestD=Infinity;
+      Object.keys(d.zips||{}).forEach(function(zk){
+        var zv=d.zips[zk], dd=(zv[0]-clat)*(zv[0]-clat)+(zv[1]-clng)*(zv[1]-clng);
+        if(dd<bestD){bestD=dd;bestZip=zk;}
+      });
+      return {lat:clat,lng:clng,zip:bestZip,label:hit[0][0].replace(/^Boise City$/,'Boise')+', '+hit[0][1]};
+    }
     return null;
   }
 

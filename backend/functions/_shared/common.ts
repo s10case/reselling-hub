@@ -44,12 +44,15 @@ export async function sha256(s: string) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-export async function hmacToken(id: string) {
+export async function hmacSign(payload: string) {
   const secret = await getSecret("unsubscribe_secret", "UNSUBSCRIBE_SECRET");
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(id));
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
+}
+export async function hmacToken(id: string) {
+  return hmacSign(id);
 }
 export function timingSafeEq(a: string, b: string) {
   if (a.length !== b.length) return false;

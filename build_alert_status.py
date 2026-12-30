@@ -5,7 +5,7 @@ HELP = '''<h2>When you'll hear from us</h2>
 <p>The weekly PNW auction digest goes out <strong>Mondays at 7 AM Pacific Time</strong>. If you chose monthly alerts, those go out on the 1st of each month at 7:30 AM Pacific Time. If you chose change alerts as they happen, we check for new changes every day at 8 AM Pacific Time.</p>
 <p><strong>No change, no email.</strong> We only send an email when there's something new that matches the auction houses and area you selected.</p>'''
 ACTIONS = '''<p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-<a class="btn" href="../manage/">Manage my alerts</a>
+<a class="btn" href="../">Manage my alerts</a>
 <a class="btn" href="../../auction-houses/#map-wrap">View the auction house map</a>
 </p>'''
 
@@ -100,6 +100,21 @@ def build_status_pages():
         '<p>Use the full unsubscribe link from your most recent alert email, or go to Manage my alerts below.</p>'),
       section("error", "We couldn't unsubscribe you", "Something went wrong on our end.",
         '<p>Please wait a moment and open the unsubscribe link in your email again, or go to Manage my alerts below.</p>'),
+    ])
+
+    build("followed", "Following Auction House | ShippityShop Alerts",
+      "You are now following this Pacific Northwest auction house for alerts.",
+      "One-tap follow from your ShippityShop alert email.", [
+      section("success", "You're now following this auction house", "You'll get alerts when fees change or upcoming auctions are posted. No change, no email.",
+        '<h2 style="margin-top:0">Now following: <span data-house-name>this auction house</span></h2>'
+        '<p>Your followed houses and alert settings sync automatically across all your devices.</p>'
+        '<p style="margin-top:16px"><a class="btn" href="../../auction-houses/">View on map</a> &nbsp; <a class="ss-area-btn" href="../">My alerts</a></p>'),
+      section("unsubscribed", "Your alerts are currently paused", "We didn't add this house because you previously unsubscribed.",
+        '<p>Sign in on <a href="../">My alerts</a> anytime to resume alerts and follow <span data-house-name>this auction house</span>.</p>'),
+      section("invalid", "This follow link isn't valid", "We couldn't follow that auction house because the link is invalid or incomplete.",
+        '<p>Open the <a href="../../auction-houses/">Map &amp; Directory</a> to follow any auction house directly.</p>'),
+      section("error", "We couldn't save that follow right now", "Something went wrong on our end.",
+        '<p>Please try tapping the link in your email again in a moment, or follow the house on the <a href="../../auction-houses/">Map &amp; Directory</a>.</p>'),
     ])
 
 if __name__ == "__main__":

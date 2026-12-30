@@ -1,11 +1,12 @@
-// POST /functions/v1/send-alerts?mode=weekly|instant|monthly — double opt-in alerts sender.
+// POST /functions/v1/send-alerts?mode=weekly|instant|monthly — verified-account alerts sender.
 // Rules: no change = no email; confirmed subscribers only; at most ONE email per user per day;
 // aggregated daily instant + closing-soon (<=7d) protection for digest users; CAN-SPAM + RFC 8058 headers.
-import { admin, verifyCronAuth, hmacToken, sendEmail, SITE, MAIL_ADDR, esc } from "../_shared/common.ts";
+import { admin, verifyCronAuth, hmacToken, hmacSign, sendEmail, SITE, MAIL_ADDR, esc } from "../_shared/common.ts";
 
 const ALL_STATES = new Set(["WA", "OR", "ID"]);
 const CALC_URL = SITE + "/tools/auction-calculator/";
 const FUNCTIONS_BASE = Deno.env.get("SUPABASE_URL") + "/functions/v1";
+const MANAGE_TTL_SEC = 14 * 86400; // 14-day signed manage link (pre-fills email; never grants direct session)
 const TYPE_LABELS: Record<string, string> = {
   estate: "Estate sale",
   liquidation: "Business closure / liquidation",
@@ -14,6 +15,10 @@ const TYPE_LABELS: Record<string, string> = {
   tools: "Tools & shop",
   other: "One-time auction",
 };
+
+function normSeller(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 
 function haversineMiles(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const r = 3958.8;
@@ -74,6 +79,17 @@ function onetimeMatch(sub: any, a: any): string | null {
   return parts.join(" · ");
 }
 
+async function makeFollowUrl(sid: string, hid: string): Promise<string> {
+  const t = await hmacSign("follow:" + sid + ":" + hid);
+  return `${FUNCTIONS_BASE}/follow-house?sid=${sid}&hid=${encodeURIComponent(hid)}&t=${t}`;
+}
+
+async function makeManageUrl(sid: string): Promise<string> {
+  const exp = String(Math.floor(Date.now() / 1000) + MANAGE_TTL_SEC);
+  const t = await hmacSign("manage:" + sid + ":" + exp);
+  return `${FUNCTIONS_BASE}/email-manage?sid=${sid}&exp=${exp}&t=${t}`;
+}
+
 Deno.serve(async (req) => {
   if (!(await verifyCronAuth(req))) return new Response("Unauthorized", { status: 401 });
   const u = new URL(req.url);
@@ -100,7 +116,14 @@ Deno.serve(async (req) => {
   ]);
 
   const housesById = new Map<string, any>();
-  for (const h of housesRes.data ?? []) housesById.set(h.id, h);
+  const houseIdByNormName = new Map<string, string>();
+  for (const h of housesRes.data ?? []) {
+    housesById.set(h.id, h);
+    const full = normSeller(h.name);
+    if (full) houseIdByNormName.set(full, h.id);
+    const stripped = normSeller(String(h.name).replace(/\([^)]*\)/g, " "));
+    if (stripped) houseIdByNormName.set(stripped, h.id);
+  }
   const prefsBySub = new Map<string, any>();
   for (const p of prefsRes.data ?? []) prefsBySub.set(p.subscriber_id, p);
   const followsBySub = new Map<string, Set<string>>();
@@ -144,7 +167,7 @@ Deno.serve(async (req) => {
     const alreadySent = sentChangeIds.get(sub.id) ?? new Set<string>();
     const changeIdsToRecord: string[] = [];
 
-    type Item = { section: string; title: string; detail: string; why: string; url: string; specific?: string; closingSoon?: boolean };
+    type Item = { section: string; title: string; detail: string; why: string; url: string; houseId?: string; followUrl?: string; specific?: string; closingSoon?: boolean };
     const items: Item[] = [];
 
     if (isFrequencyMatch) {
@@ -168,6 +191,7 @@ Deno.serve(async (req) => {
               : (c.title ?? "Added to the PNW directory"),
             why,
             url: c.url || h.website || (SITE + "/auction-houses/"),
+            houseId: h.id,
             specific: c.change_type === "premium_change"
               ? (c.field && !/premium/i.test(c.field) ? "Auction fees changed at " : "Buyer's premium changed at ") + h.name
               : c.change_type === "new_house" ? "New PNW auction house: " + h.name : undefined,
@@ -197,6 +221,7 @@ Deno.serve(async (req) => {
             detail: [a.end_date ? `Closes ${a.end_date}` : "", a.premium_shown ? `Premium: ${a.premium_shown}` : ""].filter(Boolean).join(" · "),
             why,
             url: a.catalog_url,
+            houseId: h.id,
           });
         }
       }
@@ -204,7 +229,6 @@ Deno.serve(async (req) => {
 
     // One-time auctions near you (instant, digest, or closing-soon for digest users)
     let onetimeCount = 0;
-    let closingSoonCount = 0;
     let sampleCity = "";
     if (prefs.alert_onetime_nearby) {
       for (const a of areaAuctions) {
@@ -218,8 +242,8 @@ Deno.serve(async (req) => {
         const closingSoon = !!(a.end_date && a.end_date <= in7Iso);
         changeIdsToRecord.push(oid);
         onetimeCount++;
-        if (closingSoon) closingSoonCount++;
         if (!sampleCity && a.city) sampleCity = a.city;
+        const matchedHouseId = houseIdByNormName.get(normSeller(String(a.seller ?? "")));
         items.push({
           section: isClosingSoonCheck ? "One-time auctions closing soon" : "One-time auctions near you",
           title: `${a.seller}: ${a.title}`,
@@ -231,6 +255,7 @@ Deno.serve(async (req) => {
           ].filter(Boolean).join(" · "),
           why,
           url: a.catalog_url,
+          houseId: matchedHouseId,
           closingSoon,
         });
       }
@@ -239,9 +264,17 @@ Deno.serve(async (req) => {
     // Rule: no change, no email.
     if (items.length === 0) { skipped++; continue; }
 
+    // Attach one-tap "Follow this house" HMAC links for any directory house not yet followed.
+    const visibleItems = items.slice(0, 35);
+    for (const it of visibleItems) {
+      if (it.houseId && !sub.followed.has(it.houseId)) {
+        it.followUrl = await makeFollowUrl(sub.id, it.houseId);
+      }
+    }
+
     const tok = await hmacToken(sub.id);
     const unsub = `${FUNCTIONS_BASE}/unsubscribe?sid=${sub.id}&t=${tok}`;
-    const manage = `${SITE}/alerts/manage/`;
+    const manage = await makeManageUrl(sub.id);
 
     let subjectBase: string;
     const placeLabel = prefs.zip ? `ZIP ${prefs.zip}` : (sampleCity || (Array.isArray(prefs.states) && prefs.states.length ? prefs.states.join("/") : "the PNW"));
@@ -263,7 +296,7 @@ Deno.serve(async (req) => {
 
     // Group items by section
     const sections = new Map<string, Item[]>();
-    for (const it of items.slice(0, 35)) {
+    for (const it of visibleItems) {
       if (!sections.has(it.section)) sections.set(it.section, []);
       sections.get(it.section)!.push(it);
     }
@@ -274,13 +307,14 @@ Deno.serve(async (req) => {
         `<li style="margin:0 0 12px"><strong>${esc(it.title)}</strong>` +
         (it.detail ? `<br>${esc(it.detail)}` : "") +
         `<br><span style="font-size:12px;color:#5a6578">Why it matched: ${esc(it.why)}</span>` +
-        `<br><a href="${esc(it.url)}">View catalog / source</a></li>`
-      ).join("") + `</ul>`
+        `<br><a href="${esc(it.url)}">View details &rarr;</a>` +
+        (it.followUrl ? ` &nbsp;&middot;&nbsp; <a href="${esc(it.followUrl)}" style="font-weight:700;color:#002868">Follow this house</a>` : "") +
+        `</li>`
+      ).join("") + "</ul>"
     ).join("");
 
-    const html = `<div style="font-family:system-ui,sans-serif;max-width:600px;color:#1b2430">` +
-      `<h2 style="margin:0 0 10px">PNW Auction House Updates</h2>` +
-      `<p style="margin:0 0 12px">Here are the latest updates matching your Pacific Northwest auction settings.</p>` +
+    const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;line-height:1.5;color:#101828">` +
+      `<h2 style="margin:0 0 8px;color:#002868">${esc(subjectBase)}</h2>` +
       htmlSections +
       `<p style="margin-top:18px"><a href="${CALC_URL}">Open the Auction Max-Bid Calculator</a> &middot; <a href="${SITE}/auction-houses/">Auction house map</a></p>` +
       `<hr><p style="font-size:12px;color:#5a6578">` +
@@ -289,13 +323,14 @@ Deno.serve(async (req) => {
 
     const text = [...sections.entries()].map(([secTitle, list]) =>
       secTitle + "\n" + list.map((it) =>
-        `- ${it.title}${it.detail ? " — " + it.detail : ""}\n  Why it matched: ${it.why}\n  ${it.url}`
+        `- ${it.title}${it.detail ? " — " + it.detail : ""}\n  Why it matched: ${it.why}\n  ${it.url}` +
+        (it.followUrl ? `\n  Follow this house: ${it.followUrl}` : "")
       ).join("\n")
-    ).join("\n\n") + `\n\nManage: ${manage}\nUnsubscribe: ${unsub}\nShippity Shop LLC, ${MAIL_ADDR}`;
+    ).join("\n\n") + `\n\nManage my alerts: ${manage}\nUnsubscribe: ${unsub}\nShippity Shop LLC, ${MAIL_ADDR}`;
 
     if (dryRun) {
       sent++;
-      previews.push({ subId: sub.id, subject, count: items.length, sections: [...sections.keys()] });
+      previews.push({ subId: sub.id, subject, count: items.length, sections: [...sections.keys()], followLinks: visibleItems.filter((x) => !!x.followUrl).length });
       continue;
     }
 

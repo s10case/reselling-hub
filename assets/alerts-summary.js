@@ -1,8 +1,8 @@
-// Shared live summary for alerts/ and alerts/manage/.
+// Live summary for the unified /alerts/ editor.
 (function(){
-  function describe(o, isManage){
+  function describe(o){
     var loc = (o.location || '').trim();
-    var place = /^\d{5}$/.test(loc) ? loc : (isManage ? 'your ZIP code' : 'the address you entered');
+    var place = /^\d{5}$/.test(loc) ? loc : 'your ZIP code';
     var states = o.states || [];
     var chosen = states.length && states.length < 3 ? states : [];
     var n = o.followed || 0;
@@ -45,40 +45,36 @@
     return {text:parts.join(' ') + ' No other emails.', warning:warning};
   }
   function $(id){ return document.getElementById(id); }
-  function bind(manage){
-    var form = $(manage ? 'manage-editor' : 'alert-form');
-    var out = $(manage ? 'm-summary-text' : 'summary-text');
-    var warn = $(manage ? 'm-summary-warning' : 'summary-warning');
-    if (!form || !out) return;
+  var form = $('alerts-editor');
+  var out = $('m-summary-text');
+  var warn = $('m-summary-warning');
+  if (form && out) {
     function checked(id){ var el = $(id); return !!(el && el.checked); }
     function update(){
-      var o;
-      if (manage) {
-        var hs = (form.dataset.houses || '').split(',').filter(Boolean);
-        o = {location:$('m-zip').value, radius:$('m-radius').value,
-             states:['WA','OR','ID'].filter(function(s){ return checked('m-st-' + s); }),
-             followed:hs.length, premium:checked('m-premium_changes'), newHouses:checked('m-new_houses'),
-             digest:checked('m-weekly_digest'), onetime:checked('m-onetime_nearby'), onetimeRegular:checked('m-onetime_include_regular'), content:checked('m-new_content'), frequency:$('m-frequency').value};
-      } else {
-        o = {location:$('location').value, radius:$('radius').value,
-             states:['WA','OR','ID'].filter(function(s){ return checked('st-' + s); }),
-             followed:Array.prototype.filter.call($('houses').selectedOptions, function(x){ return x.value; }).length,
-             premium:checked('a-prem'), newHouses:checked('a-new'),
-             digest:checked('a-dig'), onetime:checked('a-onetime'), onetimeRegular:checked('onetime_include_regular'), content:checked('a-content'), frequency:$('frequency').value};
-      }
-      var d = describe(o, manage);
+      var hs = (form.dataset.houses || '').split(',').filter(Boolean);
+      var o = {
+        location: $('m-zip').value,
+        radius: $('m-radius').value,
+        states: ['WA','OR','ID'].filter(function(s){ return checked('m-st-' + s); }),
+        followed: hs.length,
+        premium: checked('m-premium_changes'),
+        newHouses: checked('m-new_houses'),
+        digest: checked('m-weekly_digest'),
+        onetime: checked('m-onetime_nearby'),
+        onetimeRegular: checked('m-onetime_include_regular'),
+        content: checked('m-new_content'),
+        frequency: $('m-frequency').value
+      };
+      var d = describe(o);
       out.textContent = d.text;
-      warn.hidden = !d.warning;
-      warn.textContent = d.warning;
-      var w2 = $(manage ? 'm-new-house-warning' : 'new-house-warning');
+      if (warn) { warn.hidden = !d.warning; warn.textContent = d.warning; }
+      var w2 = $('m-new-house-warning');
       if (w2) { w2.hidden = !d.warning; w2.textContent = d.warning; }
     }
     form.addEventListener('input', update);
     form.addEventListener('change', update);
-    form.addEventListener('reset', function(){ setTimeout(update, 0); });
     form.addEventListener('alerts:update', update);
     update();
   }
-  bind(false); bind(true);
   window.alertSummary = describe;
 })();

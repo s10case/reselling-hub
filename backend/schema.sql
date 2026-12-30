@@ -549,3 +549,130 @@ $function$;
 
 revoke all on function public.collector_health_alerts() from public, anon, authenticated;
 grant execute on function public.collector_health_alerts() to service_role;
+-- ---------- Account-first sign-in & follow migration (Dec 29, 2026) ----------
+
+create table if not exists public.signin_rate_limits (
+  id bigserial primary key,
+  bucket text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists signin_rate_limits_bucket_created_idx
+  on public.signin_rate_limits (bucket, created_at desc);
+alter table public.signin_rate_limits enable row level security;
+
+alter table public.preferences alter column alert_weekly_digest set default true;
+
+create or replace function public.sync_preferences_zip_coords() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  v_lat double precision;
+  v_lng double precision;
+begin
+  if new.zip is null or btrim(new.zip) = '' then
+    new.zip := null;
+    new.lat := null;
+    new.lng := null;
+  elsif tg_op = 'INSERT' or new.zip is distinct from old.zip or new.lat is null or new.lng is null then
+    select z.lat, z.lng into v_lat, v_lng from public.zip_centroids z where z.zip = new.zip;
+    if found then
+      new.lat := v_lat;
+      new.lng := v_lng;
+    elsif tg_op = 'UPDATE' and new.zip is distinct from old.zip then
+      new.lat := null;
+      new.lng := null;
+    end if;
+  end if;
+  new.updated_at := now();
+  return new;
+end $$;
+
+drop trigger if exists preferences_sync_zip_coords on public.preferences;
+create trigger preferences_sync_zip_coords
+  before insert or update of zip on public.preferences
+  for each row execute function public.sync_preferences_zip_coords();
+
+create or replace function public.ensure_my_subscriber(
+  p_consent_text text default null,
+  p_reactivate boolean default false
+) returns table (id uuid, email text, status text, is_new boolean)
+language plpgsql security definer set search_path = public, auth as $$
+declare
+  v_uid uuid := auth.uid();
+  v_email text;
+  v_confirmed timestamptz;
+  v_sub public.subscribers%rowtype;
+  v_is_new boolean := false;
+  v_consent text := coalesce(nullif(btrim(p_consent_text), ''), 'Signed in with email to receive ShippityShop auction house alerts.');
+begin
+  if v_uid is null then
+    raise exception 'Authentication required';
+  end if;
+
+  select u.email, u.email_confirmed_at into v_email, v_confirmed
+  from auth.users u where u.id = v_uid;
+
+  if v_email is null or v_confirmed is null then
+    raise exception 'Verified email required';
+  end if;
+
+  select * into v_sub from public.subscribers s where s.auth_user_id = v_uid;
+
+  if not found then
+    select * into v_sub from public.subscribers s
+    where s.email_normalized = lower(trim(v_email)) and s.auth_user_id is null;
+    if found then
+      update public.subscribers s
+      set auth_user_id = v_uid,
+          status = case when s.status = 'pending' or p_reactivate then 'confirmed' else s.status end,
+          confirmed_at = coalesce(s.confirmed_at, now()),
+          unsubscribed_at = case when p_reactivate then null else s.unsubscribed_at end,
+          consent_text = coalesce(s.consent_text, v_consent),
+          consent_at = coalesce(s.consent_at, now()),
+          updated_at = now()
+      where s.id = v_sub.id
+      returning * into v_sub;
+    else
+      v_is_new := true;
+      insert into public.subscribers (
+        email, status, auth_user_id, confirmed_at, unsubscribe_token_hash, consent_text, consent_at
+      ) values (
+        lower(trim(v_email)), 'confirmed', v_uid, now(),
+        encode(extensions.digest(gen_random_uuid()::text, 'sha256'), 'hex'),
+        v_consent, now()
+      )
+      returning * into v_sub;
+    end if;
+  else
+    if v_sub.status = 'pending' or (p_reactivate and v_sub.status = 'unsubscribed') then
+      update public.subscribers s
+      set status = 'confirmed',
+          confirmed_at = coalesce(s.confirmed_at, now()),
+          unsubscribed_at = null,
+          updated_at = now()
+      where s.id = v_sub.id
+      returning * into v_sub;
+    end if;
+  end if;
+
+  insert into public.preferences (
+    subscriber_id, alert_premium_changes, alert_new_houses, alert_weekly_digest,
+    alert_onetime_nearby, onetime_include_regular, alert_new_content, frequency, states
+  ) values (
+    v_sub.id, true, true, true, false, false, false, 'weekly', array['WA','OR','ID']::text[]
+  ) on conflict (subscriber_id) do nothing;
+
+  return query select v_sub.id, v_sub.email, v_sub.status, v_is_new;
+end $$;
+revoke all on function public.ensure_my_subscriber(text, boolean) from public;
+grant execute on function public.ensure_my_subscriber(text, boolean) to authenticated;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert or update of email_confirmed_at on auth.users
+  for each row execute function public.link_subscriber_auth();
+
+create or replace function public.purge_unconfirmed() returns void
+language sql security definer set search_path = public as $$
+  delete from public.subscribers where status = 'pending' and created_at < now() - interval '7 days';
+  delete from public.signin_rate_limits where created_at < now() - interval '24 hours';
+$$;

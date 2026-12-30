@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auction House Alerts: Buyer&#x27;s Premium Changes &amp; Upcoming Auctions</title>
-<meta name="description" content="Opt-in alerts for Pacific Northwest resellers: choose auction houses, a ZIP and radius, and which updates you want, like buyer&#x27;s premium changes or a weekly upcoming-auctions list.">
+<title>Auction House Alerts: Follow Houses &amp; Manage Your Settings</title>
+<meta name="description" content="Sign in with your email to follow Pacific Northwest auction houses and get alerts for buyer&#x27;s premium changes, weekly upcoming auctions, and one-time auctions near you.">
 <link rel="canonical" href="https://reselling.shippityshop.com/alerts/index.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ShippityShop Reselling Hub">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Auction House Alerts: Buyer&#x27;s Premium Changes &amp; Upcoming Auctions">
-<meta property="og:description" content="Opt-in alerts for Pacific Northwest resellers: choose auction houses, a ZIP and radius, and which updates you want, like buyer&#x27;s premium changes or a weekly upcoming-auctions list.">
+<meta property="og:title" content="Auction House Alerts: Follow Houses &amp; Manage Your Settings">
+<meta property="og:description" content="Sign in with your email to follow Pacific Northwest auction houses and get alerts for buyer&#x27;s premium changes, weekly upcoming auctions, and one-time auctions near you.">
 <meta property="og:url" content="https://reselling.shippityshop.com/alerts/index.html">
 <meta property="og:image" content="https://reselling.shippityshop.com/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "Auction House Alerts: Buyer's Premium Changes & Upcoming Auctions", "description": "Opt-in alerts for Pacific Northwest resellers: choose auction houses, a ZIP and radius, and which updates you want, like buyer's premium changes or a weekly upcoming-auctions list.", "url": "https://reselling.shippityshop.com/alerts/", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "Shippity Shop LLC", "alternateName": "ShippityShop", "url": "https://reselling.shippityshop.com/", "logo": "https://reselling.shippityshop.com/apple-touch-icon.png"}, "dateModified": "2026-12-29"}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Auction House Alerts: Follow Houses & Manage Your Settings", "description": "Sign in with your email to follow Pacific Northwest auction houses and get alerts for buyer's premium changes, weekly upcoming auctions, and one-time auctions near you.", "url": "https://reselling.shippityshop.com/alerts/", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "Shippity Shop LLC", "alternateName": "ShippityShop", "url": "https://reselling.shippityshop.com/", "logo": "https://reselling.shippityshop.com/apple-touch-icon.png"}, "dateModified": "2026-12-29"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://reselling.shippityshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Alerts", "item": "https://reselling.shippityshop.com/alerts/"}]}
@@ -95,7 +95,6 @@ footer p{margin:.35em 0}
 .free-calculators ul{list-style:none;margin:0;padding:0}
 .free-calculators li{padding:6px 0;color:var(--muted)}
 .free-calculators a{color:var(--navy);font-weight:600;text-decoration:underline}
-
 
 header .nav{padding:14px 20px}
 @media(max-width:600px){header .nav-links{width:100%;justify-content:flex-start;gap:4px 18px}header .nav-links a.link{display:inline-block;padding:6px 0;font-size:.92rem}}
@@ -223,6 +222,41 @@ table.dir td.name{font-weight:700;min-width:150px}
 .privacy ul{margin:6px 0 0;padding-left:20px}
 #alert-status{margin-top:12px}
 @media(max-width:600px){.alert-form .two{grid-template-columns:1fr}.alert-form{padding:16px}}
+/* Account menu, sign-in modal, cross-tab banner, and area sync prompt */
+.nav-auth{display:inline-flex;align-items:center;position:relative;margin-left:6px}
+.nav-auth-btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;gap:6px}
+.nav-auth-btn:hover{background:rgba(255,255,255,.24)}
+.nav-auth-email{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
+.nav-account{position:relative}
+.nav-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:#fff;border:1px solid #d7dfec;border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.18);padding:6px;z-index:2500;display:flex;flex-direction:column;gap:2px}
+.nav-menu[hidden]{display:none}
+.nav-menu a,.nav-menu button{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:6px;border:0;background:transparent;color:var(--navy);font:inherit;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.nav-menu a:hover,.nav-menu button:hover{background:#eef2f9}
+.ss-modal-backdrop{position:fixed;inset:0;background:rgba(16,24,40,.58);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px}
+.ss-modal-backdrop[hidden]{display:none}
+.ss-modal{position:relative;width:100%;max-width:440px;background:#fff;border-radius:14px;padding:24px 24px 22px;box-shadow:0 16px 48px rgba(16,24,40,.28);color:#101828}
+.ss-modal h2{margin:0 28px 8px 0;font-size:1.25rem;color:var(--navy);line-height:1.25}
+.ss-modal-sub{margin:0 0 16px;color:var(--muted);font-size:.95rem;line-height:1.45}
+.ss-modal label{display:block;font-weight:700;font-size:.9rem;color:var(--navy);margin:0 0 6px}
+.ss-modal input[type=email],.ss-modal input[type=text]{width:100%;padding:11px 12px;border:1px solid #c9d2e3;border-radius:8px;font:inherit;font-size:1rem;box-sizing:border-box;margin-bottom:12px}
+.ss-modal #ss-code-input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.4rem;letter-spacing:6px;text-align:center}
+.ss-modal-btn{width:100%;padding:12px 16px;font-size:1rem}
+.ss-modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#eef2f9;color:var(--navy);font-size:1.4rem;line-height:1;cursor:pointer}
+.ss-modal-consent{font-size:.82rem;color:var(--muted);margin:10px 0 6px;line-height:1.4}
+.ss-modal-alt{margin:10px 0 0;text-align:center}
+.ss-link-btn{background:none;border:0;padding:4px;color:var(--navy);font:inherit;font-size:.9rem;font-weight:600;text-decoration:underline;cursor:pointer}
+.ss-modal-msg{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#eef2f9;color:var(--navy);font-size:.9rem}
+.ss-modal-msg.is-error{background:#fde4ea;color:#b0102f}
+.ss-tab-banner{background:#e8f5e9;border-bottom:1px solid #a5d6a7;color:#1b5e20;padding:10px 0;font-size:.94rem}
+.ss-tab-banner-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.ss-tab-banner-actions{display:flex;gap:8px;align-items:center}
+.ss-area-prompt{position:fixed;z-index:2100;left:50%;bottom:74px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff;color:#101828;border:2px solid var(--navy);padding:10px 14px;border-radius:12px;box-shadow:0 8px 28px rgba(16,24,40,.22);font-size:.92rem}
+.ss-area-prompt-actions{display:flex;gap:8px;align-items:center}
+.ss-area-btn{display:inline-block;padding:6px 12px;border-radius:8px;border:1px solid #c9d2e3;background:#fff;color:var(--navy);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;text-decoration:none}
+.ss-area-btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.account-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#eef2f9;padding:12px 16px;border-radius:10px;margin:0 0 18px}
+.add-house-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.add-house-row select{flex:1;min-width:220px}
 
 </style>
 </head>
@@ -236,85 +270,100 @@ table.dir td.name{font-weight:700;min-width:150px}
     </a>
     <nav class="nav-links" aria-label="Main"><a class="link" href="../auction-houses/">Map &amp; Directory</a><a class="link active" href="../alerts/" aria-current="page">Alerts</a><a class="link" href="../tools/">Tools</a><a class="link" href="../guides/">Guides</a></nav>
   </div>
-  <div class="wrap page-hero"><p class="crumbs"><a href="../">Home</a> &rsaquo; Alerts</p><h1>Auction house alerts</h1><p>Choose the auction houses, area and updates you care about. Change or cancel anytime.</p></div>
+  <div class="wrap page-hero"><p class="crumbs"><a href="../">Home</a> &rsaquo; Alerts</p><h1>Auction house alerts</h1><p>Follow houses on the map or manage your alert settings from any device.</p></div>
 </header>
 <main class="prose">
 <section><div class="wrap">
-<p>Get updates only about what you care about. Follow specific auction houses, or set a ZIP code and radius, and choose which alerts you want and how often. This is a tool you control, not a newsletter.</p>
-<div class="notice" id="alerts-soon" hidden><strong>Alerts launching soon.</strong> Sign-ups aren't open yet, so this form is turned off and nothing is sent or stored. Check back later.</div>
-<div class="notice alert-note"><strong>No change, no email. We never send empty 'nothing new' emails. Want only change alerts? Leave the weekly digest unchecked.</strong></div>
-<form class="alert-form" id="alert-form" action="#" method="post" novalidate>
-<div class="selected-houses" id="selected-houses" aria-labelledby="selected-houses-title" role="region" hidden>
-<h2 id="selected-houses-title">Houses you'll follow</h2>
-<ul id="selected-house-chips"></ul>
-<p class="hint"><a href="../auction-houses/">Find more auction houses</a></p>
-<p class="follow-sr" id="chips-status" role="status" aria-live="polite"></p>
+<p class="notice"><strong>No change, no email.</strong> You only get an email when there is a verified change or auction matching your settings.</p>
+
+<div id="alerts-signed-out" class="alert-form">
+  <h2 style="margin-top:0">Follow auction houses &amp; get alerts</h2>
+  <p><strong>Following a house turns on alerts for that house.</strong> Create a free passwordless account once, and your followed houses and alert settings sync across your phone and computers.</p>
+  <ul>
+    <li><strong>Buyer's premium &amp; fee changes:</strong> verified old &rarr; new fee updates at the houses you follow or in your area.</li>
+    <li><strong>Weekly upcoming-auctions digest:</strong> every Monday, the next two weeks of catalogs from your houses.</li>
+    <li><strong>New auction houses:</strong> when we add a new house in your ZIP radius or selected states.</li>
+    <li><strong>One-time auctions near you (optional):</strong> daily sweep of estate sales, business liquidations, and equipment auctions from sellers outside our regular 40-house directory.</li>
+  </ul>
+  <p style="margin:18px 0 8px"><button type="button" class="btn" id="alerts-signin-btn">Sign in or create a free account</button></p>
+  <p class="hint">We'll email you a one-time sign-in link and 6-digit code. No password needed, and no one can change settings for an email they haven't verified.</p>
 </div>
-<fieldset><legend>1. Your email</legend>
-<label for="email">Email address (required)</label>
-<input type="email" id="email" name="email" autocomplete="email" required>
-<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave blank</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-</fieldset>
-<fieldset><legend>2. Your area (optional)</legend>
-<div class="two"><div><label for="location">ZIP code or address</label><input type="text" id="location" name="location" maxlength="200" autocomplete="postal-code" placeholder="e.g. 98402 or a street address"></div>
-<div><label for="radius">Radius</label><select id="radius" name="radius"><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option><option value="250">250 miles</option><option value="anywhere">Anywhere</option></select></div></div>
-<p class="hint">Used to find auction houses near you. We keep only the ZIP code and its map location, not a street address.</p>
-<p style="margin:12px 0 4px;font-weight:600">States</p>
-<div class="check"><input type="checkbox" id="st-WA" name="states" value="WA" checked><label for="st-WA" style="margin:0">Washington</label></div>
-<div class="check"><input type="checkbox" id="st-OR" name="states" value="OR" checked><label for="st-OR" style="margin:0">Oregon</label></div>
-<div class="check"><input type="checkbox" id="st-ID" name="states" value="ID" checked><label for="st-ID" style="margin:0">Idaho</label></div>
-<p class="hint">If you set both a radius and specific states, a house must match both. If you don't follow any houses and don't set an area, you'll get the alerts you choose for every house in the directory. If you follow houses and don't set an area (and leave all three states checked), you'll get alerts only for the houses you follow.</p>
-</fieldset>
-<fieldset><legend>3. Auction houses to follow (optional)</legend>
-<p class="combine-note">Followed houses are always included, even outside your radius. Your area decides which other houses count, including new ones.</p>
-<p class="hint" id="prefill-note" hidden></p>
-<label for="houses">Choose one or more (hold Ctrl or Cmd to pick several)</label>
-<select id="houses" name="houses" multiple size="10"><option value="" disabled>Loading auction houses…</option></select>
-<p class="hint">Leave empty to get alerts for every auction house in your area, or every house in the directory if you set no area. Browse them in the <a href="../auction-houses/">Directory</a> or on the <a href="../auction-houses/#map-wrap">Map</a>.</p>
-</fieldset>
-<fieldset><legend>4. What to alert me about</legend>
-<div class="alert-type"><div class="check"><input type="checkbox" id="a-prem" name="alert_premium_changes" checked aria-describedby="a-prem-desc"><label for="a-prem" style="margin:0">Buyer's premium or fee changes</label></div><p class="hint alert-desc" id="a-prem-desc">When a house&#x27;s buyer&#x27;s premium or fees change and we&#x27;ve verified it: old → new, date, source link.</p></div><div class="alert-type"><div class="check"><input type="checkbox" id="a-new" name="alert_new_houses" checked aria-describedby="a-new-desc"><label for="a-new" style="margin:0">New auction houses in my area</label></div><p class="hint alert-desc" id="a-new-desc">When we add a new auction house inside your area.</p><p class="notice alert-warning" id="new-house-warning" role="status" hidden></p></div><div class="alert-type"><div class="check"><input type="checkbox" id="a-dig" name="alert_weekly_digest" aria-describedby="a-dig-desc"><label for="a-dig" style="margin:0">Weekly upcoming-auctions digest</label></div><p class="hint alert-desc" id="a-dig-desc">Every week, the next two weeks of auctions from your houses: dates, preview, pickup, premium, catalog link.</p></div><div class="alert-type"><div class="check"><input type="checkbox" id="a-onetime" name="alert_onetime_nearby" aria-describedby="a-onetime-desc"><label for="a-onetime" style="margin:0">One-time auctions near me (off by default)</label></div><p class="hint alert-desc" id="a-onetime-desc">Daily sweep of one-time auctions in WA, OR and ID from HiBid state listings plus curated PNW liquidators (Grafe Auction, James G. Murphy Co.), By default, this includes only sellers that aren&#x27;t among the regular houses in our 40-house directory. Check the box below to also include regular sales from all houses in your area. Scoped to your ZIP + radius, or your selected states if no radius is set. Instant users get one aggregated daily email; digest users see a section on Mondays plus a single &#x27;closing soon&#x27; email for matches ending within 7 days.</p><div id="onetime-opts" style="margin:8px 0 4px 24px;padding:10px 12px;background:#f4f7fc;border-radius:8px" hidden><div class="check" style="margin-bottom:10px"><input type="checkbox" id="onetime_include_regular" name="onetime_include_regular"><label for="onetime_include_regular" style="margin:0">Also include regular sales from all houses in my area</label></div><p class="hint" style="margin:0 0 6px"><strong>Optional filters</strong> (leave blank to get all types in your area):</p><div><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="ot-estate" name="onetime_types" value="estate"> Estate sales</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="ot-liquidation" name="onetime_types" value="liquidation"> Business closures &amp; liquidations</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="ot-vehicles_equipment" name="onetime_types" value="vehicles_equipment"> Vehicles &amp; equipment</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="ot-restaurant" name="onetime_types" value="restaurant"> Restaurant &amp; bakery</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="ot-tools" name="onetime_types" value="tools"> Tools &amp; shop</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="ot-other" name="onetime_types" value="other"> Other</label></div><label for="onetime_keywords" style="margin-top:8px">Optional keywords (comma-separated, e.g. bakery, cnc, forklift)</label><input type="text" id="onetime_keywords" name="onetime_keywords" placeholder="Leave blank for all auctions in your area"></div></div><div class="alert-type"><div class="check"><input type="checkbox" id="a-content" name="alert_new_content" aria-describedby="a-content-desc"><label for="a-content" style="margin:0">New tools and guides (off by default)</label></div><p class="hint alert-desc" id="a-content-desc">When we publish a new tool or guide on this site: the title and a link to it. These are not limited to your area or followed houses.</p></div>
-</fieldset>
-<fieldset><legend>5. How often</legend>
-<label for="frequency">Frequency</label>
-<select id="frequency" name="frequency"><option value="instant">Instant (as changes are verified)</option><option value="weekly" selected>Weekly</option><option value="monthly">Monthly</option></select>
-<ul class="freq-help">
+
+<form id="alerts-editor" class="alert-form" action="#" method="post" novalidate hidden>
+  <div class="account-bar">
+    <span>Signed in as <strong id="m-email"></strong></span>
+    <button type="button" class="ss-area-btn" id="m-signout">Sign out</button>
+  </div>
+
+  <fieldset><legend>1. Auction houses you follow</legend>
+    <p class="hint">You always get alerts for every house you follow, plus any houses inside your area below.</p>
+    <div class="selected-houses" id="m-houses-chips" style="margin:10px 0">
+      <ul id="m-houses-list"></ul>
+      <p id="m-houses-empty" class="hint" style="margin:0">You aren't following specific houses yet. Add one below or click <strong>Follow</strong> on the <a href="../auction-houses/">Map &amp; Directory</a>.</p>
+    </div>
+    <div class="add-house-row">
+      <select id="m-add-house" aria-label="Choose an auction house to follow"><option value="">Loading houses...</option></select>
+      <button type="button" class="ss-area-btn ss-area-btn-primary" id="m-add-house-btn">Follow house</button>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>2. Your area (optional)</legend>
+    <div class="two">
+      <div><label for="m-zip">5-digit ZIP code</label><input type="text" id="m-zip" inputmode="numeric" maxlength="5" placeholder="e.g. 98405"></div>
+      <div><label for="m-radius">Radius</label><select id="m-radius"><option value="10">10 miles</option><option value="25">25 miles</option><option value="50" selected>50 miles</option><option value="100">100 miles</option><option value="250">250 miles</option><option value="anywhere">Anywhere in WA, OR & ID</option></select></div>
+    </div>
+    <p style="margin:12px 0 4px;font-weight:600">States</p>
+    <div class="check"><input type="checkbox" id="m-st-WA" checked><label for="m-st-WA" style="margin:0">Washington</label></div><div class="check"><input type="checkbox" id="m-st-OR" checked><label for="m-st-OR" style="margin:0">Oregon</label></div><div class="check"><input type="checkbox" id="m-st-ID" checked><label for="m-st-ID" style="margin:0">Idaho</label></div>
+    <p class="hint">ZIP + radius and States narrow each other. Leave ZIP blank to watch whole states; uncheck states you don't want.</p>
+  </fieldset>
+
+  <fieldset><legend>3. What to alert me about</legend>
+    <div class="alert-type"><div class="check"><input type="checkbox" id="m-premium_changes" aria-describedby="m-premium_changes-desc"><label for="m-premium_changes" style="margin:0">Buyer&#x27;s premium or fee changes</label></div><p class="hint alert-desc" id="m-premium_changes-desc">When a house&#x27;s buyer&#x27;s premium or fees change and we&#x27;ve verified it: old → new, date, source link.</p></div><div class="alert-type"><div class="check"><input type="checkbox" id="m-new_houses" aria-describedby="m-new_houses-desc"><label for="m-new_houses" style="margin:0">New auction houses in my area</label></div><p class="hint alert-desc" id="m-new_houses-desc">When we add a new auction house inside your area.</p><p class="notice alert-warning" id="m-new-house-warning" role="status" hidden></p></div><div class="alert-type"><div class="check"><input type="checkbox" id="m-weekly_digest" aria-describedby="m-weekly_digest-desc"><label for="m-weekly_digest" style="margin:0">Weekly upcoming-auctions digest</label></div><p class="hint alert-desc" id="m-weekly_digest-desc">Every Monday, the next two weeks of auctions from your followed houses and area: dates, premium, catalog link.</p></div><div class="alert-type"><div class="check"><input type="checkbox" id="m-onetime_nearby" aria-describedby="m-onetime_nearby-desc"><label for="m-onetime_nearby" style="margin:0">One-time auctions near me (off by default)</label></div><p class="hint alert-desc" id="m-onetime_nearby-desc">Daily sweep of one-time auctions in WA, OR and ID from HiBid state listings plus curated PNW liquidators (Grafe Auction, James G. Murphy Co.). By default, this includes only sellers that aren&#x27;t among the regular houses in our 40-house directory. Check the box below to also include regular sales from all houses in your area.</p><div id="m-onetime-opts" style="margin:8px 0 4px 24px;padding:10px 12px;background:#f4f7fc;border-radius:8px" hidden><div class="check" style="margin-bottom:10px"><input type="checkbox" id="m-onetime_include_regular"><label for="m-onetime_include_regular" style="margin:0">Also include regular sales from all houses in my area</label></div><p class="hint" style="margin:0 0 6px"><strong>Optional filters</strong> (leave blank to get all types in your area):</p><div><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="m-ot-estate" value="estate"> Estate sales</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="m-ot-liquidation" value="liquidation"> Business closures &amp; liquidations</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="m-ot-vehicles_equipment" value="vehicles_equipment"> Vehicles &amp; equipment</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="m-ot-restaurant" value="restaurant"> Restaurant &amp; bakery</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="m-ot-tools" value="tools"> Tools &amp; shop</label><label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="m-ot-other" value="other"> Other</label></div><label for="m-onetime_keywords" style="margin-top:8px">Optional keywords (comma-separated, e.g. bakery, cnc, forklift)</label><input type="text" id="m-onetime_keywords" placeholder="Leave blank for all auctions in your area"></div></div><div class="alert-type"><div class="check"><input type="checkbox" id="m-new_content" aria-describedby="m-new_content-desc"><label for="m-new_content" style="margin:0">New tools and guides (off by default)</label></div><p class="hint alert-desc" id="m-new_content-desc">When we publish a new tool or guide on this site: the title and a link to it.</p></div>
+  </fieldset>
+
+  <fieldset><legend>4. How often</legend>
+    <label for="m-frequency">Frequency</label>
+    <select id="m-frequency"><option value="instant">Instant (at most 1 email/day)</option><option value="weekly" selected>Weekly (Mondays)</option><option value="monthly">Monthly (1st of month)</option></select>
+    <ul class="freq-help">
 <li><strong>Instant:</strong> at most one aggregated email per day (around 5:30 AM PT) bundling all new matches.</li>
-<li><strong>Weekly:</strong> one email a week with that week's changes bundled together.</li>
-<li><strong>Monthly:</strong> one email a month with that month's changes bundled together.</li>
+<li><strong>Weekly:</strong> one email a week (Mondays, 7 AM PT) with that week's changes bundled together.</li>
+<li><strong>Monthly:</strong> one email a month (1st, 7:30 AM PT) with that month's changes bundled together.</li>
 <li>The upcoming-auctions digest is always weekly, whatever frequency you choose.</li>
 </ul>
-</fieldset>
-<div class="check"><input type="checkbox" id="consent" name="consent" required><label for="consent" style="margin:0">Yes, send me the alerts I selected. I can change or cancel them anytime.</label></div>
-<div class="privacy"><strong>Your privacy</strong><ul>
-<li>We never sell, rent or share your email address or settings.</li>
-<li>You only get the alert types you choose, at the frequency you choose. No newsletter unless you pick one.</li>
-<li>We use double opt-in: nothing is sent until you click the confirmation link in your email.</li>
-<li>If you enter a ZIP code, we look up its map location and keep only the ZIP and that location. If you type a street address, it is used once to find the location and is not stored.</li>
-<li>Edit or delete everything anytime from <a href="manage/">Manage alerts</a> with a sign-in link sent to your email, or use the unsubscribe link in any alert.</li>
-</ul></div>
-<div class="alert-summary"><h2>Here's what you'll get</h2><p id="summary-text" aria-live="polite"></p><p class="notice alert-warning" id="summary-warning" hidden></p><p class="hint">No change, no email.</p><noscript><p>Turn on JavaScript to see a summary of your choices.</p></noscript></div>
-<button class="btn" type="submit" disabled style="margin-top:16px">Sign up for alerts</button>
-<p class="notice" id="alert-status" role="status" hidden></p>
-<noscript><p class="notice">The alerts form needs JavaScript. Alerts are launching soon.</p></noscript>
+  </fieldset>
+
+  <div class="alert-summary">
+    <h2>Here's what you'll get</h2>
+    <p id="m-summary-text" aria-live="polite"></p>
+    <p class="notice alert-warning" id="m-summary-warning" hidden></p>
+    <p class="hint">No change, no email.</p>
+  </div>
+
+  <p style="margin-top:16px"><button class="btn" type="submit" id="m-save-btn">Save alert settings</button></p>
+  <p style="margin-top:20px"><button class="btn" type="button" id="m-delete" style="background:var(--red)">Delete my account &amp; all alert settings</button></p>
 </form>
-<p style="margin-top:18px">Already signed up? <a href="manage/">Manage alerts</a>.</p>
-<section id="onetime-this-week" style="margin-top:28px;padding-top:20px;border-top:1px solid #dbe2ee" hidden>
-<h2>One-time auctions across the PNW this week</h2>
-<p class="hint">Updated daily at 5 AM PT from HiBid WA/OR/ID state listings, Grafe Auction and James G. Murphy Co. Sign up above to get email alerts filtered to your radius or keywords.</p>
-<div style="margin:8px 0 12px;display:flex;gap:8px;flex-wrap:wrap" id="ot-state-filter">
-  <button type="button" class="btn" data-st="ALL" style="padding:6px 12px;font-size:.88rem">All PNW</button>
-  <button type="button" class="btn" data-st="WA" style="padding:6px 12px;font-size:.88rem;background:#eef2f9;color:var(--navy)">WA</button>
-  <button type="button" class="btn" data-st="OR" style="padding:6px 12px;font-size:.88rem;background:#eef2f9;color:var(--navy)">OR</button>
-  <button type="button" class="btn" data-st="ID" style="padding:6px 12px;font-size:.88rem;background:#eef2f9;color:var(--navy)">ID</button>
+
+<p class="notice" id="alert-status" role="status" hidden></p>
+<div class="privacy">
+<strong>Privacy &amp; what we never do</strong>
+<ul>
+<li>We only email you about the alerts you turn on.</li>
+<li>We never sell, rent or share your email address.</li>
+<li>Your account uses a one-time sign-in link or 6-digit code &mdash; no password to remember, and your settings sync across all your devices.</li>
+<li>Unsubscribe in one click from any email, or delete your email and all settings anytime on this page.</li>
+</ul>
 </div>
-<ul id="ot-week-list" style="padding-left:18px"></ul>
+
+<section style="margin-top:28px;padding-top:20px;border-top:1px solid #dbe2ee">
+  <h2>One-time auctions found across WA, OR &amp; ID</h2>
+  <p class="hint">Updated daily at 5 AM PT from HiBid state listings, Grafe Auction and James G. Murphy Co. Showing sellers outside our regular 40-house directory. Sign in above to turn on email alerts for your area.</p>
+  <div id="onetime-list"><p class="hint">Loading upcoming one-time auctions...</p></div>
 </section>
 </div></section>
 </main>
 <footer>
   <div class="wrap">
-    <p><a href="../">Home</a> &middot; <a href="../auction-houses/">Map &amp; Directory</a> &middot; <a href="../alerts/">Alerts</a> &middot; <a href="../tools/">Tools</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../alerts/manage/">Manage alerts</a></p>
+    <p><a href="../">Home</a> &middot; <a href="../auction-houses/">Map &amp; Directory</a> &middot; <a href="../alerts/">Alerts</a> &middot; <a href="../tools/">Tools</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../alerts/">My alerts</a></p>
     <p>Guides: <a href="../glossary/">Glossary</a> &middot; <a href="../sales-tax-guide/">Sales Tax Guide</a> &middot; <a href="../shipping-guide/">Shipping Guide</a> &middot; <a href="../pricing-research/">Pricing Research</a></p>
     <p><a href="../tools/more/">More free tools</a> &middot; <a href="https://shippityshopdigital.etsy.com">Etsy Shop</a></p>
     <p>Information on this site is for general guidance only and is not tax, legal or financial advice. Auction houses and platforms named here are not affiliated with Shippity Shop LLC.</p>
@@ -326,7 +375,9 @@ table.dir td.name{font-weight:700;min-width:150px}
   document.querySelectorAll('[data-sale]').forEach(function(e){e.hidden=true;});
   document.querySelectorAll('[data-nosale]').forEach(function(e){e.hidden=false;}); } })();
 </script>
-<script src="../data/alerts-config.js"></script><script src="../assets/alerts-summary.js"></script>
-<script src="../assets/alerts.js"></script>
+<script defer src="../data/alerts-config.js"></script>
+<script defer src="../assets/account.js"></script>
+<script defer src="../assets/alerts-summary.js"></script>
+<script defer src="../assets/alerts.js"></script>
 </body>
 </html>
