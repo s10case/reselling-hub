@@ -1,11 +1,11 @@
 // GET /functions/v1/confirm?sid=...&t=... — finish double opt-in and create or link the subscriber's Auth user.
 import { admin, sha256, timingSafeEq, SITE } from "../_shared/common.ts";
 
-function page(title: string, msg: string) {
-  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>' + title +
-    '</title></head><body style="font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px"><h1>' + title + "</h1><p>" + msg +
-    '</p><p><a href="' + SITE + '/alerts/manage/">Manage my alerts</a> &middot; <a href="' + SITE + '/">Back to the hub</a></p></body></html>',
-    { headers: { "Content-Type": "text/html; charset=utf-8" } });
+function redirect(status?: string) {
+  return new Response(null, { status: 303, headers: {
+    "Location": SITE + "/alerts/confirmed/" + (status ? "?status=" + encodeURIComponent(status) : ""),
+    "Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
+  } });
 }
 
 type Subscriber = { id: string; email: string; status: string; auth_user_id: string | null };
@@ -67,27 +67,27 @@ Deno.serve(async (req) => {
   const u = new URL(req.url);
   const sid = u.searchParams.get("sid") ?? "", t = u.searchParams.get("t") ?? "";
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sid) || !t)
-    return page("Link not valid", "This confirmation link is invalid or was already used.");
+    return redirect("invalid");
   const { data: s, error: readError } = await admin.from("subscribers")
     .select("id,email,status,auth_user_id,confirm_token_hash,confirm_sent_at").eq("id", sid).maybeSingle();
   if (readError) {
     console.error("Confirmation lookup failed", readError.message);
-    return page("Please try again", "We couldn't complete your confirmation. Please open the same link again in a moment.");
+    return redirect("retry");
   }
   const tokenHash = await sha256(t);
   if (!s || !s.confirm_token_hash || !timingSafeEq(tokenHash, s.confirm_token_hash))
-    return page("Link not valid", "This confirmation link is invalid or was already used.");
+    return redirect("invalid");
 
   // A confirmed row retains its token only if Auth setup needs to be retried.
   if (s.status !== "confirmed") {
     if (s.confirm_sent_at && Date.now() - Date.parse(s.confirm_sent_at) > 7 * 864e5)
-      return page("Link expired", "Please sign up again to get a new confirmation link.");
+      return redirect("expired");
     const { data: changed, error } = await admin.from("subscribers")
       .update({ status: "confirmed", confirmed_at: new Date().toISOString() })
       .eq("id", sid).eq("confirm_token_hash", tokenHash).eq("status", s.status)
       .select("id").maybeSingle();
     if (error || !changed)
-      return page("Please try again", "We couldn't complete your confirmation. Please open the same link again in a moment.");
+      return redirect("retry");
   }
 
   try {
@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
     if (error) throw error;
   } catch (e) {
     console.error("Auth setup after confirmation failed", s.id, e instanceof Error ? e.message : JSON.stringify(e));
-    return page("Please try again", "Your alerts are confirmed, but we couldn't finish setting up sign-in. Please open the same link again in a moment to retry.");
+    return redirect("retry-signin");
   }
-  return page("You're confirmed", "Your alerts are on. You'll only get the alerts you chose.");
+  return redirect();
 });

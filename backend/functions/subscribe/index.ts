@@ -1,5 +1,5 @@
 // POST /functions/v1/subscribe — start double opt-in. DRAFT.
-import { admin, cors, json, randomToken, sha256, sendEmail, SITE, footerHtml, esc } from "../_shared/common.ts";
+import { admin, cors, json, randomToken, sha256, sendEmail, SITE, footerHtml, esc, MAIL_ADDR } from "../_shared/common.ts";
 
 const RADII = [10, 25, 50, 100, 250];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -72,9 +72,41 @@ Deno.serve(async (req) => {
   }
   const base = Deno.env.get("SUPABASE_URL") + "/functions/v1";
   const link = base + "/confirm?sid=" + sid + "&t=" + confirmToken;
-  const html = '<p>Please confirm your ShippityShop auction house alerts.</p><p><a href="' + link + '">Confirm my alerts</a></p>' +
-    "<p>If you didn't sign up, ignore this email and nothing will be sent.</p>" + footerHtml();
-  await sendEmail(email, "Confirm your ShippityShop alerts", html, "Confirm your alerts: " + link + "\n\nIf you didn't sign up, ignore this email.");
+
+  const { data: tracked } = await admin.from("followed_houses").select("auction_houses(name)").eq("subscriber_id", sid);
+  const followedNames: string[] = (tracked ?? []).flatMap((row: any) => {
+    const h = Array.isArray(row.auction_houses) ? row.auction_houses[0] : row.auction_houses;
+    return h?.name ? [String(h.name)] : [];
+  }).sort();
+  const stateNames: Record<string, string> = { WA: "Washington", OR: "Oregon", ID: "Idaho" };
+  const chosenStates: string[] = states.length ? states : ["WA", "OR", "ID"];
+  const areaParts = [chosenStates.map((x: string) => stateNames[x]).join(", ")];
+  if (loc.lat != null && radius != null)
+    areaParts.push("within " + radius + " miles of " + (loc.zip ? "ZIP " + loc.zip : "the location you chose"));
+  const types: string[] = [];
+  if (b.alert_premium_changes) types.push("buyer's premium and fee changes");
+  if (b.alert_new_houses) types.push("new auction houses");
+  if (b.alert_weekly_digest) types.push("upcoming auctions");
+  if (b.alert_new_content) types.push("new reseller tools and guides");
+  const intro = "You just signed up to track Pacific Northwest (PNW) auction houses in Washington, Oregon and Idaho on ShippityShop. Please confirm your email to start tracking the auction houses you follow and the area you selected.";
+  const details = ["Area: " + areaParts.join(", ")];
+  if (followedNames.length) {
+    details.push("Auction houses you follow: " + followedNames.slice(0, 10).join(", ") +
+      (followedNames.length > 10 ? " and " + (followedNames.length - 10) + " more" : ""));
+  }
+  if (types.length) details.push("Alerts: " + types.join(", "));
+  details.push("Frequency: " + (frequency === "instant" ? "daily check for new changes (8 AM PT)" :
+    frequency === "monthly" ? "monthly, on the 1st (7:30 AM PT)" : "weekly, on Mondays (7 AM PT)"));
+  const noChange = "We only email you when there's something new that matches your settings.";
+  const ignore = "If you didn't sign up to track PNW auction houses, ignore this email and you won't receive any alerts.";
+  const html = "<h2>Confirm your PNW auction house alerts</h2><p>" + esc(intro) + "</p><ul>" +
+    details.map((d) => "<li>" + esc(d) + "</li>").join("") + '</ul><p><a href="' + esc(link) +
+    '">Confirm my auction house alerts</a></p><p>' + esc(noChange) + "</p><p>" + esc(ignore) + "</p>" + footerHtml();
+  const nl = String.fromCharCode(10);
+  const text = "Confirm your PNW auction house alerts" + nl + nl + intro + nl + nl +
+    details.map((d) => "- " + d).join(nl) + nl + nl + "Confirm my auction house alerts: " + link +
+    nl + nl + noChange + nl + nl + ignore + nl + nl + "Shippity Shop LLC" + nl + MAIL_ADDR;
+  await sendEmail(email, "Confirm your auction house alerts – ShippityShop", html, text);
   await admin.from("sends").upsert({ subscriber_id: sid, kind: "confirm", dedupe_key: confirmToken.slice(0, 12), status: "sent" });
   return json(req, { ok: true, message: "Check your email and click the confirmation link." });
 });

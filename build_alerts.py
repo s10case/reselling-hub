@@ -195,4 +195,6 @@ body = '<section><div class="wrap"><div class="hub-grid">' + "".join(
  f'<article class="hub-card"><h3><a href="../{h}">{t}</a></h3><p>{d}</p><a href="../{h}">Open &rarr;</a></article>' for h,t,d in gcards) + '</div></div></section>'
 page("guides/index.html", title, desc, body, [webpage("guides/", title, desc, "CollectionPage"), crumbs("guides/","Guides")],
      hero=("Reseller guides", "Plain-English guides on auction terms, sales tax, shipping and pricing research."))
+from build_alert_status import build_status_pages
+build_status_pages()
 print("alerts + guides built")

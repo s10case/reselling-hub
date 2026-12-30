@@ -141,9 +141,17 @@ table.dir td.name{font-weight:700;min-width:150px}
 """
 
 def base_css():
-    s = open("/workspace/money-maker/deploy/tools-site/index.html").read()
-    return re.search(r"<style>(.*?)</style>", s, re.S).group(1)
-
+    source = "/workspace/money-maker/deploy/tools-site/index.html"
+    if os.path.exists(source):
+        s = open(source).read()
+        m = re.search(r"<style>(.*?)</style>", s, re.S)
+        if m:
+            return m.group(1)
+    # The old tools site now redirects; reuse the hub's existing stylesheet.
+    s = open(os.path.join(ROOT, "glossary", "index.html")).read()
+    css = re.search(r"<style>\n(.*?)\n</style>", s, re.S).group(1)
+    suffix = "\n" + CSS_EXTRA
+    return css[:-len(suffix)] if css.endswith(suffix) else css
 def page(path, title, desc, body, ld=None, hero=None, extra_js="", extra_head=""):
     depth = path.count("/")
     rel = "../" * depth

@@ -178,7 +178,7 @@ def render_item(c, houses):
 SECTION_TITLES = [("premium_change", "Buyer's premium and fee changes"), ("new_house", "New auction houses"),
                   ("upcoming_auction", "Upcoming auctions"), ("new_content", "New tools and guides")]
 
-def build_email(sub, items, houses, secret, fake=False):
+def build_email(sub, items, houses, secret, fake=False, kind=None):
     token = unsub_token(sub["id"], secret)
     unsub = f"{FUNCTIONS}/unsubscribe?sid={sub['id']}&t={token}"
     manage = f"{SITE}/alerts/manage/"
@@ -206,7 +206,22 @@ def build_email(sub, items, houses, secret, fake=False):
         scope.append("every house in the directory")
     scope_txt = " + ".join(scope) or "your saved settings"
     n = len(items)
-    subject = f"{n} update{'s' if n != 1 else ''} for your auction house alerts"
+    mode = kind or prefs.get("frequency") or "weekly"
+    specific = None
+    if n == 1:
+        item = items[0]
+        name = houses.get(item.get("house_id"), {}).get("name")
+        if item["change_type"] == "premium_change" and name:
+            field = item.get("field")
+            specific = (f"Auction fees changed at {name}" if field and "premium" not in field.lower()
+                        else f"Buyer's premium changed at {name}")
+        elif item["change_type"] == "new_house" and name:
+            specific = f"New PNW auction house: {name}"
+        elif item["change_type"] == "new_content":
+            specific = f"New on ShippityShop Reselling Hub: {item.get('title') or 'new reseller tool or guide'}"
+    fallback = {"weekly": "Your weekly PNW auction digest", "monthly": "Your monthly PNW auction digest",
+                "instant": f"New updates for your PNW auction houses ({n})"}.get(mode, "Your weekly PNW auction digest")
+    subject = " ".join((specific or fallback).splitlines()) + " – ShippityShop"
     fake_banner_html = '<p style="background:#fde4ea;padding:8px 12px;font-weight:bold">FAKE TEST EMAIL: generated from fake test subscribers in dry-run mode. Not sent.</p>' if fake else ""
     fake_banner_txt = "FAKE TEST EMAIL: generated from fake test subscribers in dry-run mode. Not sent.\n\n" if fake else ""
     body_html = f"""<!doctype html>
@@ -402,7 +417,7 @@ def main():
                 if args.dry_run:
                     print(f"[{kind}] no email for {sub['email']} (nothing new)")
                 continue
-            email = build_email(sub, items, houses, secret, fake=args.dry_run)
+            email = build_email(sub, items, houses, secret, fake=args.dry_run, kind=kind)
             total += 1
             if args.dry_run:
                 stem = out / f"{kind}-{sub['id']}"

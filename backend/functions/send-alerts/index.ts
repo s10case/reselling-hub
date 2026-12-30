@@ -78,7 +78,7 @@ Deno.serve(async (req) => {
 
     if (sentKeys.has(`${sub.id}|${mode}|${dedupeBucket}`)) { skipped++; continue; }
 
-    const items: { section: string; title: string; detail: string; url: string }[] = [];
+    const items: { section: string; title: string; detail: string; url: string; specific?: string }[] = [];
 
     for (const c of changesRes.data ?? []) {
       if (c.change_type === "premium_change" && !prefs.alert_premium_changes) continue;
@@ -94,6 +94,9 @@ Deno.serve(async (req) => {
             ? `${c.field ?? "Premium"}: ${c.old_value ?? "—"} → ${c.new_value ?? "—"}`
             : (c.title ?? "Added to the PNW directory"),
           url: c.url || h.website || (SITE + "/auction-houses/"),
+          specific: c.change_type === "premium_change"
+            ? (c.field && !/premium/i.test(c.field) ? "Auction fees changed at " : "Buyer's premium changed at ") + h.name
+            : c.change_type === "new_house" ? "New PNW auction house: " + h.name : undefined,
         });
       } else if (c.change_type === "new_content") {
         items.push({
@@ -101,6 +104,7 @@ Deno.serve(async (req) => {
           title: c.title ?? "New resource on ShippityShop",
           detail: c.new_value ?? "",
           url: c.url || SITE,
+          specific: "New on ShippityShop Reselling Hub: " + (c.title ?? "new reseller tool or guide"),
         });
       }
     }
@@ -124,7 +128,12 @@ Deno.serve(async (req) => {
     const tok = await hmacToken(sub.id);
     const unsub = `${FUNCTIONS_BASE}/unsubscribe?sid=${sub.id}&t=${tok}`;
     const manage = `${SITE}/alerts/manage/`;
-    const subject = `ShippityShop PNW Auction Alerts (${items.length} update${items.length === 1 ? "" : "s"})`;
+    const subjectBase = items.length === 1 && items[0].specific
+      ? items[0].specific
+      : mode === "weekly" ? "Your weekly PNW auction digest"
+      : mode === "monthly" ? "Your monthly PNW auction digest"
+      : "New updates for your PNW auction houses (" + items.length + ")";
+    const subject = subjectBase.split(/\r?\n/).join(" ") + " – ShippityShop";
 
     const htmlList = items.slice(0, 30).map((it) =>
       `<li style="margin:0 0 10px"><strong>${esc(it.title)}</strong>${it.detail ? "<br>" + esc(it.detail) : ""}<br><a href="${esc(it.url)}">View source</a></li>`
