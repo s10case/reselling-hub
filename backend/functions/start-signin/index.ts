@@ -1,4 +1,4 @@
-// POST /functions/v1/start-signin — passwordless email sign-in (magic link + 6-digit code) via Resend.
+// POST /functions/v1/start-signin — passwordless email sign-in (magic link + one-time code) via Resend.
 // Works even with Supabase public signup disabled: creates the auth user via admin API (unconfirmed until verified).
 import { admin, cors, json, sha256, sendEmail, SITE, MAIL_ADDR, esc, footerHtml } from "../_shared/common.ts";
 
@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
 
   // Honeypot: silently succeed for bots without sending email or touching auth.
   if (typeof body.hp === "string" && body.hp.trim() !== "") {
-    return json(req, { ok: true, message: "Check your email for your sign-in link and 6-digit code." });
+    return json(req, { ok: true, message: "Check your email for your sign-in link and code." });
   }
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -97,8 +97,8 @@ Deno.serve(async (req) => {
 <h2 style="margin:0 0 12px;color:#002868">Your ShippityShop sign-in link</h2>
 <p>Click the button below to sign in to ShippityShop Reselling Hub and manage your followed auction houses and alerts:</p>
 <p style="margin:20px 0"><a href="${esc(directLink)}" style="display:inline-block;background:#002868;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px">Sign in to ShippityShop</a></p>
-${emailOtp ? `<p style="margin:18px 0 6px"><strong>Opening this on another device?</strong> Enter this 6-digit code on the page instead:</p>
-<p style="margin:0 0 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;font-weight:800;letter-spacing:6px;color:#002868;background:#eef2f9;display:inline-block;padding:10px 18px;border-radius:8px">${esc(emailOtp)}</p>` : ""}
+${emailOtp ? `<p style="margin:18px 0 6px"><strong>Opening this on another device?</strong> Enter this ${emailOtp.length}-digit code on the page instead:</p>
+<p style="margin:0 0 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:24px;font-weight:800;letter-spacing:2px;color:#002868;background:#eef2f9;display:inline-block;padding:10px 12px;max-width:100%;box-sizing:border-box;border-radius:8px">${esc(emailOtp)}</p>` : ""}
 <p style="font-size:14px;color:#475467">This link and code expire in 1 hour and can only be used once. If you didn't request this, you can safely ignore this email.</p>
 ${footerHtml()}
 </div>`;
@@ -107,7 +107,7 @@ ${footerHtml()}
   const text = "Your ShippityShop sign-in link" + nl + nl +
     "Click this link to sign in to ShippityShop Reselling Hub:" + nl +
     directLink + nl + nl +
-    (emailOtp ? "Opening this on another device? Enter this 6-digit code on the page instead: " + emailOtp + nl + nl : "") +
+    (emailOtp ? "Opening this on another device? Enter this " + emailOtp.length + "-digit code on the page instead: " + emailOtp + nl + nl : "") +
     "This link and code expire in 1 hour and can only be used once. If you didn't request this, you can ignore this email." + nl + nl +
     "Shippity Shop LLC" + nl + MAIL_ADDR;
 
@@ -118,5 +118,5 @@ ${footerHtml()}
     return json(req, { error: "Could not send the sign-in email. Please try again in a moment." }, 502);
   }
 
-  return json(req, { ok: true, message: "We emailed a sign-in link and 6-digit code to " + email + "." });
+  return json(req, { ok: true, message: "We emailed a sign-in link and code to " + email + "." });
 });

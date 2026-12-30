@@ -12,7 +12,7 @@ PRIVACY = """<div class="privacy">
 <ul>
 <li>We only email you about the alerts you turn on.</li>
 <li>We never sell, rent or share your email address.</li>
-<li>Your account uses a one-time sign-in link or 6-digit code &mdash; no password to remember, and your settings sync across all your devices.</li>
+<li>Your account uses a one-time sign-in link or code &mdash; no password to remember, and your settings sync across all your devices.</li>
 <li>Unsubscribe in one click from any email, or delete your email and all settings anytime on this page.</li>
 </ul>
 </div>"""
@@ -102,7 +102,7 @@ body = f'''<section><div class="wrap">
     <li><strong>One-time auctions near you (optional):</strong> daily sweep of estate sales, business liquidations, and equipment auctions from sellers outside our regular 40-house directory.</li>
   </ul>
   <p style="margin:18px 0 8px"><button type="button" class="btn" id="alerts-signin-btn">Sign in or create a free account</button></p>
-  <p class="hint">We'll email you a one-time sign-in link and 6-digit code. No password needed, and no one can change settings for an email they haven't verified.</p>
+  <p class="hint">We'll email you a one-time sign-in link and code. No password needed, and no one can change settings for an email they haven't verified.</p>
 </div>
 
 <form id="alerts-editor" class="alert-form" action="#" method="post" novalidate hidden>

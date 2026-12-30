@@ -464,7 +464,7 @@
             '<input type="text" id="ss-hp-input" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
             '<button type="submit" class="btn ss-modal-btn" id="ss-send-btn">Email me a sign-in link</button>' +
             '<p class="ss-modal-consent">No password needed. By signing in, you agree to receive the ShippityShop auction alerts you choose. Unsubscribe in one click anytime.</p>' +
-            '<p class="ss-modal-alt"><button type="button" class="ss-link-btn" id="ss-have-code-btn">Already have a 6-digit code?</button></p>' +
+            '<p class="ss-modal-alt"><button type="button" class="ss-link-btn" id="ss-have-code-btn">Already have a sign-in code?</button></p>' +
           '</form>' +
         '</div>' +
         '<div id="ss-step-code" hidden>' +
@@ -472,8 +472,8 @@
           '<form id="ss-code-form" novalidate>' +
             '<label for="ss-code-email" id="ss-code-email-lbl" hidden>Email address</label>' +
             '<input type="email" id="ss-code-email" autocomplete="email" placeholder="you@example.com" hidden>' +
-            '<label for="ss-code-input">6-digit code from your email</label>' +
-            '<input type="text" id="ss-code-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456">' +
+            '<label for="ss-code-input">Enter the code from your email</label>' +
+            '<input type="text" id="ss-code-input" inputmode="numeric" pattern="[0-9]{6,10}" autocomplete="one-time-code" spellcheck="false" placeholder="Code from your email">' +
             '<button type="submit" class="btn ss-modal-btn" id="ss-verify-btn">Verify code &amp; sign in</button>' +
             '<p class="ss-modal-alt"><button type="button" class="ss-link-btn" id="ss-back-email-btn">Send a new link or use a different email</button></p>' +
           '</form>' +
@@ -507,10 +507,10 @@
         s1.hidden = true; s2.hidden = false;
         if (emailVal) {
           ce.value = emailVal; ce.hidden = true; cel.hidden = true;
-          ci.textContent = 'We emailed a sign-in link and 6-digit code to ' + emailVal + '. Click the link in your email (this tab will update automatically), or enter the 6-digit code below:';
+          ci.textContent = 'We emailed a sign-in link and code to ' + emailVal + '. Click the link in your email (this tab will update automatically), or enter the code from your email below:';
         } else {
           ce.hidden = false; cel.hidden = false;
-          ci.textContent = 'Enter your email and the 6-digit code from your sign-in email:';
+          ci.textContent = 'Enter your email and the code from your sign-in email:';
         }
         setTimeout(function(){ (emailVal ? document.getElementById('ss-code-input') : ce).focus(); }, 20);
       } else {
@@ -577,13 +577,25 @@
       });
     }
 
-    // In-place 6-digit code verification: zero page reload, preserves map view/filters/forms.
+    // Remove pasted whitespace without truncating the code. Only the form submits it.
+    document.getElementById('ss-code-input').addEventListener('input', function(e){
+      var el = e.currentTarget;
+      var clean = el.value.replace(/\s+/g, '');
+      if (clean !== el.value) {
+        var pos = el.selectionStart;
+        var before = pos == null ? clean.length : el.value.slice(0, pos).replace(/\s+/g, '').length;
+        el.value = clean;
+        try { el.setSelectionRange(before, before); } catch(err) {}
+      }
+    });
+
+    // In-place code verification: zero page reload, preserves map view/filters/forms.
     document.getElementById('ss-code-form').addEventListener('submit', function(e){
       e.preventDefault();
       var email = (document.getElementById('ss-code-email').value || document.getElementById('ss-email-input').value || '').trim().toLowerCase();
-      var code = document.getElementById('ss-code-input').value.replace(/\D+/g, '');
+      var code = document.getElementById('ss-code-input').value.replace(/\s+/g, '');
       if (!email) { setMsg('Please enter your email address.', true); return; }
-      if (code.length !== 6) { setMsg('Please enter the 6-digit code from your email.', true); return; }
+      if (!/^[0-9]{6,10}$/.test(code)) { setMsg('Please enter the code from your email (6 to 10 digits).', true); return; }
       var btn = document.getElementById('ss-verify-btn');
       btn.disabled = true;
       setMsg('Verifying code...');
@@ -737,8 +749,8 @@
             email: preEmail,
             title: 'Sign in to manage your alerts',
             subtitle: preEmail
-              ? 'Click below to send a fresh sign-in link and 6-digit code to ' + preEmail + '.'
-              : 'Enter your email to get a sign-in link and 6-digit code.',
+              ? 'Click below to send a fresh sign-in link and code to ' + preEmail + '.'
+              : 'Enter your email to get a sign-in link and code.',
             message: expired ? 'That email link expired — request a fresh sign-in link below.' : ''
           });
         }
