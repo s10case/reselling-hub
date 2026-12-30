@@ -273,7 +273,7 @@ def page(path, title, desc, body, ld=None, hero=None, extra_js="", extra_head=""
   document.querySelectorAll('[data-nosale]').forEach(function(e){{e.hidden=false;}}); }} }})();
 </script>
 <script defer src="{rel}data/alerts-config.js"></script>
-<script defer src="{rel}assets/account.js?v=20261230"></script>
+<script defer src="{rel}assets/account.js?v=20261230-6"></script>
 {extra_js}
 </body>
 </html>
