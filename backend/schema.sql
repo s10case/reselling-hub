@@ -411,3 +411,141 @@ $$;
 
 revoke all on function public.collector_health_alerts() from public, anon, authenticated;
 grant execute on function public.collector_health_alerts() to service_role;
+
+-- One-time auctions: PNW-only locations and distinction from regular directory houses.
+alter table public.area_auctions drop constraint if exists area_auctions_pnw_zip;
+alter table public.area_auctions add constraint area_auctions_pnw_zip check (
+  zip is null
+  or (state = 'ID' and substring(zip from 1 for 3)::integer between 832 and 838)
+  or (state = 'OR' and substring(zip from 1 for 3)::integer between 970 and 979)
+  or (state = 'WA' and (substring(zip from 1 for 3)::integer between 980 and 986 or substring(zip from 1 for 3)::integer between 988 and 994))
+);
+
+alter table public.area_auctions add column if not exists is_regular_house boolean not null default false;
+alter table public.preferences add column if not exists onetime_include_regular boolean not null default false;
+
+create or replace function public.set_area_auction_regular_house() returns trigger
+language plpgsql security invoker set search_path = public as $$
+declare
+  seller_norm text;
+begin
+  seller_norm := regexp_replace(lower(replace(coalesce(new.seller, ''), '&', ' and ')), '[^a-z0-9]', '', 'g');
+  select exists (
+    select 1
+    from public.auction_houses h
+    cross join lateral unnest(
+      array_remove(array[
+        h.name,
+        regexp_replace(h.name, '\s*\([^)]*\)', '', 'g'),
+        substring(h.name from '\(([^)]*)\)')
+      ], null) || regexp_split_to_array(h.name, '\s+dba\s+', 'i')
+    ) as alias(name)
+    where seller_norm <> ''
+      and regexp_replace(lower(replace(alias.name, '&', ' and ')), '[^a-z0-9]', '', 'g') = seller_norm
+  ) into new.is_regular_house;
+  return new;
+end $$;
+revoke all on function public.set_area_auction_regular_house() from public, anon, authenticated;
+
+drop trigger if exists area_auctions_set_regular_house on public.area_auctions;
+create trigger area_auctions_set_regular_house
+before insert or update of seller, is_regular_house on public.area_auctions
+for each row execute function public.set_area_auction_regular_house();
+
+update public.area_auctions set seller = seller;
+
+CREATE OR REPLACE FUNCTION public.collector_health_alerts()
+ RETURNS TABLE(platform text, job_name text, alert_kind text, severity text, detail text, last_run_at timestamp with time zone, latest_items integer, trailing_avg numeric)
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+with ranked as (
+  select
+    ch.platform,
+    ch.job_name,
+    ch.run_at,
+    ch.items_found,
+    ch.houses_checked,
+    ch.robots_count,
+    ch.http_error_count,
+    ch.challenge_count,
+    row_number() over (partition by ch.platform order by ch.run_at desc) as rn
+  from public.collector_health ch
+),
+latest as (
+  select * from ranked where rn = 1
+),
+trail4 as (
+  select
+    platform,
+    round(avg(items_found)::numeric, 2) as avg4,
+    count(*) as n4
+  from ranked
+  where rn between 2 and 5
+  group by platform
+),
+expected(platform, job_name, max_age, first_scheduled) as (
+  values
+    ('hibid_area',    'sweep-onetime',    interval '30 hours', timestamptz '2026-12-30 13:00:00+00'),
+    ('grafe',         'sweep-onetime',    interval '30 hours', timestamptz '2026-12-30 13:00:00+00'),
+    ('murphy',        'sweep-onetime',    interval '30 hours', timestamptz '2026-12-30 13:00:00+00'),
+    ('hibid',         'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:00:00+00'),
+    ('proxibid',      'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:05:00+00'),
+    ('cyberauctions', 'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:05:00+00'),
+    ('publicsurplus', 'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:05:00+00')
+)
+-- A. Zero results when trailing 4-run average > 0
+select
+  l.platform,
+  l.job_name,
+  'zero_results'::text as alert_kind,
+  'high'::text as severity,
+  format('0 items found across %s checked (trailing 4-run avg: %s; http_err=%s, robots=%s, challenge=%s)',
+         l.houses_checked, t.avg4, l.http_error_count, l.robots_count, l.challenge_count) as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from latest l
+join trail4 t on t.platform = l.platform
+where l.items_found = 0 and t.avg4 > 0
+
+union all
+
+-- B. Missed scheduled run
+select
+  e.platform,
+  e.job_name,
+  'missed_run'::text as alert_kind,
+  'high'::text as severity,
+  case
+    when l.run_at is null then format('No runs recorded yet for %s (%s)', e.platform, e.job_name)
+    else format('Last run was %s ago (threshold: %s)', round(extract(epoch from (now() - l.run_at))/3600, 1) || 'h', e.max_age)
+  end as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from expected e
+left join latest l on l.platform = e.platform
+left join trail4 t on t.platform = e.platform
+where (l.run_at is null and now() >= e.first_scheduled) or (l.run_at is not null and (now() - l.run_at) > e.max_age)
+
+union all
+
+-- C. Sharp drop (>70% below trailing 4-run average)
+select
+  l.platform,
+  l.job_name,
+  'sharp_drop'::text as alert_kind,
+  'medium'::text as severity,
+  format('Items dropped >70%%: %s vs trailing 4-run avg %s', l.items_found, t.avg4) as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from latest l
+join trail4 t on t.platform = l.platform
+where l.items_found > 0 and t.avg4 >= 3 and l.items_found < (t.avg4 * 0.30);
+$function$;
+
+revoke all on function public.collector_health_alerts() from public, anon, authenticated;
+grant execute on function public.collector_health_alerts() to service_role;

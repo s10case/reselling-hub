@@ -45,6 +45,7 @@ function houseMatches(sub: any, house: any): string | null {
 function onetimeMatch(sub: any, a: any): string | null {
   const p = sub.prefs;
   if (!p.alert_onetime_nearby) return null;
+  if (a.is_regular_house && !p.onetime_include_regular) return null;
   const states: string[] = Array.isArray(p.states) && p.states.length ? p.states : ["WA", "OR", "ID"];
   const hasRadius = p.lat != null && p.lng != null && p.radius_miles != null;
   let locReason = "";
@@ -67,7 +68,8 @@ function onetimeMatch(sub: any, a: any): string | null {
     if (!hit) return null;
     kwReason = `Matched keyword "${hit}"`;
   }
-  const parts = [locReason, TYPE_LABELS[a.auction_type] ?? "One-time auction"];
+  const parts = [locReason, TYPE_LABELS[a.auction_type] ?? "One-time auction",
+    a.is_regular_house ? "Regular auction house (included by your choice)" : "Seller is not a regular house in our directory"];
   if (kwReason) parts.push(kwReason);
   return parts.join(" · ");
 }

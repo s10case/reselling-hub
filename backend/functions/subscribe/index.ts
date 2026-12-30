@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
     radius_miles: loc.lat == null ? null : radius, states: states.length ? states : ["WA", "OR", "ID"],
     alert_premium_changes: !!b.alert_premium_changes, alert_new_houses: !!b.alert_new_houses,
     alert_weekly_digest: !!b.alert_weekly_digest, alert_new_content: !!b.alert_new_content,
-    alert_onetime_nearby: !!b.alert_onetime_nearby, onetime_types: onetimeTypes, onetime_keywords: onetimeKeywords, frequency });
+    alert_onetime_nearby: !!b.alert_onetime_nearby, onetime_include_regular: b.alert_onetime_nearby === true && b.onetime_include_regular === true, onetime_types: onetimeTypes, onetime_keywords: onetimeKeywords, frequency });
   if (houseIds.length) {
     const { data: valid } = await admin.from("auction_houses").select("id").in("id", houseIds);
     await admin.from("followed_houses").delete().eq("subscriber_id", sid);

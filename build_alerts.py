@@ -28,7 +28,7 @@ DESCRIPTIONS = [
  ("premium", "When a house's buyer's premium or fees change and we've verified it: old → new, date, source link."),
  ("new", "When we add a new auction house inside your area."),
  ("digest", "Every week, the next two weeks of auctions from your houses: dates, preview, pickup, premium, catalog link."),
- ("onetime", "Daily sweep of one-time auctions in WA, OR and ID from HiBid state listings plus curated PNW liquidators (Grafe Auction, James G. Murphy Co.), even when the seller isn't in our 40-house directory. Scoped to your ZIP + radius, or your selected states if no radius is set. Instant users get one aggregated daily email; digest users see a section on Mondays plus a single 'closing soon' email for matches ending within 7 days."),
+ ("onetime", "Daily sweep of one-time auctions in WA, OR and ID from HiBid state listings plus curated PNW liquidators (Grafe Auction, James G. Murphy Co.), By default, this includes only sellers that aren't among the regular houses in our 40-house directory. Check the box below to also include regular sales from all houses in your area. Scoped to your ZIP + radius, or your selected states if no radius is set. Instant users get one aggregated daily email; digest users see a section on Mondays plus a single 'closing soon' email for matches ending within 7 days."),
  ("content", "When we publish a new tool or guide on this site: the title and a link to it. These are not limited to your area or followed houses."),
 ]
 
@@ -73,8 +73,12 @@ def alert_types(manage=False):
                 f'<label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="{pre}{k}"{tname} value="{k}"> {e(lbl)}</label>'
                 for k, lbl in ot_types
             )
+            regular_id = "m-onetime_include_regular" if manage else "onetime_include_regular"
+            regular_name = "" if manage else ' name="onetime_include_regular"'
             out += (
                 f'<div id="{panel_id}" style="margin:8px 0 4px 24px;padding:10px 12px;background:#f4f7fc;border-radius:8px" hidden>'
+                f'<div class="check" style="margin-bottom:10px"><input type="checkbox" id="{regular_id}"{regular_name}>'
+                f'<label for="{regular_id}" style="margin:0">Also include regular sales from all houses in my area</label></div>'
                 f'<p class="hint" style="margin:0 0 6px"><strong>Optional filters</strong> (leave blank to get all types in your area):</p>'
                 f'<div>{checks}</div>'
                 f'<label for="{kw_id}" style="margin-top:8px">Optional keywords (comma-separated, e.g. bakery, cnc, forklift)</label>'

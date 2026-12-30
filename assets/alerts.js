@@ -107,7 +107,7 @@
   if (live && otSec && otList && window.fetch) {
     var today = new Date().toISOString().slice(0, 10);
     var in7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
-    fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/area_auctions?select=seller,title,city,state,end_date,catalog_url,auction_type&end_date=gte.' + today + '&end_date=lte.' + in7 + '&order=end_date.asc&limit=40', {
+    fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/area_auctions?select=seller,title,city,state,end_date,catalog_url,auction_type&end_date=gte.' + today + '&end_date=lte.' + in7 + '&is_regular_house=eq.false&order=end_date.asc&limit=40', {
       headers: { 'apikey': cfg.supabaseAnonKey, 'Authorization': 'Bearer ' + cfg.supabaseAnonKey }
     }).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
       if (!rows || !rows.length) return;
@@ -155,6 +155,7 @@
       alert_new_houses: fd.get('alert_new_houses') === 'on',
       alert_weekly_digest: fd.get('alert_weekly_digest') === 'on',
       alert_onetime_nearby: fd.get('alert_onetime_nearby') === 'on',
+      onetime_include_regular: fd.get('alert_onetime_nearby') === 'on' && fd.get('onetime_include_regular') === 'on',
       onetime_types: fd.getAll('onetime_types'),
       onetime_keywords: (fd.get('onetime_keywords') || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean),
       alert_new_content: fd.get('alert_new_content') === 'on',

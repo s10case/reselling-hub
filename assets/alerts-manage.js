@@ -68,6 +68,8 @@
       var el = document.getElementById('m-ot-' + t);
       if (el) el.checked = (p.onetime_types || []).indexOf(t) > -1;
     });
+    var mreg = document.getElementById('m-onetime_include_regular');
+    if (mreg) mreg.checked = !!p.onetime_include_regular;
     var mkw = document.getElementById('m-onetime_keywords');
     if (mkw) mkw.value = (p.onetime_keywords || []).join(', ');
     document.getElementById('m-frequency').value = p.frequency || 'weekly';
@@ -97,6 +99,7 @@
       alert_new_houses: document.getElementById('m-new_houses').checked,
       alert_weekly_digest: document.getElementById('m-weekly_digest').checked,
       alert_onetime_nearby: !!(document.getElementById('m-onetime_nearby') && document.getElementById('m-onetime_nearby').checked),
+      onetime_include_regular: !!(document.getElementById('m-onetime_nearby') && document.getElementById('m-onetime_nearby').checked && document.getElementById('m-onetime_include_regular') && document.getElementById('m-onetime_include_regular').checked),
       onetime_types: ['estate','liquidation','vehicles_equipment','restaurant','tools','other'].filter(function(t){ var el = document.getElementById('m-ot-' + t); return !!(el && el.checked); }),
       onetime_keywords: (document.getElementById('m-onetime_keywords') ? document.getElementById('m-onetime_keywords').value : '').split(',').map(function(x){ return x.trim().toLowerCase(); }).filter(function(x){ return x.length >= 2 && x.length <= 40; }).slice(0, 20),
       alert_new_content: document.getElementById('m-new_content').checked,

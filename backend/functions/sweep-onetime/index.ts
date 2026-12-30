@@ -128,6 +128,26 @@ function normState(s: unknown): "WA" | "OR" | "ID" | null {
   return null;
 }
 
+function zipState(zip: string): "WA" | "OR" | "ID" | null {
+  if (!/^\d{5}$/.test(zip)) return null;
+  const p = Number(zip.slice(0, 3));
+  if (p >= 832 && p <= 838) return "ID";
+  if (p >= 970 && p <= 979) return "OR";
+  if ((p >= 980 && p <= 986) || (p >= 988 && p <= 994)) return "WA";
+  return null;
+}
+
+// The state must explicitly identify WA, OR or ID. A supplied ZIP must agree with it.
+function pnwState(rawState: unknown, rawZip: unknown): "WA" | "OR" | "ID" | null {
+  const state = normState(rawState);
+  if (!state) return null;
+  if (rawZip == null || String(rawZip).trim() === "") return state;
+  const m = String(rawZip).trim().match(/^(\d{5})(?:-\d{4})?$/);
+  return m && zipState(m[1]) === state ? state : null;
+}
+
+const skippedOutOfArea = new WeakMap<RawAuction[], number>();
+
 type RawAuction = {
   source: "hibid_area" | "grafe" | "murphy";
   external_id: string | null;
@@ -145,7 +165,7 @@ type RawAuction = {
   lot_count: number | null;
 };
 
-function parseHibidStateHtml(html: string, fallbackState: "WA" | "OR" | "ID"): RawAuction[] {
+function parseHibidStateHtml(html: string): RawAuction[] {
   const m = html.match(/<script[^>]*id="hibid-state"[^>]*>([\s\S]*?)<\/script>/);
   if (!m) return [];
   try {
@@ -160,7 +180,9 @@ function parseHibidStateHtml(html: string, fallbackState: "WA" | "OR" | "ID"): R
       if (!k.startsWith("Auction:") || !v || typeof v !== "object") continue;
       const a: any = v;
       if (!a.id || !a.eventName) continue;
-      const state = normState(a.eventState) ?? fallbackState;
+      const state = pnwState(a.eventState, a.eventZip);
+      // Keep a marker for skipped listings so pagination still sees the full page size.
+      if (!state) { skippedOutOfArea.set(out, (skippedOutOfArea.get(out) ?? 0) + 1); continue; }
       const ref = a.auctioneer?.__ref;
       const seller = String((ref && auctioneers[ref]?.name) || a.auctioneer?.name || "HiBid Auctioneer").trim();
       const title = String(a.eventName).trim();
@@ -212,8 +234,8 @@ function parseGrafeHtml(html: string): RawAuction[] {
       const x = arr[i];
       if (!x || typeof x !== "object" || Array.isArray(x) || !("slug" in x) || !("address" in x) || !("start_date" in x)) continue;
       const ev = resolve(i);
-      const state = normState(ev.address?.iso_state || ev.address?.state);
-      if (!state) continue;
+      const state = pnwState(ev.address?.iso_state || ev.address?.state, ev.address?.zip);
+      if (!state || (ev.address?.iso_state && ev.address?.state && normState(ev.address.state) !== state)) continue;
       const slug = String(ev.slug || "");
       if (!slug) continue;
       const title = String(ev.name || slug).trim();
@@ -264,10 +286,13 @@ function parseMurphyHtml(html: string): RawAuction[] {
     const endDate = parseMonthDay(endPart) ?? startDate;
     const locM = card.match(/Location:\s*<br\s*\/?>([\s\S]*?)<\/p>/i);
     const locTxt = locM ? stripTags(locM[1]) : "";
-    const csz = locTxt.match(/([A-Za-z .'-]+),\s*(WA|OR|ID)\s*(\d{5})?/i);
-    const state = normState(csz?.[2]) ?? "WA";
-    const city = csz ? csz[1].replace(/^.*,\s*/, "").trim() : null;
-    const zip = cleanZip(csz?.[3] ?? locTxt);
+    const csz = locTxt.match(/(?:^|,)\s*[^,]*?,\s*(WA|OR|ID|Washington|Oregon|Idaho)(?=[\s,]|$)(?:[ ,]+(\d{5})(?:-\d{4})?)?(?![A-Za-z])(?=\s*(?:$|,|&|>|Map\b)|\s+(?:USA|United States)\b)/i);
+    // Use only the ZIP written beside the state; street numbers can also have five digits.
+    const zip = csz?.[2] ?? null;
+    const state = pnwState(csz?.[1], zip);
+    if (!state) continue;
+    const beforeState = locTxt.slice(0, locTxt.search(/,\s*(?:WA|OR|ID|Washington|Oregon|Idaho)\b/i));
+    const city = beforeState.split(",").pop()?.trim() || null;
     out.push({
       source: "murphy",
       external_id: id,
@@ -314,7 +339,7 @@ Deno.serve(async (req) => {
       if (r.status === "challenge") { health.hibid_area.challenge++; break; }
       if (r.status === "http_error") { health.hibid_area.http_err++; break; }
       health.hibid_area.ok++;
-      const parsed = parseHibidStateHtml(r.html, st);
+      const parsed = parseHibidStateHtml(r.html);
       let added = 0;
       for (const item of parsed) {
         if (seenHibid.has(item.dedupe_key)) continue;
@@ -323,7 +348,8 @@ Deno.serve(async (req) => {
         health.hibid_area.items++;
         added++;
       }
-      if (parsed.length < 25 || added === 0) break;
+      const skipped = skippedOutOfArea.get(parsed) ?? 0;
+      if (parsed.length + skipped < 25 || (added === 0 && skipped === 0)) break;
     }
   }
 
@@ -364,6 +390,7 @@ Deno.serve(async (req) => {
   const rows = [];
   const nowIso = new Date().toISOString();
   for (const a of allItems) {
+    if (!pnwState(a.state, a.zip)) continue;
     const crossKey = (a.seller + "|" + a.title).toLowerCase().replace(/[^a-z0-9|]/g, "");
     if (seenKeys.has(a.dedupe_key) || seenKeys.has(crossKey)) continue;
     seenKeys.add(a.dedupe_key);
