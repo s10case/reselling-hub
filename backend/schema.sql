@@ -676,3 +676,8 @@ language sql security definer set search_path = public as $$
   delete from public.subscribers where status = 'pending' and created_at < now() - interval '7 days';
   delete from public.signin_rate_limits where created_at < now() - interval '24 hours';
 $$;
+revoke all on function public.sync_preferences_zip_coords() from public, anon, authenticated;
+revoke all on function public.purge_unconfirmed() from public, anon, authenticated;
+revoke all on function public.link_subscriber_auth() from public, anon, authenticated;
+revoke all on function public.ensure_my_subscriber(text, boolean) from public, anon;
+grant execute on function public.ensure_my_subscriber(text, boolean) to authenticated;
