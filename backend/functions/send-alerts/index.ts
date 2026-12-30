@@ -1,10 +1,19 @@
 // POST /functions/v1/send-alerts?mode=weekly|instant|monthly — double opt-in alerts sender.
-// Rule: no change, no email. Only confirmed subscribers. CAN-SPAM + RFC 8058 headers.
+// Rules: no change = no email; confirmed subscribers only; at most ONE email per user per day;
+// aggregated daily instant + closing-soon (<=7d) protection for digest users; CAN-SPAM + RFC 8058 headers.
 import { admin, verifyCronAuth, hmacToken, sendEmail, SITE, MAIL_ADDR, esc } from "../_shared/common.ts";
 
 const ALL_STATES = new Set(["WA", "OR", "ID"]);
 const CALC_URL = SITE + "/tools/auction-calculator/";
 const FUNCTIONS_BASE = Deno.env.get("SUPABASE_URL") + "/functions/v1";
+const TYPE_LABELS: Record<string, string> = {
+  estate: "Estate sale",
+  liquidation: "Business closure / liquidation",
+  vehicles_equipment: "Vehicles & equipment",
+  restaurant: "Restaurant & bakery",
+  tools: "Tools & shop",
+  other: "One-time auction",
+};
 
 function haversineMiles(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const r = 3958.8;
@@ -14,21 +23,53 @@ function haversineMiles(lat1: number, lng1: number, lat2: number, lng2: number):
   return 2 * r * Math.asin(Math.sqrt(a));
 }
 
-function houseMatches(sub: any, house: any): boolean {
-  if (sub.followed.has(house.id)) return true;
+function houseMatches(sub: any, house: any): string | null {
+  if (sub.followed.has(house.id)) return "You follow this house";
   const p = sub.prefs;
   const states: string[] = Array.isArray(p.states) ? p.states : [];
   const chosen = (!states.length || (states.length === 3 && states.every((s: string) => ALL_STATES.has(s)))) ? [] : states;
   const hasLoc = !!(p.zip || p.lat != null);
   const radius = hasLoc ? p.radius_miles : null;
   const hasArea = chosen.length > 0 || hasLoc;
-  if (!hasArea) return sub.followed.size === 0;
-  if (chosen.length && !chosen.includes(house.state)) return false;
+  if (!hasArea) return sub.followed.size === 0 ? "In the PNW directory" : null;
+  if (chosen.length && !chosen.includes(house.state)) return null;
   if (radius != null) {
-    if (p.lat == null || house.lat == null) return false;
-    if (haversineMiles(p.lat, p.lng, house.lat, house.lng) > radius) return false;
+    if (p.lat == null || house.lat == null) return null;
+    const dist = haversineMiles(p.lat, p.lng, house.lat, house.lng);
+    if (dist > radius) return null;
+    return `Within ${radius} mi of ${p.zip || "your area"} (${Math.round(dist)} mi)`;
   }
-  return true;
+  return chosen.length ? `In ${house.state}` : "In your selected area";
+}
+
+function onetimeMatch(sub: any, a: any): string | null {
+  const p = sub.prefs;
+  if (!p.alert_onetime_nearby) return null;
+  const states: string[] = Array.isArray(p.states) && p.states.length ? p.states : ["WA", "OR", "ID"];
+  const hasRadius = p.lat != null && p.lng != null && p.radius_miles != null;
+  let locReason = "";
+  if (hasRadius) {
+    if (a.lat == null || a.lng == null) return null;
+    const dist = haversineMiles(p.lat, p.lng, a.lat, a.lng);
+    if (dist > p.radius_miles) return null;
+    locReason = `Within ${p.radius_miles} mi of ${p.zip || "your area"} (${Math.round(dist)} mi)`;
+  } else {
+    if (!states.includes(a.state)) return null;
+    locReason = `In ${a.city ? a.city + ", " : ""}${a.state}`;
+  }
+  const types: string[] = Array.isArray(p.onetime_types) ? p.onetime_types : [];
+  if (types.length && !types.includes(a.auction_type)) return null;
+  const kws: string[] = Array.isArray(p.onetime_keywords) ? p.onetime_keywords : [];
+  let kwReason = "";
+  if (kws.length) {
+    const hay = `${a.title} ${a.seller} ${a.description ?? ""}`.toLowerCase();
+    const hit = kws.find((k) => k && hay.includes(k.toLowerCase()));
+    if (!hit) return null;
+    kwReason = `Matched keyword "${hit}"`;
+  }
+  const parts = [locReason, TYPE_LABELS[a.auction_type] ?? "One-time auction"];
+  if (kwReason) parts.push(kwReason);
+  return parts.join(" · ");
 }
 
 Deno.serve(async (req) => {
@@ -38,18 +79,22 @@ Deno.serve(async (req) => {
   const dryRun = u.searchParams.get("dry_run") === "1";
   if (!["instant", "weekly", "monthly"].includes(mode)) return new Response("Bad mode", { status: 400 });
 
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const in14Iso = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
-  const sinceIso = new Date(Date.now() - (mode === "monthly" ? 31 : mode === "weekly" ? 8 : 2) * 864e5).toISOString();
+  const now = Date.now();
+  const todayIso = new Date(now).toISOString().slice(0, 10);
+  const in7Iso = new Date(now + 7 * 864e5).toISOString().slice(0, 10);
+  const in14Iso = new Date(now + 14 * 864e5).toISOString().slice(0, 10);
+  const sinceIso = new Date(now - (mode === "monthly" ? 31 : mode === "weekly" ? 8 : 2) * 864e5).toISOString();
+  const lookbackSendsIso = new Date(now - 60 * 864e5).toISOString();
 
-  const [subsRes, prefsRes, followsRes, housesRes, changesRes, upcomingRes, sendsRes] = await Promise.all([
+  const [subsRes, prefsRes, followsRes, housesRes, changesRes, upcomingRes, areaRes, sendsRes] = await Promise.all([
     admin.from("subscribers").select("id,email,status").eq("status", "confirmed"),
     admin.from("preferences").select("*"),
     admin.from("followed_houses").select("subscriber_id,house_id"),
     admin.from("auction_houses").select("*").eq("active", true),
     admin.from("change_log").select("*").not("verified_at", "is", null).gte("verified_at", sinceIso),
     admin.from("upcoming_auctions").select("*"),
-    admin.from("sends").select("subscriber_id,kind,dedupe_key").gte("sent_at", sinceIso),
+    admin.from("area_auctions").select("*").or(`end_date.is.null,end_date.gte.${todayIso}`).order("end_date", { ascending: true, nullsFirst: false }),
+    admin.from("sends").select("subscriber_id,kind,dedupe_key,change_ids,sent_at").gte("sent_at", lookbackSendsIso),
   ]);
 
   const housesById = new Map<string, any>();
@@ -61,63 +106,130 @@ Deno.serve(async (req) => {
     if (!followsBySub.has(f.subscriber_id)) followsBySub.set(f.subscriber_id, new Set());
     followsBySub.get(f.subscriber_id)!.add(f.house_id);
   }
-  const sentKeys = new Set<string>();
-  for (const s of sendsRes.data ?? []) sentKeys.add(`${s.subscriber_id}|${s.kind}|${s.dedupe_key}`);
+  const sentToday = new Set<string>();
+  const sentChangeIds = new Map<string, Set<string>>();
+  for (const s of sendsRes.data ?? []) {
+    if (s.kind !== "confirm" && s.sent_at && String(s.sent_at).slice(0, 10) === todayIso) {
+      sentToday.add(s.subscriber_id);
+    }
+    if (Array.isArray(s.change_ids)) {
+      if (!sentChangeIds.has(s.subscriber_id)) sentChangeIds.set(s.subscriber_id, new Set());
+      const set = sentChangeIds.get(s.subscriber_id)!;
+      for (const cid of s.change_ids) set.add(String(cid));
+    }
+  }
 
   const upcomingWindow = (upcomingRes.data ?? []).filter((a: any) =>
     housesById.has(a.house_id) && (a.summary_only || (a.end_date && a.end_date >= todayIso && a.end_date <= in14Iso))
   );
+  const areaAuctions = areaRes.data ?? [];
 
-  const dedupeBucket = mode === "weekly" ? todayIso : mode === "monthly" ? todayIso.slice(0, 7) : todayIso;
   let sent = 0, skipped = 0, errors = 0;
+  const previews: any[] = [];
 
   for (const row of subsRes.data ?? []) {
     const prefs = prefsBySub.get(row.id);
-    if (!prefs || prefs.frequency !== mode) { skipped++; continue; }
+    if (!prefs) { skipped++; continue; }
+
+    // At most ONE email per user per day across all alert modes.
+    if (sentToday.has(row.id)) { skipped++; continue; }
+
+    const isFrequencyMatch = prefs.frequency === mode;
+    const isClosingSoonCheck = mode === "instant" && prefs.frequency !== "instant" && !!prefs.alert_onetime_nearby;
+    if (!isFrequencyMatch && !isClosingSoonCheck) { skipped++; continue; }
+
     const sub = { id: row.id, email: row.email, prefs, followed: followsBySub.get(row.id) ?? new Set<string>() };
+    const alreadySent = sentChangeIds.get(sub.id) ?? new Set<string>();
+    const changeIdsToRecord: string[] = [];
 
-    if (sentKeys.has(`${sub.id}|${mode}|${dedupeBucket}`)) { skipped++; continue; }
+    type Item = { section: string; title: string; detail: string; why: string; url: string; specific?: string; closingSoon?: boolean };
+    const items: Item[] = [];
 
-    const items: { section: string; title: string; detail: string; url: string; specific?: string }[] = [];
+    if (isFrequencyMatch) {
+      for (const c of changesRes.data ?? []) {
+        const cid = "change:" + c.id;
+        if (alreadySent.has(cid)) continue;
+        if (c.change_type === "premium_change" && !prefs.alert_premium_changes) continue;
+        if (c.change_type === "new_house" && !prefs.alert_new_houses) continue;
+        if (c.change_type === "new_content" && !prefs.alert_new_content) continue;
+        if (c.house_id) {
+          const h = housesById.get(c.house_id);
+          if (!h) continue;
+          const why = houseMatches(sub, h);
+          if (!why) continue;
+          changeIdsToRecord.push(cid);
+          items.push({
+            section: c.change_type === "premium_change" ? "Buyer's premium & fee changes" : "New auction houses",
+            title: `${h.name} (${h.city}, ${h.state})`,
+            detail: c.change_type === "premium_change"
+              ? `${c.field ?? "Premium"}: ${c.old_value ?? "—"} → ${c.new_value ?? "—"}`
+              : (c.title ?? "Added to the PNW directory"),
+            why,
+            url: c.url || h.website || (SITE + "/auction-houses/"),
+            specific: c.change_type === "premium_change"
+              ? (c.field && !/premium/i.test(c.field) ? "Auction fees changed at " : "Buyer's premium changed at ") + h.name
+              : c.change_type === "new_house" ? "New PNW auction house: " + h.name : undefined,
+          });
+        } else if (c.change_type === "new_content") {
+          changeIdsToRecord.push(cid);
+          items.push({
+            section: "New tools & guides",
+            title: c.title ?? "New resource on ShippityShop",
+            detail: c.new_value ?? "",
+            why: "New site resource",
+            url: c.url || SITE,
+            specific: "New on ShippityShop Reselling Hub: " + (c.title ?? "new reseller tool or guide"),
+          });
+        }
+      }
 
-    for (const c of changesRes.data ?? []) {
-      if (c.change_type === "premium_change" && !prefs.alert_premium_changes) continue;
-      if (c.change_type === "new_house" && !prefs.alert_new_houses) continue;
-      if (c.change_type === "new_content" && !prefs.alert_new_content) continue;
-      if (c.house_id) {
-        const h = housesById.get(c.house_id);
-        if (!h || !houseMatches(sub, h)) continue;
-        items.push({
-          section: c.change_type === "premium_change" ? "Buyer's premium & fee changes" : "New auction houses",
-          title: h.name + ` (${h.city}, ${h.state})`,
-          detail: c.change_type === "premium_change"
-            ? `${c.field ?? "Premium"}: ${c.old_value ?? "—"} → ${c.new_value ?? "—"}`
-            : (c.title ?? "Added to the PNW directory"),
-          url: c.url || h.website || (SITE + "/auction-houses/"),
-          specific: c.change_type === "premium_change"
-            ? (c.field && !/premium/i.test(c.field) ? "Auction fees changed at " : "Buyer's premium changed at ") + h.name
-            : c.change_type === "new_house" ? "New PNW auction house: " + h.name : undefined,
-        });
-      } else if (c.change_type === "new_content") {
-        items.push({
-          section: "New tools & guides",
-          title: c.title ?? "New resource on ShippityShop",
-          detail: c.new_value ?? "",
-          url: c.url || SITE,
-          specific: "New on ShippityShop Reselling Hub: " + (c.title ?? "new reseller tool or guide"),
-        });
+      if (mode !== "instant" && prefs.alert_weekly_digest) {
+        for (const a of upcomingWindow) {
+          const h = housesById.get(a.house_id);
+          if (!h) continue;
+          const why = houseMatches(sub, h);
+          if (!why) continue;
+          items.push({
+            section: "Upcoming directory auctions (next 14 days)",
+            title: `${h.name}: ${a.title}`,
+            detail: [a.end_date ? `Closes ${a.end_date}` : "", a.premium_shown ? `Premium: ${a.premium_shown}` : ""].filter(Boolean).join(" · "),
+            why,
+            url: a.catalog_url,
+          });
+        }
       }
     }
 
-    if (mode !== "instant" && prefs.alert_weekly_digest) {
-      for (const a of upcomingWindow) {
-        const h = housesById.get(a.house_id);
-        if (!h || !houseMatches(sub, h)) continue;
+    // One-time auctions near you (instant, digest, or closing-soon for digest users)
+    let onetimeCount = 0;
+    let closingSoonCount = 0;
+    let sampleCity = "";
+    if (prefs.alert_onetime_nearby) {
+      for (const a of areaAuctions) {
+        const oid = "onetime:" + a.id;
+        if (alreadySent.has(oid)) continue;
+        if (isClosingSoonCheck) {
+          if (!a.end_date || a.end_date < todayIso || a.end_date > in7Iso) continue;
+        }
+        const why = onetimeMatch(sub, a);
+        if (!why) continue;
+        const closingSoon = !!(a.end_date && a.end_date <= in7Iso);
+        changeIdsToRecord.push(oid);
+        onetimeCount++;
+        if (closingSoon) closingSoonCount++;
+        if (!sampleCity && a.city) sampleCity = a.city;
         items.push({
-          section: "Upcoming auctions (next 14 days)",
-          title: `${h.name}: ${a.title}`,
-          detail: [a.end_date ? `Closes ${a.end_date}` : "", a.premium_shown ? `Premium: ${a.premium_shown}` : ""].filter(Boolean).join(" · "),
+          section: isClosingSoonCheck ? "One-time auctions closing soon" : "One-time auctions near you",
+          title: `${a.seller}: ${a.title}`,
+          detail: [
+            closingSoon ? "CLOSING SOON" : "",
+            a.city ? `${a.city}, ${a.state}` : a.state,
+            a.end_date ? `Closes ${a.end_date}` : "",
+            a.lot_count ? `${a.lot_count} lots` : "",
+          ].filter(Boolean).join(" · "),
+          why,
           url: a.catalog_url,
+          closingSoon,
         });
       }
     }
@@ -128,36 +240,80 @@ Deno.serve(async (req) => {
     const tok = await hmacToken(sub.id);
     const unsub = `${FUNCTIONS_BASE}/unsubscribe?sid=${sub.id}&t=${tok}`;
     const manage = `${SITE}/alerts/manage/`;
-    const subjectBase = items.length === 1 && items[0].specific
-      ? items[0].specific
-      : mode === "weekly" ? "Your weekly PNW auction digest"
-      : mode === "monthly" ? "Your monthly PNW auction digest"
-      : "New updates for your PNW auction houses (" + items.length + ")";
+
+    let subjectBase: string;
+    const placeLabel = prefs.zip ? `ZIP ${prefs.zip}` : (sampleCity || (Array.isArray(prefs.states) && prefs.states.length ? prefs.states.join("/") : "the PNW"));
+    if (onetimeCount === items.length) {
+      const noun = onetimeCount === 1 ? "one-time auction" : "one-time auctions";
+      subjectBase = isClosingSoonCheck
+        ? `${onetimeCount} ${noun} closing soon near ${placeLabel}`
+        : `${onetimeCount} ${noun} near ${placeLabel}`;
+    } else if (items.length === 1 && items[0].specific) {
+      subjectBase = items[0].specific;
+    } else if (mode === "weekly") {
+      subjectBase = "Your weekly PNW auction digest";
+    } else if (mode === "monthly") {
+      subjectBase = "Your monthly PNW auction digest";
+    } else {
+      subjectBase = `New updates for your PNW auction houses (${items.length})`;
+    }
     const subject = subjectBase.split(/\r?\n/).join(" ") + " – ShippityShop";
 
-    const htmlList = items.slice(0, 30).map((it) =>
-      `<li style="margin:0 0 10px"><strong>${esc(it.title)}</strong>${it.detail ? "<br>" + esc(it.detail) : ""}<br><a href="${esc(it.url)}">View source</a></li>`
+    // Group items by section
+    const sections = new Map<string, Item[]>();
+    for (const it of items.slice(0, 35)) {
+      if (!sections.has(it.section)) sections.set(it.section, []);
+      sections.get(it.section)!.push(it);
+    }
+
+    const htmlSections = [...sections.entries()].map(([secTitle, list]) =>
+      `<h3 style="margin:18px 0 8px;color:#002868;font-size:16px">${esc(secTitle)}</h3><ul style="padding-left:18px;margin:0">` +
+      list.map((it) =>
+        `<li style="margin:0 0 12px"><strong>${esc(it.title)}</strong>` +
+        (it.detail ? `<br>${esc(it.detail)}` : "") +
+        `<br><span style="font-size:12px;color:#5a6578">Why it matched: ${esc(it.why)}</span>` +
+        `<br><a href="${esc(it.url)}">View catalog / source</a></li>`
+      ).join("") + `</ul>`
     ).join("");
+
     const html = `<div style="font-family:system-ui,sans-serif;max-width:600px;color:#1b2430">` +
-      `<h2 style="margin:0 0 12px">PNW Auction House Updates</h2>` +
-      `<ul style="padding-left:18px">${htmlList}</ul>` +
-      `<p><a href="${CALC_URL}">Open the Auction Max-Bid Calculator</a></p>` +
+      `<h2 style="margin:0 0 10px">PNW Auction House Updates</h2>` +
+      `<p style="margin:0 0 12px">Here are the latest updates matching your Pacific Northwest auction settings.</p>` +
+      htmlSections +
+      `<p style="margin-top:18px"><a href="${CALC_URL}">Open the Auction Max-Bid Calculator</a> &middot; <a href="${SITE}/auction-houses/">Auction house map</a></p>` +
       `<hr><p style="font-size:12px;color:#5a6578">` +
       `<a href="${manage}">Manage my alerts</a> &middot; <a href="${unsub}">Unsubscribe</a><br>` +
       `Sent by ShippityShop Alerts (Shippity Shop LLC).<br>${esc(MAIL_ADDR)}<br>We never sell or share your email address.</p></div>`;
 
-    const text = items.slice(0, 30).map((it) =>
-      `- ${it.title}${it.detail ? " — " + it.detail : ""}\n  ${it.url}`
-    ).join("\n") + `\n\nManage: ${manage}\nUnsubscribe: ${unsub}\nShippity Shop LLC, ${MAIL_ADDR}`;
+    const text = [...sections.entries()].map(([secTitle, list]) =>
+      secTitle + "\n" + list.map((it) =>
+        `- ${it.title}${it.detail ? " — " + it.detail : ""}\n  Why it matched: ${it.why}\n  ${it.url}`
+      ).join("\n")
+    ).join("\n\n") + `\n\nManage: ${manage}\nUnsubscribe: ${unsub}\nShippity Shop LLC, ${MAIL_ADDR}`;
 
-    if (dryRun) { sent++; continue; }
+    if (dryRun) {
+      sent++;
+      previews.push({ subId: sub.id, subject, count: items.length, sections: [...sections.keys()] });
+      continue;
+    }
 
+    const sendKind = isClosingSoonCheck ? "closing_soon" : mode;
+    const dedupeKey = `${sendKind}:${todayIso}`;
     try {
-      await sendEmail(sub.email, subject, html, text, {
+      const resp = await sendEmail(sub.email, subject, html, text, {
         "List-Unsubscribe": `<${unsub}>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      }, `alert-${mode}/${sub.id}-${dedupeBucket}`);
-      await admin.from("sends").upsert({ subscriber_id: sub.id, kind: mode, dedupe_key: dedupeBucket, status: "sent" });
+      }, `alert-${sendKind}/${sub.id}-${todayIso}`);
+      await admin.from("sends").upsert({
+        subscriber_id: sub.id,
+        kind: sendKind,
+        dedupe_key: dedupeKey,
+        change_ids: changeIdsToRecord,
+        provider_message_id: resp?.id ?? null,
+        status: "sent",
+        sent_at: new Date().toISOString(),
+      });
+      sentToday.add(sub.id);
       sent++;
     } catch (e) {
       console.error("Send failed for", sub.id, String(e));
@@ -165,7 +321,7 @@ Deno.serve(async (req) => {
     }
   }
 
-  return new Response(JSON.stringify({ ok: true, mode, dryRun, sent, skipped, errors }), {
+  return new Response(JSON.stringify({ ok: true, mode, dryRun, sent, skipped, errors, previews: dryRun ? previews : undefined }), {
     headers: { "Content-Type": "application/json" },
   });
 });

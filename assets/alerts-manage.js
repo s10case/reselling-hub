@@ -57,7 +57,19 @@
     document.getElementById('m-zip').value = p.zip || '';
     document.getElementById('m-radius').value = p.radius_miles == null ? 'anywhere' : String(p.radius_miles);
     ['WA','OR','ID'].forEach(function(s){ document.getElementById('m-st-' + s).checked = (p.states || []).indexOf(s) > -1; });
-    ['premium_changes','new_houses','weekly_digest','new_content'].forEach(function(k){ document.getElementById('m-' + k).checked = !!p['alert_' + k]; });
+    ['premium_changes','new_houses','weekly_digest','onetime_nearby','new_content'].forEach(function(k){ var el = document.getElementById('m-' + k); if (el) el.checked = !!p['alert_' + k]; });
+    var motOpts = document.getElementById('m-onetime-opts'), motCb = document.getElementById('m-onetime_nearby');
+    if (motCb && motOpts) {
+      var syncMot = function(){ motOpts.hidden = !motCb.checked; };
+      motCb.addEventListener('change', syncMot);
+      syncMot();
+    }
+    ['estate','liquidation','vehicles_equipment','restaurant','tools','other'].forEach(function(t){
+      var el = document.getElementById('m-ot-' + t);
+      if (el) el.checked = (p.onetime_types || []).indexOf(t) > -1;
+    });
+    var mkw = document.getElementById('m-onetime_keywords');
+    if (mkw) mkw.value = (p.onetime_keywords || []).join(', ');
     document.getElementById('m-frequency').value = p.frequency || 'weekly';
     editor.dataset.sub = sub.id;
     editor.dataset.houses = res[2].map(function(x){ return x.house_id; }).join(',');
@@ -84,6 +96,9 @@
       alert_premium_changes: document.getElementById('m-premium_changes').checked,
       alert_new_houses: document.getElementById('m-new_houses').checked,
       alert_weekly_digest: document.getElementById('m-weekly_digest').checked,
+      alert_onetime_nearby: !!(document.getElementById('m-onetime_nearby') && document.getElementById('m-onetime_nearby').checked),
+      onetime_types: ['estate','liquidation','vehicles_equipment','restaurant','tools','other'].filter(function(t){ var el = document.getElementById('m-ot-' + t); return !!(el && el.checked); }),
+      onetime_keywords: (document.getElementById('m-onetime_keywords') ? document.getElementById('m-onetime_keywords').value : '').split(',').map(function(x){ return x.trim().toLowerCase(); }).filter(function(x){ return x.length >= 2 && x.length <= 40; }).slice(0, 20),
       alert_new_content: document.getElementById('m-new_content').checked,
       frequency: document.getElementById('m-frequency').value
     };

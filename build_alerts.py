@@ -28,6 +28,7 @@ DESCRIPTIONS = [
  ("premium", "When a house's buyer's premium or fees change and we've verified it: old → new, date, source link."),
  ("new", "When we add a new auction house inside your area."),
  ("digest", "Every week, the next two weeks of auctions from your houses: dates, preview, pickup, premium, catalog link."),
+ ("onetime", "Daily sweep of one-time auctions in WA, OR and ID from HiBid state listings plus curated PNW liquidators (Grafe Auction, James G. Murphy Co.), even when the seller isn't in our 40-house directory. Scoped to your ZIP + radius, or your selected states if no radius is set. Instant users get one aggregated daily email; digest users see a section on Mondays plus a single 'closing soon' email for matches ending within 7 days."),
  ("content", "When we publish a new tool or guide on this site: the title and a link to it. These are not limited to your area or followed houses."),
 ]
 
@@ -36,11 +37,13 @@ def alert_types(manage=False):
         inputs = [("m-premium_changes", "", "Buyer's premium or fee changes", False),
                   ("m-new_houses", "", "New auction houses in my area", False),
                   ("m-weekly_digest", "", "Weekly upcoming-auctions digest", False),
+                  ("m-onetime_nearby", "", "One-time auctions near me", False),
                   ("m-new_content", "", "New tools and guides", False)]
     else:
         inputs = [("a-prem", "alert_premium_changes", "Buyer's premium or fee changes", True),
                   ("a-new", "alert_new_houses", "New auction houses in my area", True),
                   ("a-dig", "alert_weekly_digest", "Weekly upcoming-auctions digest", False),
+                  ("a-onetime", "alert_onetime_nearby", "One-time auctions near me (off by default)", False),
                   ("a-content", "alert_new_content", "New tools and guides (off by default)", False)]
     out = ""
     for (iid, name, label, on), (key, description) in zip(inputs, DESCRIPTIONS):
@@ -51,11 +54,38 @@ def alert_types(manage=False):
         if key == "new":
             wid = "m-new-house-warning" if manage else "new-house-warning"
             out += f'<p class="notice alert-warning" id="{wid}" role="status" hidden></p>'
+
+        if key == "onetime":
+            pre = "m-ot-" if manage else "ot-"
+            kw_id = "m-onetime_keywords" if manage else "onetime_keywords"
+            kw_name = "" if manage else ' name="onetime_keywords"'
+            tname = "" if manage else ' name="onetime_types"'
+            panel_id = "m-onetime-opts" if manage else "onetime-opts"
+            ot_types = [
+                ("estate", "Estate sales"),
+                ("liquidation", "Business closures & liquidations"),
+                ("vehicles_equipment", "Vehicles & equipment"),
+                ("restaurant", "Restaurant & bakery"),
+                ("tools", "Tools & shop"),
+                ("other", "Other"),
+            ]
+            checks = "".join(
+                f'<label style="display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" id="{pre}{k}"{tname} value="{k}"> {e(lbl)}</label>'
+                for k, lbl in ot_types
+            )
+            out += (
+                f'<div id="{panel_id}" style="margin:8px 0 4px 24px;padding:10px 12px;background:#f4f7fc;border-radius:8px" hidden>'
+                f'<p class="hint" style="margin:0 0 6px"><strong>Optional filters</strong> (leave blank to get all types in your area):</p>'
+                f'<div>{checks}</div>'
+                f'<label for="{kw_id}" style="margin-top:8px">Optional keywords (comma-separated, e.g. bakery, cnc, forklift)</label>'
+                f'<input type="text" id="{kw_id}"{kw_name} placeholder="Leave blank for all auctions in your area">'
+                f'</div>'
+            )
         out += "</div>"
     return out
 
 FREQ = """<ul class="freq-help">
-<li><strong>Instant:</strong> an email for each change as it's verified.</li>
+<li><strong>Instant:</strong> at most one aggregated email per day (around 5:30 AM PT) bundling all new matches.</li>
 <li><strong>Weekly:</strong> one email a week with that week's changes bundled together.</li>
 <li><strong>Monthly:</strong> one email a month with that month's changes bundled together.</li>
 <li>The upcoming-auctions digest is always weekly, whatever frequency you choose.</li>
@@ -118,6 +148,17 @@ body = f'''<section><div class="wrap">
 <noscript><p class="notice">The alerts form needs JavaScript. Alerts are launching soon.</p></noscript>
 </form>
 <p style="margin-top:18px">Already signed up? <a href="manage/">Manage alerts</a>.</p>
+<section id="onetime-this-week" style="margin-top:28px;padding-top:20px;border-top:1px solid #dbe2ee" hidden>
+<h2>One-time auctions across the PNW this week</h2>
+<p class="hint">Updated daily at 5 AM PT from HiBid WA/OR/ID state listings, Grafe Auction and James G. Murphy Co. Sign up above to get email alerts filtered to your radius or keywords.</p>
+<div style="margin:8px 0 12px;display:flex;gap:8px;flex-wrap:wrap" id="ot-state-filter">
+  <button type="button" class="btn" data-st="ALL" style="padding:6px 12px;font-size:.88rem">All PNW</button>
+  <button type="button" class="btn" data-st="WA" style="padding:6px 12px;font-size:.88rem;background:#eef2f9;color:var(--navy)">WA</button>
+  <button type="button" class="btn" data-st="OR" style="padding:6px 12px;font-size:.88rem;background:#eef2f9;color:var(--navy)">OR</button>
+  <button type="button" class="btn" data-st="ID" style="padding:6px 12px;font-size:.88rem;background:#eef2f9;color:var(--navy)">ID</button>
+</div>
+<ul id="ot-week-list" style="padding-left:18px"></ul>
+</section>
 </div></section>'''
 page("alerts/index.html", title, desc, body,
      [webpage("alerts/", title, desc), crumbs("alerts/","Alerts")],

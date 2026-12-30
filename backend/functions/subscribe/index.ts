@@ -2,6 +2,7 @@
 import { admin, cors, json, randomToken, sha256, sendEmail, SITE, footerHtml, esc, MAIL_ADDR } from "../_shared/common.ts";
 
 const RADII = [10, 25, 50, 100, 250];
+const ONETIME_TYPES = ["estate", "liquidation", "vehicles_equipment", "restaurant", "tools", "other"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function geocode(input: string): Promise<{ zip: string | null; lat: number | null; lng: number | null }> {
@@ -36,6 +37,11 @@ Deno.serve(async (req) => {
   if (radius !== null && !RADII.includes(radius)) return json(req, { error: "Invalid radius." }, 400);
   const frequency = ["instant", "weekly", "monthly"].includes(b.frequency) ? b.frequency : "weekly";
   const houseIds: string[] = Array.isArray(b.house_ids) ? b.house_ids.filter((x: unknown) => typeof x === "string").slice(0, 60) : [];
+  const onetimeTypes: string[] = Array.isArray(b.onetime_types)
+    ? b.onetime_types.filter((x: unknown) => typeof x === "string" && ONETIME_TYPES.includes(x))
+    : [];
+  const rawKw = Array.isArray(b.onetime_keywords) ? b.onetime_keywords : typeof b.onetime_keywords === "string" ? b.onetime_keywords.split(",") : [];
+  const onetimeKeywords: string[] = [...new Set(rawKw.map((x: unknown) => String(x ?? "").trim().toLowerCase()).filter((x: string) => x.length >= 2 && x.length <= 40))].slice(0, 20);
 
   let loc = { zip: null as string | null, lat: null as number | null, lng: null as number | null };
   if (b.zip && typeof b.zip === "string" && b.zip.length <= 200) loc = await geocode(b.zip);
@@ -64,7 +70,8 @@ Deno.serve(async (req) => {
   await admin.from("preferences").upsert({ subscriber_id: sid, zip: loc.zip, lat: loc.lat, lng: loc.lng,
     radius_miles: loc.lat == null ? null : radius, states: states.length ? states : ["WA", "OR", "ID"],
     alert_premium_changes: !!b.alert_premium_changes, alert_new_houses: !!b.alert_new_houses,
-    alert_weekly_digest: !!b.alert_weekly_digest, alert_new_content: !!b.alert_new_content, frequency });
+    alert_weekly_digest: !!b.alert_weekly_digest, alert_new_content: !!b.alert_new_content,
+    alert_onetime_nearby: !!b.alert_onetime_nearby, onetime_types: onetimeTypes, onetime_keywords: onetimeKeywords, frequency });
   if (houseIds.length) {
     const { data: valid } = await admin.from("auction_houses").select("id").in("id", houseIds);
     await admin.from("followed_houses").delete().eq("subscriber_id", sid);
@@ -87,6 +94,7 @@ Deno.serve(async (req) => {
   if (b.alert_premium_changes) types.push("buyer's premium and fee changes");
   if (b.alert_new_houses) types.push("new auction houses");
   if (b.alert_weekly_digest) types.push("upcoming auctions");
+  if (b.alert_onetime_nearby) types.push("one-time auctions near you");
   if (b.alert_new_content) types.push("new reseller tools and guides");
   const intro = "You just signed up to track Pacific Northwest (PNW) auction houses in Washington, Oregon and Idaho on ShippityShop. Please confirm your email to start tracking the auction houses you follow and the area you selected.";
   const details = ["Area: " + areaParts.join(", ")];

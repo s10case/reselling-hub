@@ -34,6 +34,11 @@
       }
     }
     if (o.digest) parts.push('A weekly list of upcoming auctions from ' + scope + '.');
+    if (o.onetime) {
+      var otArea = (loc && o.radius !== 'anywhere') ? ('within ' + o.radius + ' mi of ' + place) : (chosen.length ? ('in ' + chosen.join(' and ')) : 'in WA, OR and ID');
+      var otWhen = o.frequency === 'instant' ? 'At most one daily aggregated email for new one-time auctions ' : (when + ' with one-time auctions (plus a single closing-soon email for sales ending within 7 days) ');
+      parts.push(otWhen + otArea + '.');
+    }
     if (o.content) parts.push(when + ' about new tools and guides.');
     if (!parts.length) return {text:'Choose at least one alert type. Until then, no emails.', warning:warning};
     if (parts.length === 1 && n && !hasArea && o.newHouses) return {text:parts[0] + ' No other emails.', warning:warning};
@@ -53,13 +58,13 @@
         o = {location:$('m-zip').value, radius:$('m-radius').value,
              states:['WA','OR','ID'].filter(function(s){ return checked('m-st-' + s); }),
              followed:hs.length, premium:checked('m-premium_changes'), newHouses:checked('m-new_houses'),
-             digest:checked('m-weekly_digest'), content:checked('m-new_content'), frequency:$('m-frequency').value};
+             digest:checked('m-weekly_digest'), onetime:checked('m-onetime_nearby'), content:checked('m-new_content'), frequency:$('m-frequency').value};
       } else {
         o = {location:$('location').value, radius:$('radius').value,
              states:['WA','OR','ID'].filter(function(s){ return checked('st-' + s); }),
              followed:Array.prototype.filter.call($('houses').selectedOptions, function(x){ return x.value; }).length,
              premium:checked('a-prem'), newHouses:checked('a-new'),
-             digest:checked('a-dig'), content:checked('a-content'), frequency:$('frequency').value};
+             digest:checked('a-dig'), onetime:checked('a-onetime'), content:checked('a-content'), frequency:$('frequency').value};
       }
       var d = describe(o, manage);
       out.textContent = d.text;

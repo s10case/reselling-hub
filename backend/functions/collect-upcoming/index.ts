@@ -112,7 +112,7 @@ function parseIsoDate(s: string | null | undefined): string | null {
 }
 
 function parseHibid(html: string): any[] {
-  const m = html.match(/<script id="ng-state"[^>]*>([\s\S]*?)<\/script>/);
+  const m = html.match(/<script[^>]*(?:id="hibid-state"|id="ng-state")[^>]*>([\s\S]*?)<\/script>/);
   if (!m) return [];
   try {
     const state = JSON.parse(m[1]);
@@ -189,13 +189,21 @@ Deno.serve(async (req) => {
 
   const summary: any[] = [];
   let upserted = 0;
+  const platHealth: Record<string, { checked: number; items: number; ok: number; robots: number; http_err: number; challenge: number }> = {};
+  const ensurePlat = (p: string) => platHealth[p] ??= { checked: 0, items: 0, ok: 0, robots: 0, http_err: 0, challenge: 0 };
 
   for (const [houseId, platform, url] of slice) {
+    const ph = ensurePlat(platform);
+    ph.checked++;
     const res = await politeFetch(url);
     if (res.status !== "ok") {
+      if (res.status === "robots_disallowed") ph.robots++;
+      else if (res.status === "challenge") ph.challenge++;
+      else ph.http_err++;
       summary.push({ house_id: houseId, status: res.status, found: 0 });
       continue;
     }
+    ph.ok++;
     let items: any[] = [];
     if (platform === "hibid") items = parseHibid(res.html);
     else if (platform === "proxibid") items = parseProxibid(res.html, url);
@@ -219,8 +227,22 @@ Deno.serve(async (req) => {
       const { error } = await admin.from("upcoming_auctions").upsert(rows, { onConflict: "house_id,catalog_url,title" });
       if (!error) upserted += rows.length;
     }
+    ph.items += items.length;
     summary.push({ house_id: houseId, status: "ok", found: items.length });
   }
+  const healthRows = Object.entries(platHealth).map(([platform, h]) => ({
+    job_name: "collect-upcoming",
+    platform,
+    run_at: new Date().toISOString(),
+    houses_checked: h.checked,
+    items_found: h.items,
+    ok_count: h.ok,
+    robots_count: h.robots,
+    http_error_count: h.http_err,
+    challenge_count: h.challenge,
+    notes: "batch=" + batch,
+  }));
+  if (healthRows.length) await admin.from("collector_health").insert(healthRows);
 
   return new Response(JSON.stringify({ ok: true, batch, checked: slice.length, upserted, summary }), {
     headers: { "Content-Type": "application/json" },

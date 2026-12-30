@@ -96,6 +96,45 @@
     });
     if (form) form.addEventListener('reset', function(){ setTimeout(renderChips, 0); });
   }
+  var otCb = document.getElementById('a-onetime'), otOpts = document.getElementById('onetime-opts');
+  if (otCb && otOpts) {
+    var syncOt = function(){ otOpts.hidden = !otCb.checked; };
+    otCb.addEventListener('change', syncOt);
+    syncOt();
+  }
+  // Load "One-time auctions across the PNW this week" when live
+  var otSec = document.getElementById('onetime-this-week'), otList = document.getElementById('ot-week-list');
+  if (live && otSec && otList && window.fetch) {
+    var today = new Date().toISOString().slice(0, 10);
+    var in7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+    fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/area_auctions?select=seller,title,city,state,end_date,catalog_url,auction_type&end_date=gte.' + today + '&end_date=lte.' + in7 + '&order=end_date.asc&limit=40', {
+      headers: { 'apikey': cfg.supabaseAnonKey, 'Authorization': 'Bearer ' + cfg.supabaseAnonKey }
+    }).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+      if (!rows || !rows.length) return;
+      otSec.hidden = false;
+      function draw(st){
+        otList.innerHTML = '';
+        var filtered = st === 'ALL' ? rows : rows.filter(function(x){ return x.state === st; });
+        if (!filtered.length) { var li = document.createElement('li'); li.textContent = 'No one-time auctions closing in the next 7 days in ' + st + '.'; otList.appendChild(li); return; }
+        filtered.slice(0, 18).forEach(function(a){
+          var li = document.createElement('li'); li.style.marginBottom = '8px';
+          var link = document.createElement('a'); link.href = a.catalog_url; link.target = '_blank'; link.rel = 'noopener';
+          link.textContent = a.seller + ': ' + a.title;
+          var meta = document.createElement('span'); meta.className = 'hint';
+          meta.textContent = ' — ' + (a.city ? a.city + ', ' : '') + a.state + (a.end_date ? ' · Closes ' + a.end_date : '');
+          li.appendChild(link); li.appendChild(meta); otList.appendChild(li);
+        });
+      }
+      draw('ALL');
+      var bar = document.getElementById('ot-state-filter');
+      if (bar) bar.addEventListener('click', function(ev){
+        var b = ev.target && ev.target.closest && ev.target.closest('button[data-st]');
+        if (!b) return;
+        bar.querySelectorAll('button').forEach(function(x){ x.style.background = x === b ? '' : '#eef2f9'; x.style.color = x === b ? '' : 'var(--navy)'; });
+        draw(b.getAttribute('data-st'));
+      });
+    }).catch(function(){});
+  }
   if (!live || !form) return;
 
   form.addEventListener('submit', function(ev){
@@ -115,11 +154,14 @@
       alert_premium_changes: fd.get('alert_premium_changes') === 'on',
       alert_new_houses: fd.get('alert_new_houses') === 'on',
       alert_weekly_digest: fd.get('alert_weekly_digest') === 'on',
+      alert_onetime_nearby: fd.get('alert_onetime_nearby') === 'on',
+      onetime_types: fd.getAll('onetime_types'),
+      onetime_keywords: (fd.get('onetime_keywords') || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean),
       alert_new_content: fd.get('alert_new_content') === 'on',
       frequency: fd.get('frequency'),
       website: fd.get('website') || ''   // honeypot
     };
-    if (!payload.alert_premium_changes && !payload.alert_new_houses && !payload.alert_weekly_digest && !payload.alert_new_content) { show('Choose at least one alert type.', true); return; }
+    if (!payload.alert_premium_changes && !payload.alert_new_houses && !payload.alert_weekly_digest && !payload.alert_onetime_nearby && !payload.alert_new_content) { show('Choose at least one alert type.', true); return; }
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/functions/v1/subscribe', {
       method: 'POST',

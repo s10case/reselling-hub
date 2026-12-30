@@ -240,3 +240,174 @@ revoke all on function public.link_subscriber_auth() from public, anon, authenti
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.link_subscriber_auth();
+
+
+-- 1. area_auctions: daily one-time / area-wide PNW auction sweep
+create table if not exists public.area_auctions (
+  id bigserial primary key,
+  source text not null check (source in ('hibid_area','grafe','murphy')),
+  external_id text,
+  dedupe_key text not null unique,
+  seller text not null,
+  title text not null,
+  auction_type text not null default 'other'
+    check (auction_type in ('estate','liquidation','vehicles_equipment','restaurant','tools','other')),
+  start_date date,
+  end_date date,
+  city text,
+  state text not null check (state in ('WA','OR','ID')),
+  zip text check (zip is null or zip ~ '^\d{5}$'),
+  lat double precision,
+  lng double precision,
+  catalog_url text not null,
+  description text,
+  lot_count integer,
+  first_seen_at timestamptz not null default now(),
+  last_seen_at timestamptz not null default now()
+);
+create index if not exists area_auctions_state_end_idx on public.area_auctions (state, end_date);
+create index if not exists area_auctions_first_seen_idx on public.area_auctions (first_seen_at desc);
+alter table public.area_auctions enable row level security;
+drop policy if exists area_auctions_public_read on public.area_auctions;
+create policy area_auctions_public_read on public.area_auctions for select to anon, authenticated using (true);
+revoke insert, update, delete, truncate on public.area_auctions from anon, authenticated;
+grant select on public.area_auctions to anon, authenticated;
+
+-- 2. preferences: opt-in "One-time auctions near me" (off by default for existing users)
+alter table public.preferences
+  add column if not exists alert_onetime_nearby boolean not null default false,
+  add column if not exists onetime_types text[] not null default '{}',
+  add column if not exists onetime_keywords text[] not null default '{}';
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'preferences_onetime_types_valid') then
+    alter table public.preferences add constraint preferences_onetime_types_valid
+      check (onetime_types <@ array['estate','liquidation','vehicles_equipment','restaurant','tools','other']::text[]);
+  end if;
+end $$;
+
+-- 3. collector_health: per-platform run metrics (service-role only)
+create table if not exists public.collector_health (
+  id bigserial primary key,
+  job_name text not null,
+  platform text not null,
+  run_at timestamptz not null default now(),
+  houses_checked integer not null default 0,
+  items_found integer not null default 0,
+  ok_count integer not null default 0,
+  robots_count integer not null default 0,
+  http_error_count integer not null default 0,
+  challenge_count integer not null default 0,
+  notes text
+);
+create index if not exists collector_health_plat_run_idx on public.collector_health (platform, run_at desc);
+alter table public.collector_health enable row level security;
+revoke all on public.collector_health from public, anon, authenticated;
+
+-- 4. collector_health_alerts(): flags zero-results, missed runs, and >70% sharp drops
+create or replace function public.collector_health_alerts()
+returns table (
+  platform text,
+  job_name text,
+  alert_kind text,
+  severity text,
+  detail text,
+  last_run_at timestamptz,
+  latest_items integer,
+  trailing_avg numeric
+)
+language sql
+stable
+security invoker
+set search_path = public
+as $$
+with ranked as (
+  select
+    ch.platform,
+    ch.job_name,
+    ch.run_at,
+    ch.items_found,
+    ch.houses_checked,
+    ch.robots_count,
+    ch.http_error_count,
+    ch.challenge_count,
+    row_number() over (partition by ch.platform order by ch.run_at desc) as rn
+  from public.collector_health ch
+),
+latest as (
+  select * from ranked where rn = 1
+),
+trail4 as (
+  select
+    platform,
+    round(avg(items_found)::numeric, 2) as avg4,
+    count(*) as n4
+  from ranked
+  where rn between 2 and 5
+  group by platform
+),
+expected(platform, job_name, max_age) as (
+  values
+    ('hibid_area',    'sweep-onetime',    interval '30 hours'),
+    ('grafe',         'sweep-onetime',    interval '30 hours'),
+    ('murphy',        'sweep-onetime',    interval '30 hours'),
+    ('hibid',         'collect-upcoming', interval '8 days'),
+    ('proxibid',      'collect-upcoming', interval '8 days'),
+    ('cyberauctions', 'collect-upcoming', interval '8 days'),
+    ('publicsurplus', 'collect-upcoming', interval '8 days')
+)
+-- A. Zero results when trailing 4-run average > 0
+select
+  l.platform,
+  l.job_name,
+  'zero_results'::text as alert_kind,
+  'high'::text as severity,
+  format('0 items found across %s checked (trailing 4-run avg: %s; http_err=%s, robots=%s, challenge=%s)',
+         l.houses_checked, t.avg4, l.http_error_count, l.robots_count, l.challenge_count) as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from latest l
+join trail4 t on t.platform = l.platform
+where l.items_found = 0 and t.avg4 > 0
+
+union all
+
+-- B. Missed scheduled run
+select
+  e.platform,
+  e.job_name,
+  'missed_run'::text as alert_kind,
+  'high'::text as severity,
+  case
+    when l.run_at is null then format('No runs recorded yet for %s (%s)', e.platform, e.job_name)
+    else format('Last run was %s ago (threshold: %s)', round(extract(epoch from (now() - l.run_at))/3600, 1) || 'h', e.max_age)
+  end as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from expected e
+left join latest l on l.platform = e.platform
+left join trail4 t on t.platform = e.platform
+where l.run_at is null or (now() - l.run_at) > e.max_age
+
+union all
+
+-- C. Sharp drop (>70% below trailing 4-run average)
+select
+  l.platform,
+  l.job_name,
+  'sharp_drop'::text as alert_kind,
+  'medium'::text as severity,
+  format('Items dropped >70%%: %s vs trailing 4-run avg %s', l.items_found, t.avg4) as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from latest l
+join trail4 t on t.platform = l.platform
+where l.items_found > 0 and t.avg4 >= 3 and l.items_found < (t.avg4 * 0.30);
+$$;
+
+revoke all on function public.collector_health_alerts() from public, anon, authenticated;
+grant execute on function public.collector_health_alerts() to service_role;
