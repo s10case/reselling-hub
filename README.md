@@ -88,7 +88,7 @@ jobs:
 
 ## Launch order (only after Mike approves)
 
-1. Deploy the hub: create a GitHub Pages repo for `reselling.shippityshop.com`, add a `CNAME` file containing `reselling.shippityshop.com`, and add a Namecheap CNAME record `reselling` -> `s10case.github.io`. Leave MX and other records alone. Remove `noindex`.
+1. Deploy the hub: create a GitHub Pages repo for `reselling.shippityshop.com`, add a `CNAME` file containing `reselling.shippityshop.com`, and add a Namecheap CNAME record `reselling` -> `shippityshop.github.io`. Leave MX and other records alone. Remove `noindex`.
 2. Check that the hub and its four calculator pages load on the new subdomain.
 3. Swap the tools repo to the redirect version in `/workspace/money-maker/deploy/tools-redirect/` (prepared, not pushed). Each old tools URL redirects to its new hub URL with a meta refresh, a JS redirect and `rel=canonical`. The `CNAME` file (`tools.shippityshop.com`) is kept.
 4. Point the shippityshop.com apex redirect (`/workspace/money-maker/deploy/apex-redirect/`) to `https://reselling.shippityshop.com/` instead of `https://tools.shippityshop.com/`.
