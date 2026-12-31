@@ -164,6 +164,68 @@ function parseProxibid(html: string, baseUrl: string): any[] {
   return out;
 }
 
+const CYBER_MONTHS: Record<string, number> = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+};
+
+function decodeHtml(s: string): string {
+  return s
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+// Same text split as the earlier Python collector, so titles stay stable for upserts.
+function cyberText(html: string): string {
+  let s = html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
+  s = decodeHtml(s.replace(/<[^>]+>/g, "\n"));
+  return s.replace(/\n\s*\n+/g, "\n");
+}
+
+function parseCyberauctions(html: string, baseUrl: string): any[] {
+  const t = cyberText(html);
+  const blocks = t.split("Auction Name:").slice(1);
+  const now = new Date();
+  const yearNow = now.getUTCFullYear();
+  const monthNow = now.getUTCMonth() + 1;
+  const out: any[] = [];
+  const seen = new Set<string>();
+  for (const b of blocks) {
+    const lines = b.split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
+    let title = lines.length && lines[0].endsWith(":") ? lines.slice(0, 2).join(" ") : (lines[0] ?? "");
+    title = title.replace(/:$/, "").trim();
+    if (!title || seen.has(title)) continue;
+    const m = b.match(/Auction Closing Date and Time:\s*\n?\s*([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(\d{4})?/i);
+    let end: string | null = null;
+    if (m && CYBER_MONTHS[m[1].toLowerCase()]) {
+      const mo = CYBER_MONTHS[m[1].toLowerCase()];
+      const yr = m[3] ? Number(m[3]) : yearNow + (mo < monthNow - 6 ? 1 : 0);
+      const day = Number(m[2]);
+      if (day >= 1 && day <= 31) end = `${yr}-${String(mo).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+    if (!end) continue;
+    seen.add(title);
+    const prem = b.match(/Buyers Premium\s*(\d{1,2}(?:\.\d+)?%)/i);
+    out.push({
+      external_id: null,
+      title,
+      start_date: null,
+      end_date: end,
+      catalog_url: baseUrl,
+      premium_shown: prem ? prem[1] : null,
+      location: null,
+      summary_only: false,
+    });
+  }
+  return out;
+}
+
 function parsePublicSurplus(html: string, baseUrl: string, houseId: string): any[] {
   const m = html.match(/(\d[\d,]*)\s+(?:active|open)?\s*auctions?/i);
   const count = m ? m[1] : "Active";
@@ -208,7 +270,7 @@ Deno.serve(async (req) => {
     if (platform === "hibid") items = parseHibid(res.html);
     else if (platform === "proxibid") items = parseProxibid(res.html, url);
     else if (platform === "publicsurplus") items = parsePublicSurplus(res.html, url, houseId);
-    // cyberauctions keeps rows synced via upcoming_auctions or direct parse
+    else if (platform === "cyberauctions") items = parseCyberauctions(res.html, url);
 
     if (items.length > 0) {
       const rows = items.map((a) => ({

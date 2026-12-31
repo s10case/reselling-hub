@@ -681,3 +681,157 @@ revoke all on function public.purge_unconfirmed() from public, anon, authenticat
 revoke all on function public.link_subscriber_auth() from public, anon, authenticated;
 revoke all on function public.ensure_my_subscriber(text, boolean) from public, anon;
 grant execute on function public.ensure_my_subscriber(text, boolean) to authenticated;
+
+-- ---------- Separate HiBid batch health alerts migration (Dec 31, 2026; applied as 20261231215255_collector_health_hibid_batches) ----------
+create or replace function public.collector_health_alerts()
+ returns table(platform text, job_name text, alert_kind text, severity text, detail text, last_run_at timestamp with time zone, latest_items integer, trailing_avg numeric)
+ language sql
+ stable
+ set search_path to 'public'
+as $function$
+with keyed as (
+  select
+    ch.platform,
+    ch.job_name,
+    ch.run_at,
+    ch.items_found,
+    ch.houses_checked,
+    ch.robots_count,
+    ch.http_error_count,
+    ch.challenge_count,
+    case
+      when ch.job_name = 'collect-upcoming' and ch.platform = 'hibid' then
+        coalesce(substring(ch.notes from 'batch=([01]|all)'), 'unknown')
+      else ''
+    end as batch_key
+  from public.collector_health ch
+),
+ranked as (
+  select
+    keyed.*,
+    row_number() over (partition by keyed.platform, keyed.batch_key order by keyed.run_at desc) as rn
+  from keyed
+),
+latest as (
+  select * from ranked where rn = 1
+),
+trail4 as (
+  select
+    platform,
+    batch_key,
+    round(avg(items_found)::numeric, 2) as avg4,
+    count(*) as n4
+  from ranked
+  where rn between 2 and 5
+  group by platform, batch_key
+),
+expected(platform, batch_key, job_name, max_age, first_scheduled) as (
+  values
+    ('hibid_area',    '',  'sweep-onetime',    interval '30 hours', timestamptz '2026-12-30 13:00:00+00'),
+    ('grafe',         '',  'sweep-onetime',    interval '30 hours', timestamptz '2026-12-30 13:00:00+00'),
+    ('murphy',        '',  'sweep-onetime',    interval '30 hours', timestamptz '2026-12-30 13:00:00+00'),
+    ('hibid',         '0', 'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:00:00+00'),
+    ('hibid',         '1', 'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:05:00+00'),
+    ('proxibid',      '',  'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:05:00+00'),
+    ('cyberauctions', '',  'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:05:00+00'),
+    ('publicsurplus', '',  'collect-upcoming', interval '8 days', timestamptz '2027-01-03 14:05:00+00')
+)
+-- A. Zero results when trailing 4-run average > 0
+select
+  case when l.platform = 'hibid' and l.batch_key <> '' then l.platform || ' batch ' || l.batch_key else l.platform end,
+  l.job_name,
+  'zero_results'::text as alert_kind,
+  'high'::text as severity,
+  format('0 items found across %s checked (trailing 4-run avg: %s; http_err=%s, robots=%s, challenge=%s)',
+         l.houses_checked, t.avg4, l.http_error_count, l.robots_count, l.challenge_count) as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from latest l
+join trail4 t on t.platform = l.platform and t.batch_key = l.batch_key
+where l.items_found = 0 and t.avg4 > 0
+
+union all
+
+-- B. Missed scheduled run
+select
+  case when e.platform = 'hibid' and e.batch_key <> '' then e.platform || ' batch ' || e.batch_key else e.platform end,
+  e.job_name,
+  'missed_run'::text as alert_kind,
+  'high'::text as severity,
+  case
+    when l.run_at is null then format('No runs recorded yet for %s (%s)',
+      case when e.platform = 'hibid' and e.batch_key <> '' then e.platform || ' batch ' || e.batch_key else e.platform end,
+      e.job_name)
+    else format('Last run was %s ago (threshold: %s)', round(extract(epoch from (now() - l.run_at))/3600, 1) || 'h', e.max_age)
+  end as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from expected e
+left join latest l on l.platform = e.platform and l.batch_key = e.batch_key
+left join trail4 t on t.platform = e.platform and t.batch_key = e.batch_key
+where (l.run_at is null and now() >= e.first_scheduled) or (l.run_at is not null and (now() - l.run_at) > e.max_age)
+
+union all
+
+-- C. Sharp drop (>70% below trailing 4-run average)
+select
+  case when l.platform = 'hibid' and l.batch_key <> '' then l.platform || ' batch ' || l.batch_key else l.platform end,
+  l.job_name,
+  'sharp_drop'::text as alert_kind,
+  'medium'::text as severity,
+  format('Items dropped >70%%: %s vs trailing 4-run avg %s', l.items_found, t.avg4) as detail,
+  l.run_at as last_run_at,
+  l.items_found as latest_items,
+  t.avg4 as trailing_avg
+from latest l
+join trail4 t on t.platform = l.platform and t.batch_key = l.batch_key
+where l.items_found > 0 and t.avg4 >= 3 and l.items_found < (t.avg4 * 0.30);
+$function$;
+
+revoke all on function public.collector_health_alerts() from public, anon, authenticated;
+grant execute on function public.collector_health_alerts() to service_role;
+
+-- ---------- Cron HTTP timeout migration (Dec 31, 2026; applied as 20261231215258_cron_http_timeout_120000) ----------
+select cron.alter_job(job_id := 1, command := $cmd$select net.http_post(
+    url := 'https://mfrusxzrwjjsiigxwxuq.supabase.co/functions/v1/collect-upcoming?batch=0',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', public.get_internal_secret('cron_secret')),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000
+  );$cmd$);
+
+select cron.alter_job(job_id := 2, command := $cmd$select net.http_post(
+    url := 'https://mfrusxzrwjjsiigxwxuq.supabase.co/functions/v1/collect-upcoming?batch=1',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', public.get_internal_secret('cron_secret')),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000
+  );$cmd$);
+
+select cron.alter_job(job_id := 3, command := $cmd$select net.http_post(
+    url := 'https://mfrusxzrwjjsiigxwxuq.supabase.co/functions/v1/send-alerts?mode=weekly',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', public.get_internal_secret('cron_secret')),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000
+  );$cmd$);
+
+select cron.alter_job(job_id := 5, command := $cmd$select net.http_post(
+    url := 'https://mfrusxzrwjjsiigxwxuq.supabase.co/functions/v1/send-alerts?mode=monthly',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', public.get_internal_secret('cron_secret')),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000
+  );$cmd$);
+
+select cron.alter_job(job_id := 7, command := $cmd$select net.http_post(
+    url := 'https://mfrusxzrwjjsiigxwxuq.supabase.co/functions/v1/sweep-onetime',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', public.get_internal_secret('cron_secret')),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000
+  );$cmd$);
+
+select cron.alter_job(job_id := 8, command := $cmd$select net.http_post(
+    url := 'https://mfrusxzrwjjsiigxwxuq.supabase.co/functions/v1/send-alerts?mode=instant',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', public.get_internal_secret('cron_secret')),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000
+  );$cmd$);
